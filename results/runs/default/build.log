@@ -129,8 +129,8 @@ make[3]: Leaving directory '/home/tester/ens491-work/builds/default/include'
 make[2]: Leaving directory '/home/tester/ens491-work/builds/default/include'
 Making all in .
 make[2]: Entering directory '/home/tester/ens491-work/builds/default'
-  CC       xmllint-xmllint.o
   CC       xmllint-shell.o
+  CC       xmllint-xmllint.o
   CC       xmllint-lintmain.o
   CC       libxml2_la-buf.lo
   CC       libxml2_la-chvalid.lo
@@ -186,8 +186,8 @@ make[1]: Leaving directory '/home/tester/ens491-work/builds/default'
 
 $ make -j4 runtest testrecurse testapi testcatalog testchar testdict testparser testModule runxmlconf runsuite testdso.la
   CC       runtest.o
-  CC       testapi.o
   CC       testrecurse.o
+  CC       testapi.o
   CC       testcatalog.o
   CC       testchar.o
   CC       testdict.o
@@ -201,8 +201,8 @@ $ make -j4 runtest testrecurse testapi testcatalog testchar testdict testparser 
   CCLD     testcatalog
   CCLD     testchar
   CCLD     testdict
-  CCLD     testModule
   CCLD     testparser
+  CCLD     testModule
   CCLD     runxmlconf
   CCLD     runsuite
   CCLD     testdso.la

@@ -1,67 +1,610 @@
 
+===== gen_cov_io
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_io.c -o /tmp/gen-2w-03-jzvok2l7/gen_cov_io -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
+ok   uri-1 resolve 'g:h'
+ok   uri-2 resolve 'g'
+ok   uri-3 resolve './g'
+ok   uri-4 resolve 'g/'
+ok   uri-5 resolve '/g'
+ok   uri-6 resolve '//g'
+ok   uri-7 resolve '?y'
+ok   uri-8 resolve 'g?y'
+ok   uri-9 resolve '#s'
+ok   uri-10 resolve 'g#s'
+ok   uri-11 resolve ';x'
+ok   uri-12 resolve ''
+ok   uri-13 resolve '.'
+ok   uri-14 resolve '..'
+ok   uri-15 resolve '../g'
+ok   uri-16 resolve '../..'
+ok   uri-17 resolve '../../g'
+ok   uri-18 resolve '../../../g'
+ok   uri-19 resolve '/./g'
+ok   uri-20 resolve 'g.'
+ok   uri-21 resolve 'g/../h'
+ok   uri-22 resolve 'g;x=1/../y'
+ok   uri-p1 parse components
+ok   uri-p2 save round-trip
+ok   uri-p3 invalid URI
+ok   uri-p4 relative URI
+ok   uri-p5 escape
+ok   uri-p6 unescape
+ok   uri-p7 normalize path
+ok   uri-p8 path to URI
+ok   save-1 NO_DECL
+ok   save-2 NO_EMPTY writes end tags
+ok   save-3 FORMAT indents
+ok   save-4 Latin-1: e-acute as byte, euro as char ref
+ok   save-5 ASCII: non-ASCII as char refs
+ok   save-6 AS_HTML: no self-closing
+ok   save-7 node dump
+ok   save-8 UTF-16 dump has BOM
+ok   save-9 UTF-16 output parses back
+ok   enc-1 Latin-1 input converted to UTF-8
+ok   enc-2 UTF-16LE with BOM
+ok   enc-3 encoding override
+ok   enc-4 invalid UTF-8 rejected
+ok   enc-5 parse encoding names
+ok   enc-6 ISO-8859-2 handler
+ok   enc-8 isolat1ToUTF8
+ok   enc-9 UTF8Toisolat1
+ok   dbg-1 document dump
+ok   dbg-2 text content shown
+ok   dbg-3 consistent document checks clean
+ok   dbg-4 DTD and entity dump
+RESULT gen_cov_io checks=51 failures=0 skipped=0
+(exit 0)
+
+===== gen_cov_reader
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_reader.c -o /tmp/gen-2w-03-jzvok2l7/gen_cov_reader -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
+ok   cov_reader-1.1 attribute count incl. ns decls and default
+ok   cov_reader-1.2 GetAttribute
+ok   cov_reader-1.3 GetAttributeNs
+ok   cov_reader-1.4 defaulted attribute
+ok   cov_reader-1.5 LookupNamespace
+ok   cov_reader-1.6 default namespace
+ok   cov_reader-1.7 xml:lang
+ok   cov_reader-1.8 base URI
+ok   cov_reader-1.9 iterate attributes
+FAIL cov_reader-1.9b IsDefault marks the DTD-defaulted attribute  (/work/tests/generated/gen_cov_reader.c:49: dflt == 1)
+ok   cov_reader-1.10 quote char
+ok   cov_reader-1.11 MoveToAttributeNo + value
+ok   cov_reader-1.12 MoveToAttribute by name
+ok   cov_reader-1.13 MoveToAttributeNs
+ok   cov_reader-1.14 MoveToElement
+ok   cov_reader-1.15 missing attribute
+ok   cov_reader-1.16 namespace URI
+ok   cov_reader-2.6 empty element
+ok   cov_reader-2.1 inner XML
+ok   cov_reader-2.2 outer XML
+ok   cov_reader-2.3 ReadString
+ok   cov_reader-2.4 Expand subtree
+ok   cov_reader-2.5 Next skips subtree
+ok   cov_reader-3.1 standalone
+ok   cov_reader-3.2 version
+ok   cov_reader-3.3 ended
+ok   cov_reader-3.4 node type sequence
+ok   cov_reader-3.5 depths
+ok   cov_reader-4.1 parser prop read back
+ok   cov_reader-4.2 entity substituted
+skip cov_reader-5.1  (needs VALID)
+skip cov_reader-5.2..5.4  (needs SCHEMAS)
+ok   cov_reader-6.1 walker sees all elements
+ok   cov_reader-7.1 malformed input reports error
+RESULT gen_cov_reader checks=32 failures=1 skipped=2
+(exit 1)
+
+===== gen_cov_regexp
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_regexp.c -o /tmp/gen-2w-03-jzvok2l7/gen_cov_regexp -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
+/work/tests/generated/gen_cov_regexp.c: In function ‘main’:
+/work/tests/generated/gen_cov_regexp.c:69:5: warning: ‘xmlNewAutomata’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   69 |     xmlAutomataPtr am = xmlNewAutomata();
+      |     ^~~~~~~~~~~~~~
+In file included from /opt/libxml2-2.15.4/include/libxml/valid.h:24,
+                 from /opt/libxml2-2.15.4/include/libxml/parser.h:24,
+                 from /work/tests/generated/gen_common.h:17,
+                 from /work/tests/generated/gen_cov_regexp.c:5:
+/opt/libxml2-2.15.4/include/libxml/xmlautomata.h:45:21: note: declared here
+   45 |                     xmlNewAutomata              (void);
+      |                     ^~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:70:5: warning: ‘xmlAutomataGetInitState’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   70 |     xmlAutomataStatePtr s0 = xmlAutomataGetInitState(am);
+      |     ^~~~~~~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/xmlautomata.h:52:21: note: declared here
+   52 |                     xmlAutomataGetInitState     (xmlAutomata *am);
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:71:5: warning: ‘xmlAutomataNewTransition’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   71 |     xmlAutomataStatePtr s1 = xmlAutomataNewTransition(am, s0, NULL, BAD_CAST "head", NULL);
+      |     ^~~~~~~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/xmlautomata.h:62:21: note: declared here
+   62 |                     xmlAutomataNewTransition    (xmlAutomata *am,
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:72:5: warning: ‘xmlAutomataNewTransition’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   72 |     xmlAutomataStatePtr s2 = xmlAutomataNewTransition(am, s1, NULL, BAD_CAST "item", NULL);
+      |     ^~~~~~~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/xmlautomata.h:62:21: note: declared here
+   62 |                     xmlAutomataNewTransition    (xmlAutomata *am,
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:73:5: warning: ‘xmlAutomataNewTransition’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   73 |     xmlAutomataNewTransition(am, s2, s2, BAD_CAST "item", NULL);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/xmlautomata.h:62:21: note: declared here
+   62 |                     xmlAutomataNewTransition    (xmlAutomata *am,
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:74:5: warning: ‘xmlAutomataNewTransition’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   74 |     xmlAutomataStatePtr s3 = xmlAutomataNewTransition(am, s2, NULL, BAD_CAST "tail", NULL);
+      |     ^~~~~~~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/xmlautomata.h:62:21: note: declared here
+   62 |                     xmlAutomataNewTransition    (xmlAutomata *am,
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:75:5: warning: ‘xmlAutomataNewState’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   75 |     xmlAutomataStatePtr fin = xmlAutomataNewState(am);
+      |     ^~~~~~~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/xmlautomata.h:59:21: note: declared here
+   59 |                     xmlAutomataNewState         (xmlAutomata *am);
+      |                     ^~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:76:5: warning: ‘xmlAutomataNewEpsilon’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   76 |     xmlAutomataNewEpsilon(am, s2, fin);
+      |     ^~~~~~~~~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/xmlautomata.h:130:21: note: declared here
+  130 |                     xmlAutomataNewEpsilon       (xmlAutomata *am,
+      |                     ^~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:77:5: warning: ‘xmlAutomataNewEpsilon’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   77 |     xmlAutomataNewEpsilon(am, s3, fin);
+      |     ^~~~~~~~~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/xmlautomata.h:130:21: note: declared here
+  130 |                     xmlAutomataNewEpsilon       (xmlAutomata *am,
+      |                     ^~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:78:5: warning: ‘xmlAutomataSetFinalState’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   78 |     xmlAutomataSetFinalState(am, fin);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/xmlautomata.h:55:21: note: declared here
+   55 |                     xmlAutomataSetFinalState    (xmlAutomata *am,
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:79:5: warning: ‘xmlAutomataCompile’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   79 |     xmlRegexpPtr cm = xmlAutomataCompile(am);
+      |     ^~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/xmlautomata.h:153:21: note: declared here
+  153 |                     xmlAutomataCompile          (xmlAutomata *am);
+      |                     ^~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:87:9: warning: ‘xmlRegNewExecCtxt’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   87 |         xmlRegExecCtxtPtr ex = xmlRegNewExecCtxt(cm, NULL, NULL);
+      |         ^~~~~~~~~~~~~~~~~
+In file included from /opt/libxml2-2.15.4/include/libxml/tree.h:34,
+                 from /opt/libxml2-2.15.4/include/libxml/parser.h:20:
+/opt/libxml2-2.15.4/include/libxml/xmlregexp.h:73:21: note: declared here
+   73 |                     xmlRegNewExecCtxt   (xmlRegexp *comp,
+      |                     ^~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:89:9: warning: ‘xmlRegExecPushString’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   89 |         for (int k = 0; seqs[i][k] && rc >= 0; k++) rc = xmlRegExecPushString(ex, BAD_CAST seqs[i][k], NULL);
+      |         ^~~
+/opt/libxml2-2.15.4/include/libxml/xmlregexp.h:81:21: note: declared here
+   81 |                     xmlRegExecPushString(xmlRegExecCtxt *exec,
+      |                     ^~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:90:9: warning: ‘xmlRegExecPushString’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   90 |         if (rc >= 0) rc = xmlRegExecPushString(ex, NULL, NULL);   /* end of input */
+      |         ^~
+/opt/libxml2-2.15.4/include/libxml/xmlregexp.h:81:21: note: declared here
+   81 |                     xmlRegExecPushString(xmlRegExecCtxt *exec,
+      |                     ^~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:93:9: warning: ‘xmlRegFreeExecCtxt’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   93 |         xmlRegFreeExecCtxt(ex);
+      |         ^~~~~~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/xmlregexp.h:78:21: note: declared here
+   78 |                     xmlRegFreeExecCtxt  (xmlRegExecCtxt *exec);
+      |                     ^~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:96:9: warning: ‘xmlRegNewExecCtxt’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   96 |         xmlRegExecCtxtPtr ex = xmlRegNewExecCtxt(cm, NULL, NULL);
+      |         ^~~~~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/xmlregexp.h:73:21: note: declared here
+   73 |                     xmlRegNewExecCtxt   (xmlRegexp *comp,
+      |                     ^~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:97:9: warning: ‘xmlRegExecPushString’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   97 |         xmlRegExecPushString(ex, BAD_CAST "head", NULL);
+      |         ^~~~~~~~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/xmlregexp.h:81:21: note: declared here
+   81 |                     xmlRegExecPushString(xmlRegExecCtxt *exec,
+      |                     ^~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:99:9: warning: ‘xmlRegExecNextValues’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   99 |         int rc = xmlRegExecNextValues(ex, &nbval, &nbneg, vals, &term);
+      |         ^~~
+/opt/libxml2-2.15.4/include/libxml/xmlregexp.h:93:21: note: declared here
+   93 |                     xmlRegExecNextValues(xmlRegExecCtxt *exec,
+      |                     ^~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:101:9: warning: ‘xmlRegFreeExecCtxt’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  101 |         xmlRegFreeExecCtxt(ex);
+      |         ^~~~~~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/xmlregexp.h:78:21: note: declared here
+   78 |                     xmlRegFreeExecCtxt  (xmlRegExecCtxt *exec);
+      |                     ^~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:104:5: warning: ‘xmlFreeAutomata’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  104 |     xmlFreeAutomata(am);
+      |     ^~~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/xmlautomata.h:48:21: note: declared here
+   48 |                     xmlFreeAutomata             (xmlAutomata *am);
+      |                     ^~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:114:9: warning: ‘xmlNewAutomata’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  114 |         xmlAutomataPtr a2 = xmlNewAutomata();
+      |         ^~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/xmlautomata.h:45:21: note: declared here
+   45 |                     xmlNewAutomata              (void);
+      |                     ^~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:115:9: warning: ‘xmlAutomataGetInitState’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  115 |         xmlAutomataStatePtr t0 = xmlAutomataGetInitState(a2);
+      |         ^~~~~~~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/xmlautomata.h:52:21: note: declared here
+   52 |                     xmlAutomataGetInitState     (xmlAutomata *am);
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:116:9: warning: ‘xmlAutomataNewTransition’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  116 |         xmlAutomataStatePtr t1 = xmlAutomataNewTransition(a2, t0, NULL, BAD_CAST "head", NULL);
+      |         ^~~~~~~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/xmlautomata.h:62:21: note: declared here
+   62 |                     xmlAutomataNewTransition    (xmlAutomata *am,
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:117:9: warning: ‘xmlAutomataNewCountTrans’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  117 |         xmlAutomataStatePtr t2 = xmlAutomataNewCountTrans(a2, t1, NULL, BAD_CAST "item", 1, 3, NULL);
+      |         ^~~~~~~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/xmlautomata.h:86:21: note: declared here
+   86 |                     xmlAutomataNewCountTrans    (xmlAutomata *am,
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:118:9: warning: ‘xmlAutomataSetFinalState’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  118 |         xmlAutomataSetFinalState(a2, t2);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/xmlautomata.h:55:21: note: declared here
+   55 |                     xmlAutomataSetFinalState    (xmlAutomata *am,
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:119:9: warning: ‘xmlAutomataCompile’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  119 |         xmlRegexpPtr c2 = xmlAutomataCompile(a2);
+      |         ^~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/xmlautomata.h:153:21: note: declared here
+  153 |                     xmlAutomataCompile          (xmlAutomata *am);
+      |                     ^~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:120:9: warning: ‘xmlRegNewExecCtxt’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  120 |         xmlRegExecCtxtPtr e2 = xmlRegNewExecCtxt(c2, NULL, NULL);
+      |         ^~~~~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/xmlregexp.h:73:21: note: declared here
+   73 |                     xmlRegNewExecCtxt   (xmlRegexp *comp,
+      |                     ^~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:121:9: warning: ‘xmlRegExecPushString’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  121 |         xmlRegExecPushString(e2, BAD_CAST "head", NULL);
+      |         ^~~~~~~~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/xmlregexp.h:81:21: note: declared here
+   81 |                     xmlRegExecPushString(xmlRegExecCtxt *exec,
+      |                     ^~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov_regexp.c:122:9: warning: ‘xmlRegExecPushString’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  122 |         int rc2 = xmlRegExecPushString(e2, BAD_CAST "item", NULL);
+      |         ^~~
+/opt/libxml2-2.15.4/include/libxml/xmlregexp.h:81:21: note: declared here
+   81 |                     xmlRegExecPushString(xmlRegExecCtxt *exec,
+      |                     ^~~~~~~~~~~~~~~~~~~~
+ok   re /abc/ matches 'abc'
+ok   re /abc/ rejects 'xabc'
+ok   re /a*b+c?/ matches 'bbb'
+ok   re /a*b+c?/ rejects 'aac'
+ok   re /(ab|cd){2,3}/ matches 'abcdab'
+ok   re /(ab|cd){2,3}/ rejects 'ab'
+ok   re /(ab|cd){2,3}/ rejects 'abababab'
+ok   re /x{3}/ matches 'xxx'
+ok   re /x{2,}/ matches 'xxxxxxxx'
+ok   re /x{0,1}y/ matches 'y'
+ok   re /[a-z-[aeiou]]+/ matches 'bcd'
+ok   re /[a-z-[aeiou]]+/ rejects 'bad'
+ok   re /[^0-9]+/ matches 'abc'
+ok   re /[^0-9]+/ rejects 'a1'
+ok   re /\d{3}-\d{4}/ matches '555-1234'
+ok   re /\D/ rejects '5'
+ok   re /\w+/ rejects 'word_1'
+ok   re /\w+/ matches 'word1'
+ok   re /\s+/ matches ' 	
+'
+ok   re /\S/ rejects ' '
+ok   re /\i\c*/ matches '_x.y-1'
+ok   re /\i\c*/ rejects '1x'
+ok   re /\p{Lu}\p{Ll}+/ matches 'Hello'
+ok   re /\p{Lu}/ rejects 'h'
+ok   re /\P{L}+/ matches '123!'
+ok   re /\p{N}+/ matches '٣٤'
+ok   re /\p{IsBasicLatin}+/ matches 'abc'
+ok   re /\p{IsBasicLatin}/ rejects 'é'
+ok   re /\p{IsGreek}+/ matches 'αβ'
+ok   re /\p{Sc}/ matches '€'
+ok   re /\.\*\?\+\(\)\[\]\{\}\|\\\^\-/ matches '.*?+()[]{}|\^-'
+ok   re /[\-a]+/ matches '-a-'
+ok   re /\n\r\t/ matches '
+
+	'
+ok   re /(a|b)*c(a|b)*/ matches 'ababcba'
+ok   re /((a)(b))*/ matches ''
+ok   re /./ rejects '
+'
+ok   re /.+/ matches 'any thing'
+ok   re /ç+/ matches 'çç'
+ok   re /[a-/ is a syntax error
+ok   re /(ab/ is a syntax error
+ok   re /\p{Nope}/ is a syntax error
+ok   re /*a/ is a syntax error
+ok   re /a**/ is a syntax error
+ok   re determinism a|ab
+ok   re determinism ab|cd
+ok   am-1 automaton compiles
+ok   am-2 sequence accepted
+ok   am-3 sequence accepted
+ok   am-4 sequence rejected
+ok   am-5 sequence rejected
+ok   am-6 sequence rejected
+ok   am-7 next expected token after head is item
+FAIL am-8 push mode with a count transition does not crash  (/work/tests/generated/gen_cov_regexp.c:127: WIFEXITED(status))
+RESULT gen_cov_regexp checks=53 failures=1 skipped=0
+(exit 1)
+
+===== gen_cov_schematypes
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_schematypes.c -o /tmp/gen-2w-03-jzvok2l7/gen_cov_schematypes -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
+skip cov_schematypes-*  (needs SCHEMAS)
+RESULT gen_cov_schematypes checks=0 failures=0 skipped=1
+(exit 0)
+
+===== gen_cov_tree
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_tree.c -o /tmp/gen-2w-03-jzvok2l7/gen_cov_tree -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
+ok   cov_tree-1.1 xmlNewChild parses entity refs
+ok   cov_tree-1.2 xmlNewTextChild escapes
+ok   cov_tree-1.3 sibling order
+ok   cov_tree-1.4 element child API
+ok   cov_tree-1.5 xmlReplaceNode returns old node
+ok   cov_tree-1.6 unlink
+ok   cov_tree-1.7 node path
+ok   cov_tree-2.1 add content
+ok   cov_tree-2.2 adjacent text merged
+ok   cov_tree-2.3 merged content
+ok   cov_tree-2.4 xmlTextConcat
+ok   cov_tree-2.5 CDATA dump
+ok   cov_tree-2.6 char ref node
+ok   cov_tree-2.7 blank node
+ok   cov_tree-2.8 string to node list
+ok   cov_tree-2.9 node list raw string
+ok   cov_tree-3.1 set prop replaces
+ok   cov_tree-3.2 ns prop separate
+ok   cov_tree-3.3 no-ns prop
+ok   cov_tree-3.4 has prop
+ok   cov_tree-3.5 unset ns prop
+ok   cov_tree-3.6 unset prop
+ok   cov_tree-3.7 unset missing prop fails
+ok   cov_tree-4.1 inherited lang
+ok   cov_tree-4.2 inherited space
+ok   cov_tree-4.3 base resolution
+ok   cov_tree-5.1 search ns by prefix
+ok   cov_tree-5.2 search ns by href
+ok   cov_tree-5.3 unknown prefix
+ok   cov_tree-5.4 xml prefix is predefined
+ok   cov_tree-5.5 namespace list
+ok   cov_tree-5.6 copy keeps a valid ns
+ok   cov_tree-5.7 reconciliate
+ok   cov_tree-5.8 adopted node declares its ns
+ok   cov_tree-5.9 DOM wrap adopt
+ok   cov_tree-5.10 DOM wrap reconcile
+ok   cov_tree-6.1 valid NCName
+ok   cov_tree-6.2 colon not in NCName
+ok   cov_tree-6.3 QName
+ok   cov_tree-6.4 Name
+ok   cov_tree-6.5 NMTOKEN
+ok   cov_tree-6.6 split QName
+ok   cov_tree-6.7 split QName3
+ok   cov_tree-6.8 build QName
+ok   cov_tree-7.1 deep copy serializes identically
+ok   cov_tree-7.2 child list appended
+ok   cov_tree-7.4 fragment node type
+ok   cov_tree-7.3 copy prop
+ok   cov_tree-8.1 line numbers
+ok   cov_tree-8.2 entity ref kept without NOENT
+ok   cov_tree-8.3 content expands entity
+ok   cov_tree-8.4 list string keeps reference
+ok   cov_tree-8.6 list string in line expands
+ok   cov_tree-8.5 buffer content
+RESULT gen_cov_tree checks=54 failures=0 skipped=0
+(exit 0)
+
+===== gen_cov_valid
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_valid.c -o /tmp/gen-2w-03-jzvok2l7/gen_cov_valid -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
+skip cov_valid-*  (needs VALID)
+RESULT gen_cov_valid checks=0 failures=0 skipped=1
+(exit 0)
+
+===== gen_cov_writer
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_writer.c -o /tmp/gen-2w-03-jzvok2l7/gen_cov_writer -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
+ok   cov_writer-1.0 all calls succeed
+ok   cov_writer-1.1 XML declaration with standalone
+ok   cov_writer-1.2 '<' and '&' escaped in text
+ok   cov_writer-1.3 quote escaped in attribute
+ok   cov_writer-1.4 empty element self-closed
+ok   cov_writer-1.5 FullEndElement writes end tag
+ok   cov_writer-1.6 CDATA not escaped
+ok   cov_writer-1.7 base64 (RFC 4648)
+ok   cov_writer-1.8 binhex upper-case hex
+ok   cov_writer-1.9 raw written verbatim
+ok   cov_writer-1.10 format element
+ok   cov_writer-1.11 indentation
+ok   cov_writer-2.0 output is well-formed
+ok   cov_writer-2.1 attribute round-trips
+ok   cov_writer-2.2 format attribute
+ok   cov_writer-2.3 DTD default attribute applied
+ok   cov_writer-2.4 namespaced element
+ok   cov_writer-2.5 text round-trips
+ok   cov_writer-2.6 entity declared
+ok   cov_writer-2.7 standalone recorded
+ok   cov_writer-3.1 tree writer added element
+ok   cov_writer-3.2 tree writer content
+ok   cov_writer-3.3 tree writer attribute
+ok   cov_writer-4.1 doc writer creates a document
+ok   cov_writer-5.1 Latin-1 file parses back
+ok   cov_writer-5.2 attribute transcoded
+ok   cov_writer-5.3 unrepresentable char kept (char reference)
+ok   cov_writer-5.4 single quote char used
+ok   cov_writer-5.5 euro written as character reference
+ok   cov_writer-6.1 EndElement without StartElement fails
+ok   cov_writer-6.2 EndDTD without StartDTD writes nothing
+RESULT gen_cov_writer checks=31 failures=0 skipped=0
+(exit 0)
+
+===== gen_cov_xpath
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_xpath.c -o /tmp/gen-2w-03-jzvok2l7/gen_cov_xpath -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
+ok   cov_xpath-0 parse
+ok   s1 concat('a', 1, true()) = 'a1true'
+ok   s2 substring('12345', 1.5, 2.6) = '234'
+ok   s3 substring('12345', 0, 3) = '12'
+ok   s4 substring('12345', 0 div 0, 3) = ''
+ok   s5 substring('12345', -42, 1 div 0) = '12345'
+ok   s6 substring-before('1999/04/01', '/') = '1999'
+ok   s7 substring-after('1999/04/01', '/') = '04/01'
+ok   s8 substring-after('abc', 'z') = ''
+ok   s9 translate('bar', 'abc', 'ABC') = 'BAr'
+ok   s10 translate('--aaa--', 'abc-', 'ABC') = 'AAA'
+ok   s11 normalize-space(//book[2]/title) = 'Beta Gamma'
+ok   s12 string-length('héllo') = '5'
+ok   s13 contains(//book[1]/title, 'lph') = 'true'
+ok   s14 starts-with('libxml', 'lib') = 'true'
+ok   s15 string(//book[3]/title) = 'delta'
+ok   s16 x:upper(//book[3]/title) = 'DELTA'
+ok   n1 sum(//book/@price) = '27.5'
+ok   n2 floor(-1.5) = '-2'
+ok   n3 ceiling(-1.5) = '-1'
+ok   n4 round(2.5) = '3'
+ok   n5 round(-2.5) = '-2'
+ok   n6 7 mod 3 = '1'
+ok   n7 -7 mod 3 = '-1'
+ok   n8 7 div 2 = '3.5'
+ok   n9 1 div 0 = 'Infinity'
+ok   n10 -1 div 0 = '-Infinity'
+ok   n11 0 div 0 = 'NaN'
+ok   n12 number('  12.50 ') = '12.5'
+ok   n13 number('1e3') = '1000'
+ok   n14 count(//book[@year > $limit]) = '2'
+ok   n15 0.1 + 0.2 = 0.3 = 'false'
+ok   n16 100000000000000000000 = '1e+20'
+ok   n17 0.000001 = '1e-06'
+ok   b1 boolean(//nothing) = 'false'
+ok   b2 not(0) = 'true'
+ok   b3 //book/@year = 2005 = 'true'
+ok   b4 //book/@year != 2005 = 'true'
+ok   b5 //book/@price < 0 = 'true'
+ok   b6 //book/@year > //book/@price = 'true'
+ok   b7 //title = $who = 'false'
+ok   b8 normalize-space(//book[2]/title) = 'Beta Gamma' = 'true'
+ok   b9 true() = 'false' = 'true'
+ok   b10 lang('en') = 'false'
+ok   b11 count(//*[lang('en')]) = '9'
+ok   b12 count(//*[lang('fr')]) = '1'
+ok   a1 count(//title/ancestor::*) = '4'
+ok   a2 count(//book[2]/following-sibling::*) = '2'
+ok   a3 count(//book[2]/preceding-sibling::*) = '1'
+ok   a4 name(//book[2]/preceding-sibling::*[1]) = 'book'
+ok   a5 count(//book[1]/following::*) = '6'
+ok   a6 count(//book[3]/preceding::*) = '5'
+ok   a7 count(/descendant-or-self::node()) = '18'
+ok   a8 count(//book[1]/descendant-or-self::*) = '3'
+ok   a9 count(//book/attribute::*) = '9'
+ok   a10 count(/lib/namespace::*) = '2'
+ok   a11 count(//comment()) = '1'
+ok   a12 count(//processing-instruction('pi1')) = '1'
+ok   a13 count(//processing-instruction('other')) = '0'
+ok   a14 count(//text()) = '5'
+ok   a15 name(//title[.='delta']/parent::*/@id) = 'id'
+ok   a16 count(//book/self::book) = '3'
+ok   a17 local-name(//x:tag) = 'tag'
+ok   a18 name(//x:tag) = 'x:tag'
+ok   a19 namespace-uri(//x:tag) = 'urn:x'
+ok   a20 count(//book[1]/ancestor-or-self::*) = '2'
+ok   p1 //book[last()]/@id = 'b3'
+ok   p2 //book[position() = 2]/@id = 'b2'
+ok   p3 count(//book | //title | //book) = '6'
+ok   p4 (//book)[2]/title = '  Beta   Gamma '
+ok   p5 //book[title = 'Alpha']/following-sibling::book[1]/@id = 'b2'
+ok   p6 count(//book[@year >= 2005][@price > 0]) = '1'
+FAIL p7 id('b3 b1')[1]/@year = '1999'  (/work/tests/generated/gen_cov_xpath.c:33: got && strcmp(got, want) == 0)
+     got '2010'
+ok   p7b (id('b3 b1'))[1]/@year = '1999'
+ok   p8 count(id('b1 b2 nope')) = '2'
+ok   p9 string((//book/@year)[last()]) = '2010'
+ok   p10 count((//book)[position() > 1 and position() < 3]) = '1'
+ok   e1 unknown function is an error
+ok   e2 unknown variable is an error
+ok   e3 syntax error
+ok   e4 wrong arity
+ok   h1 intersection
+ok   h2 difference
+ok   h3 has same nodes
+ok   h4 leading
+ok   h5 trailing
+ok   h6 cast node-set to boolean
+ok   h7 cast number to string
+ok   c1 compiled eval with context node
+ok   c2 compiled eval to boolean
+ok   c3 xmlXPathOrderDocElems
+ok   c4 count(//book[1]/following::*) = '6'
+RESULT gen_cov_xpath checks=92 failures=1 skipped=0
+(exit 1)
+
 ===== gen_html_schemas
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_schemas.c -o /tmp/gen-2w-03-hjz7hxc8/gen_html_schemas -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_schemas.c -o /tmp/gen-2w-03-jzvok2l7/gen_html_schemas -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
 skip html_schemas-*  (needs HTML and SCHEMAS)
 RESULT gen_html_schemas checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_html_threads
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_threads.c -o /tmp/gen-2w-03-hjz7hxc8/gen_html_threads -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_threads.c -o /tmp/gen-2w-03-jzvok2l7/gen_html_threads -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
 ok   html_threads-1.0 reference serialization
 ok   html_threads-1.1 8 threads x 100 parses give identical output
 RESULT gen_html_threads checks=2 failures=0 skipped=0
 (exit 0)
 
 ===== gen_html_valid
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_valid.c -o /tmp/gen-2w-03-hjz7hxc8/gen_html_valid -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_valid.c -o /tmp/gen-2w-03-jzvok2l7/gen_html_valid -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
 skip html_valid-*  (needs HTML and VALID)
 RESULT gen_html_valid checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_html_zlib
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_zlib.c -o /tmp/gen-2w-03-hjz7hxc8/gen_html_zlib -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_zlib.c -o /tmp/gen-2w-03-jzvok2l7/gen_html_zlib -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
 skip html_zlib-*  (needs HTML and ZLIB)
 RESULT gen_html_zlib checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_relaxng_valid
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_relaxng_valid.c -o /tmp/gen-2w-03-hjz7hxc8/gen_relaxng_valid -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_relaxng_valid.c -o /tmp/gen-2w-03-jzvok2l7/gen_relaxng_valid -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
 skip relaxng_valid-*  (needs RELAXNG (built with SCHEMAS))
 RESULT gen_relaxng_valid checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_schemas_threads
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_schemas_threads.c -o /tmp/gen-2w-03-hjz7hxc8/gen_schemas_threads -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_schemas_threads.c -o /tmp/gen-2w-03-jzvok2l7/gen_schemas_threads -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
 skip schemas_threads-*  (needs SCHEMAS and THREADS)
 RESULT gen_schemas_threads checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_schemas_valid
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_schemas_valid.c -o /tmp/gen-2w-03-hjz7hxc8/gen_schemas_valid -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_schemas_valid.c -o /tmp/gen-2w-03-jzvok2l7/gen_schemas_valid -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
 skip schemas_valid-*  (needs SCHEMAS and VALID)
 RESULT gen_schemas_valid checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_schemas_zlib
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_schemas_zlib.c -o /tmp/gen-2w-03-hjz7hxc8/gen_schemas_zlib -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_schemas_zlib.c -o /tmp/gen-2w-03-jzvok2l7/gen_schemas_zlib -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
 skip schemas_zlib-*  (needs SCHEMAS and ZLIB)
 RESULT gen_schemas_zlib checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_valid_threads
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_valid_threads.c -o /tmp/gen-2w-03-hjz7hxc8/gen_valid_threads -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_valid_threads.c -o /tmp/gen-2w-03-jzvok2l7/gen_valid_threads -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
 skip valid_threads-*  (needs VALID and THREADS)
 RESULT gen_valid_threads checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_valid_zlib
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_valid_zlib.c -o /tmp/gen-2w-03-hjz7hxc8/gen_valid_zlib -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_valid_zlib.c -o /tmp/gen-2w-03-jzvok2l7/gen_valid_zlib -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
 skip valid_zlib-*  (needs VALID and ZLIB)
 RESULT gen_valid_zlib checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_xpath_html
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_html.c -o /tmp/gen-2w-03-hjz7hxc8/gen_xpath_html -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_html.c -o /tmp/gen-2w-03-jzvok2l7/gen_xpath_html -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
 ok   xpath_html-1.0 document parsed
 ok   xpath_html-1.1 tags are lower-cased, //p finds 2
 ok   xpath_html-1.2 XPath is case-sensitive, //P finds 0
@@ -74,26 +617,26 @@ RESULT gen_xpath_html checks=8 failures=0 skipped=0
 (exit 0)
 
 ===== gen_xpath_schemas
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_schemas.c -o /tmp/gen-2w-03-hjz7hxc8/gen_xpath_schemas -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_schemas.c -o /tmp/gen-2w-03-jzvok2l7/gen_xpath_schemas -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
 skip xpath_schemas-*  (needs SCHEMAS)
 RESULT gen_xpath_schemas checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_xpath_threads
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_threads.c -o /tmp/gen-2w-03-hjz7hxc8/gen_xpath_threads -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_threads.c -o /tmp/gen-2w-03-jzvok2l7/gen_xpath_threads -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
 ok   xpath_threads-1.0 setup
 ok   xpath_threads-1.1 8 threads x 200 evaluations all give 4950
 RESULT gen_xpath_threads checks=2 failures=0 skipped=0
 (exit 0)
 
 ===== gen_xpath_zlib
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_zlib.c -o /tmp/gen-2w-03-hjz7hxc8/gen_xpath_zlib -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_zlib.c -o /tmp/gen-2w-03-jzvok2l7/gen_xpath_zlib -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
 skip xpath_zlib-*  (needs XPATH and ZLIB)
 RESULT gen_xpath_zlib checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_zlib_threads
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_zlib_threads.c -o /tmp/gen-2w-03-hjz7hxc8/gen_zlib_threads -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_zlib_threads.c -o /tmp/gen-2w-03-jzvok2l7/gen_zlib_threads -L /home/tester/ens491-work/builds/2w-03/.libs -lxml2 -lpthread --coverage
 skip zlib_threads-*  (needs ZLIB and THREADS)
 RESULT gen_zlib_threads checks=0 failures=0 skipped=1
 (exit 0)

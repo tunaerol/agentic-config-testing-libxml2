@@ -21,6 +21,7 @@
 static int gen_checks, gen_failures, gen_skipped;
 
 #define CHECK(name, cond) do { \
+    if (!gen_checks) setvbuf(stdout, NULL, _IONBF, 0); /* keep output if a test crashes */ \
     gen_checks++; \
     if (cond) printf("ok   %s\n", name); \
     else { gen_failures++; printf("FAIL %s  (%s:%d: %s)\n", name, __FILE__, __LINE__, #cond); } \

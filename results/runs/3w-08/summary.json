@@ -19,7 +19,7 @@
     "--with-threads"
   ],
   "libxml2_source": "/opt/libxml2-2.15.4",
-  "started": "2026-12-08T09:11:19",
+  "started": "2026-12-08T09:47:21",
   "machine": "Linux x86_64",
   "build": {
     "cflags": "-O0 -g --coverage -fprofile-update=atomic",
@@ -147,7 +147,7 @@
       },
       "fuzz": {
         "exit_code": 0,
-        "seconds": 7,
+        "seconds": 6,
         "status": "passed"
       }
     },
@@ -177,6 +177,6 @@
     "branch_covered": 13954,
     "branch_total": 29208
   },
-  "finished": "2026-12-08T09:11:46",
+  "finished": "2026-12-08T09:47:48",
   "result": "done"
 }

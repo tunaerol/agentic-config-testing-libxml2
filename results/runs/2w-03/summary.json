@@ -19,12 +19,12 @@
     "--with-threads"
   ],
   "libxml2_source": "/opt/libxml2-2.15.4",
-  "started": "2026-12-08T09:06:09",
+  "started": "2026-12-08T09:42:06",
   "machine": "Linux x86_64",
   "build": {
     "cflags": "-O0 -g --coverage -fprofile-update=atomic",
     "exit_code": 0,
-    "seconds": 6,
+    "seconds": 7,
     "status": "ok"
   },
   "effective_options": {
@@ -77,11 +77,11 @@
     "status": "ok"
   },
   "tests": {
-    "seconds": 17,
+    "seconds": 18,
     "steps": {
       "runtest": {
         "exit_code": 0,
-        "seconds": 3,
+        "seconds": 4,
         "status": "passed",
         "tests": 3032,
         "errors": 0
@@ -174,9 +174,9 @@
     "function_covered": 1878,
     "function_total": 2056,
     "branch_percent": 49.7,
-    "branch_covered": 18185,
+    "branch_covered": 18184,
     "branch_total": 36567
   },
-  "finished": "2026-12-08T09:06:33",
+  "finished": "2026-12-08T09:42:33",
   "result": "done"
 }

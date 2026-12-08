@@ -62,3 +62,10 @@ generated tests add. Each file ends with a machine-readable `RESULT ... checks= 
 | Covering arrays | 2-way (ACTS) | 2-way and 3-way (own generator + verifier, ACTS model included) |
 | Coverage boundary | `sqlite3.c` | libxml2's top-level `.c` files |
 | Generated tests | Tcl, SQLite's `tester.tcl` | C, libxml2 public API, `#ifdef` guards like libxml2's own tests |
+
+## Run-to-run variation
+
+The whole pipeline was run twice (before each round of generated tests). Build, option check and every
+test result were identical; line coverage differed by at most 5 lines per configuration, probably from
+thread timing in the threaded tests (not verified). The tables use the second run. `run_generated.py`
+must follow a fresh `run_config.py` run, because it adds to the same coverage counters.

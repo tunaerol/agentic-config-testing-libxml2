@@ -135,8 +135,8 @@ Making all in .
 make[2]: Entering directory '/home/tester/ens491-work/builds/3w-04'
   CC       xmllint-xmllint.o
   CC       xmllint-lintmain.o
-  CC       xmllint-shell.o
   CC       libxml2_la-buf.lo
+  CC       xmllint-shell.o
   CC       libxml2_la-chvalid.lo
   CC       libxml2_la-dict.lo
   CC       libxml2_la-entities.lo
@@ -167,7 +167,6 @@ make[2]: Entering directory '/home/tester/ens491-work/builds/3w-04'
   CC       libxml2_la-pattern.lo
   CC       libxml2_la-xmlreader.lo
   CC       libxml2_la-xmlregexp.lo
-  CC       libxml2_la-xmlwriter.lo
 /opt/libxml2-2.15.4/xmlreader.c: In function 'xmlTextReaderValidatePush':
 /opt/libxml2-2.15.4/xmlreader.c:896:16: warning: unused variable 'node' [-Wunused-variable]
   896 |     xmlNodePtr node = reader->node;
@@ -186,14 +185,15 @@ make[2]: Entering directory '/home/tester/ens491-work/builds/3w-04'
 /opt/libxml2-2.15.4/xmlreader.c:993:16: warning: unused variable 'node' [-Wunused-variable]
   993 |     xmlNodePtr node = reader->node;
       |                ^~~~
+  CC       libxml2_la-xmlwriter.lo
   CC       libxml2_la-xinclude.lo
   CC       libxml2_la-xpath.lo
   CC       libxml2_la-xlink.lo
   CC       libxml2_la-xpointer.lo
   CC       xmlcatalog-xmlcatalog.o
   CCLD     libxml2.la
-  CCLD     xmlcatalog
   CCLD     xmllint
+  CCLD     xmlcatalog
 make[2]: Leaving directory '/home/tester/ens491-work/builds/3w-04'
 Making all in example
 make[2]: Entering directory '/home/tester/ens491-work/builds/3w-04/example'

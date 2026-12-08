@@ -19,7 +19,7 @@
     "--with-threads"
   ],
   "libxml2_source": "/opt/libxml2-2.15.4",
-  "started": "2026-12-08T09:04:57",
+  "started": "2026-12-08T09:40:52",
   "machine": "Linux x86_64",
   "build": {
     "cflags": "-O0 -g --coverage -fprofile-update=atomic",
@@ -177,15 +177,15 @@
     "files": "libxml2 library sources (*.c at top level)",
     "full_report": "/home/tester/ens491-work/coverage/2w-01.json",
     "line_percent": 64.8,
-    "line_covered": 39825,
+    "line_covered": 39828,
     "line_total": 61417,
     "function_percent": 91.8,
     "function_covered": 2408,
     "function_total": 2623,
     "branch_percent": 53.5,
-    "branch_covered": 28456,
+    "branch_covered": 28458,
     "branch_total": 53170
   },
-  "finished": "2026-12-08T09:05:36",
+  "finished": "2026-12-08T09:41:31",
   "result": "done"
 }

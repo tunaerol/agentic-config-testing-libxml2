@@ -1,5 +1,5 @@
-lines: 60.0% (23701 out of 39494)
+lines: 60.0% (23704 out of 39494)
 functions: 91.1% (1752 out of 1924)
-branches: 47.9% (16207 out of 33855)
+branches: 47.9% (16210 out of 33855)
 (INFO) Reading coverage data...
 (INFO) Writing coverage report...

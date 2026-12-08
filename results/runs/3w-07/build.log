@@ -131,8 +131,8 @@ Making all in .
 make[2]: Entering directory '/home/tester/ens491-work/builds/3w-07'
   CC       xmllint-xmllint.o
   CC       xmllint-shell.o
-  CC       libxml2_la-buf.lo
   CC       xmllint-lintmain.o
+  CC       libxml2_la-buf.lo
   CC       libxml2_la-chvalid.lo
   CC       libxml2_la-dict.lo
   CC       libxml2_la-entities.lo
@@ -169,8 +169,8 @@ make[2]: Entering directory '/home/tester/ens491-work/builds/3w-07'
   CC       libxml2_la-xpointer.lo
   CC       xmlcatalog-xmlcatalog.o
   CCLD     libxml2.la
-  CCLD     xmlcatalog
   CCLD     xmllint
+  CCLD     xmlcatalog
 make[2]: Leaving directory '/home/tester/ens491-work/builds/3w-07'
 Making all in example
 make[2]: Entering directory '/home/tester/ens491-work/builds/3w-07/example'

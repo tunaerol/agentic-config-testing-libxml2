@@ -19,12 +19,12 @@
     "--without-threads"
   ],
   "libxml2_source": "/opt/libxml2-2.15.4",
-  "started": "2026-12-08T09:07:25",
+  "started": "2026-12-08T09:43:23",
   "machine": "Linux x86_64",
   "build": {
     "cflags": "-O0 -g --coverage -fprofile-update=atomic",
     "exit_code": 0,
-    "seconds": 5,
+    "seconds": 6,
     "status": "ok"
   },
   "effective_options": {
@@ -106,7 +106,7 @@
       },
       "testdict": {
         "exit_code": 0,
-        "seconds": 3,
+        "seconds": 2,
         "status": "passed"
       },
       "testparser": {
@@ -146,7 +146,7 @@
       },
       "fuzz": {
         "exit_code": 0,
-        "seconds": 7,
+        "seconds": 6,
         "status": "passed"
       }
     },
@@ -176,6 +176,6 @@
     "branch_covered": 13920,
     "branch_total": 29190
   },
-  "finished": "2026-12-08T09:07:50",
+  "finished": "2026-12-08T09:43:49",
   "result": "done"
 }

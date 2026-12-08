@@ -138,8 +138,8 @@ make[3]: Leaving directory '/home/tester/ens491-work/builds/2w-05/include'
 make[2]: Leaving directory '/home/tester/ens491-work/builds/2w-05/include'
 Making all in .
 make[2]: Entering directory '/home/tester/ens491-work/builds/2w-05'
-  CC       xmllint-shell.o
   CC       xmllint-xmllint.o
+  CC       xmllint-shell.o
   CC       xmllint-lintmain.o
   CC       libxml2_la-buf.lo
   CC       libxml2_la-chvalid.lo
@@ -153,11 +153,11 @@ make[2]: Entering directory '/home/tester/ens491-work/builds/2w-05'
   CC       libxml2_la-parser.lo
   CC       libxml2_la-parserInternals.lo
   CC       libxml2_la-SAX2.lo
-  CC       libxml2_la-threads.lo
 /opt/libxml2-2.15.4/SAX2.c: In function 'xmlSAX1Attribute':
 /opt/libxml2-2.15.4/SAX2.c:959:55: warning: unused parameter 'prefix' [-Wunused-parameter]
   959 |                  const xmlChar *value, const xmlChar *prefix)
       |                                        ~~~~~~~~~~~~~~~^~~~~~
+  CC       libxml2_la-threads.lo
   CC       libxml2_la-tree.lo
   CC       libxml2_la-uri.lo
   CC       libxml2_la-valid.lo
@@ -170,9 +170,6 @@ make[2]: Entering directory '/home/tester/ens491-work/builds/2w-05'
   CC       libxml2_la-xmlsave.lo
   CC       libxml2_la-pattern.lo
   CC       libxml2_la-xmlreader.lo
-  CC       libxml2_la-xmlregexp.lo
-  CC       libxml2_la-xmlwriter.lo
-  CC       libxml2_la-xinclude.lo
 /opt/libxml2-2.15.4/xmlreader.c: In function 'xmlTextReaderValidatePush':
 /opt/libxml2-2.15.4/xmlreader.c:896:16: warning: unused variable 'node' [-Wunused-variable]
   896 |     xmlNodePtr node = reader->node;
@@ -191,10 +188,13 @@ make[2]: Entering directory '/home/tester/ens491-work/builds/2w-05'
 /opt/libxml2-2.15.4/xmlreader.c:993:16: warning: unused variable 'node' [-Wunused-variable]
   993 |     xmlNodePtr node = reader->node;
       |                ^~~~
+  CC       libxml2_la-xmlregexp.lo
+  CC       libxml2_la-xmlwriter.lo
+  CC       libxml2_la-xinclude.lo
   CC       xmlcatalog-xmlcatalog.o
   CCLD     libxml2.la
-  CCLD     xmllint
   CCLD     xmlcatalog
+  CCLD     xmllint
 make[2]: Leaving directory '/home/tester/ens491-work/builds/2w-05'
 Making all in example
 make[2]: Entering directory '/home/tester/ens491-work/builds/2w-05/example'
@@ -212,13 +212,13 @@ $ make -j4 runtest testrecurse testapi testcatalog testchar testdict testparser 
   CC       testapi.o
   CC       testcatalog.o
   CC       testchar.o
+  CC       testdict.o
 /opt/libxml2-2.15.4/runtest.c:2035:1: warning: ‘endElementBnd’ defined but not used [-Wunused-function]
  2035 | endElementBnd(void *ctx, const xmlChar *name) {
       | ^~~~~~~~~~~~~
 /opt/libxml2-2.15.4/runtest.c:2021:1: warning: ‘startElementBnd’ defined but not used [-Wunused-function]
  2021 | startElementBnd(void *ctx, const xmlChar *xname, const xmlChar **atts) {
       | ^~~~~~~~~~~~~~~
-  CC       testdict.o
   CC       testparser.o
   CC       testModule.o
   CC       runxmlconf.o

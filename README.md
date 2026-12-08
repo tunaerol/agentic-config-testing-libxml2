@@ -95,7 +95,7 @@ Full table with per-program results: [results/coverage_table.md](results/coverag
 | 3w-07 | ✓ | | ✓ | ✓ | | | 4,683 | 11 | runtest | 64.8% | 53.5% |
 | 3w-08 | | | | ✓ | | ✓ | 2,733 | 41 | runtest, scripts | 59.5% | 47.8% |
 | 3w-09 | | | ✓ | | ✓ | ✓ | 2,953 | 40 | runtest, scripts | 61.9% | 50.7% |
-| 3w-10 | ✓ | ✓ | ✓ | | | ✓ | 5,098 | 4 | **runsuite** | 65.2% | 54.0% |
+| 3w-10 | ✓ | ✓ | ✓ | | | ✓ | 5,098 | 4 | **runsuite** | 65.3% | 54.0% |
 | 3w-11 | | ✓ | ✓ | ✓ | ✓ | | 3,026 | 30 | runtest, scripts | 63.7% | 52.5% |
 | 3w-12 | ✓ | | | | ✓ | | 2,334 | 10 | runtest | 60.0% | 47.8% |
 
@@ -115,7 +115,7 @@ every *pair* misses? → [results/array_comparison.md](results/array_comparison.
 | | 2-way | 3-way |
 |---|--:|--:|
 | Configurations | 6 | 12 |
-| Build + test time, sum | 161 s | 338 s |
+| Build + test time, sum | 161 s | 340 s |
 | Pairs covered | 60/60 | 60/60 |
 | Triples covered | 112/160 | 160/160 |
 | Union line coverage (lines covered in at least one row) | 65.8% | 65.8% (+5 lines) |
@@ -164,10 +164,41 @@ the defect (SCHEMAS on, VALID off) but XPATH off, so its suite stays silent; the
 `gen_relaxng_valid.c` (no XPath needed) fails there and in 3w-09 too. Verified: compiled out in source,
 reproduced by the generated test in all four SCHEMAS-on/VALID-off configurations, passes in all others.
 
-### 5.4 Smaller observations
+### 5.4 Run-to-run note
+
+The native suites were run twice (before each round of AI tests). Coverage differed by at most 5 lines per
+configuration between the two runs, probably from thread timing in the threaded tests (*not verified*);
+the failures were identical. All tables use the second run.
+
+### 5.5 `id('b3 b1')[1]` selects b3 instead of b1 &nbsp;·&nbsp; *found by the coverage-directed AI tests*
+
+XPath 1.0 (3.3) filters the node-set of a filter expression in **document order**, so the first node of
+`id('b3 b1')` is b1, whichever order the IDs are written in. libxml2 returns b3 for `id('b3 b1')[1]`
+and `id('b3 b1')[position()=1]`, but b1 for `(id('b3 b1'))[1]`, for `id('b3 b1')/@id` and for
+`id('b3 b1')[last()]`, so the predicate sees the IDs in argument order. Independent of the options
+(every XPATH-on build). Whether it is already known upstream: *not verified* (libxml2's issue tracker
+could not be reached from the build environment).
+
+### 5.6 Push-mode regular-expression execution crashes on a count transition &nbsp;·&nbsp; *found by the coverage-directed AI tests*
+
+An automaton with a counted transition (`xmlAutomataNewCountTrans`, min 1, max 3) compiles, but
+`xmlRegExecPushString` crashes with a NULL pointer dereference on the second token
+(`xmlRegExecPushStringInternal`, `xmlregexp.c:4048`: `exec->inputStack` is used, but it exists only
+in the non-push mode). Reproduced with AddressSanitizer. The function is marked *"@deprecated Internal
+function, don't use"*, and libxml2's own schema code uses the `...CountTrans2` variant, so ordinary users
+are probably not affected. Independent of the options.
+
+### 5.7 `xmlTextReaderIsDefault` is a stub &nbsp;·&nbsp; *found by the coverage-directed AI tests*
+
+Documented as returning 1 for an attribute *"generated from the default value defined in the DTD or
+schema"*, but the implementation always returns 0 (`xmlreader.c:3558`).
+
+### 5.8 Smaller observations
 
 - **runsuite and runxmlconf can "pass" with 0 tests.** runsuite when XPATH or SCHEMAS is off;
   runxmlconf always here, because the W3C conformance suite is not in the libxml2 repository.
+- **XPath number formatting and parsing deviate from XPath 1.0 on purpose:** `number('1e3')` is 1000
+  (XPath 1.0: NaN) and `string(1e20)` is `1e+20` (XPath 1.0: no exponent). Recorded in `gen_cov_xpath.c`.
 - **Compressed input and schemas (characterization).** `xmlSchemaValidateFile()` ignores its `options`
   argument ("currently unused"), so since 2.14 (decompression is opt-in with `XML_PARSE_UNZIP`) it cannot
   validate a `.gz` instance, and `xmlSchemaNewParserCtxt()` cannot read a `.gz` schema. The HTML parser has no
@@ -176,13 +207,29 @@ reproduced by the generated test in all four SCHEMAS-on/VALID-off configurations
 
 ## 6. AI-generated tests
 
+Two rounds, 23 C files in [tests/generated](tests/generated/), all run on all 19 configurations.
+
+| Round | Aim | Files | Coverage effect (default build) |
+|---|---|--:|---|
+| 1 | one test per **option pair** that libxml2's tests never check together (14 of 15 pairs, [feature map](tests/existing/feature-map.md)) + Relax NG × VALID | 15 | 65.7% → 65.9% (+92 lines) |
+| 2 | the **largest uncovered code**: xmlwriter, XPath, tree, xmlreader, schema types, regexp/automata, save/URI/encoding/debug, DTD validation | 8 | → **69.8%** (+2,588 lines in total) |
+
+**Coverage before → after, both rounds together** (full table: [results/generated/coverage_ab.md](results/generated/coverage_ab.md)):
+
+| | Line coverage | Branch coverage | Functions |
+|---|--:|--:|--:|
+| default build | 65.7% → **69.8%** | 54.5% → **57.7%** | 2,530 → 2,571 |
+| range over the 18 array configurations | +3.9 to +7.2 points | +3.1 to +5.4 points | +41 to +49 |
+
+The gain is largest where options are off (less code in total, and the new tests cover common modules
+such as tree, writer and XPath that every build contains). The biggest single gains (default build): `xmlwriter.c`
+22% → 65% (+889 lines), `tree.c` 51% → 62% (+423), `xpath.c` 61% → 68% (+401), `debugXML.c` (+201).
+
 | Step | Result |
 |---|---|
-| **Find the gaps** | We mapped libxml2's test sources to the option macros that guard them ([feature map](tests/existing/feature-map.md)). **14 of the 15** option pairs are never guarded together (only XPATH × VALID is). A proxy, as in the SQLite study. |
-| **Write tests** | An LLM wrote 15 C test files against the libxml2 API: one per unguarded pair, plus `gen_relaxng_valid.c` for finding 5.3. → [tests/generated](tests/generated/) |
-| **Validate** | Every file was run on all 19 configurations. In round 1, 3 expectations were wrong (the LLM's mistakes) and were corrected with the reason in a comment; this is recorded, not hidden. |
-| **Find** | `gen_relaxng_valid` fails in all 4 configurations with SCHEMAS on and VALID off, including two where libxml2's own suite is silent (finding 5.3). |
-| **Measure** | +0 to +105 lines per configuration (at most 0.23 percentage points). New lines are mostly option-pair code that the native suite never runs, e.g. `xmlValidateDtd()` (DTD validation of an HTML document), XPath number comparisons, `xmlSAXParseDTD()`, and Schema error formatting for HTML nodes. → [before/after](results/generated/coverage_ab.md) |
+| **Validate** | Every file × every configuration (437 runs). Wrong expectations made by the LLM (3 in round 1, about 15 in round 2) were corrected with the reason in a comment next to the check; this is recorded, not hidden. → [tests/generated/README.md](tests/generated/README.md) |
+| **Find** | Round 1: `gen_relaxng_valid` fails in all 4 configurations with SCHEMAS on and VALID off, two of which libxml2's own suite does not catch (5.3). Round 2: three option-independent findings (5.5–5.7), kept failing on purpose. |
+| **Limits** | The round-2 tests are aimed at coverage, not at option interactions: they raise every configuration about equally. Most of the remaining uncovered code is error handling (memory failures, I/O errors) and rarely used API. |
 
 As in the SQLite study, the AI worked step by step in a session; it is not yet an autonomous agent.
 

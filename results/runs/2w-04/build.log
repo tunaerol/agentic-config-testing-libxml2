@@ -196,8 +196,8 @@ $ make -j4 runtest testrecurse testapi testcatalog testchar testdict testparser 
   CC       runxmlconf.o
   CC       runsuite.o
   CC       testdso.lo
-  CCLD     runtest
   CCLD     testrecurse
+  CCLD     testapi
   CCLD     testcatalog
   CCLD     testchar
   CCLD     testdict
@@ -206,4 +206,4 @@ $ make -j4 runtest testrecurse testapi testcatalog testchar testdict testparser 
   CCLD     runxmlconf
   CCLD     runsuite
   CCLD     testdso.la
-  CCLD     testapi
+  CCLD     runtest

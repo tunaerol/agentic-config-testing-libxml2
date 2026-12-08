@@ -135,10 +135,10 @@ make[3]: Leaving directory '/home/tester/ens491-work/builds/3w-08/include'
 make[2]: Leaving directory '/home/tester/ens491-work/builds/3w-08/include'
 Making all in .
 make[2]: Entering directory '/home/tester/ens491-work/builds/3w-08'
-  CC       xmllint-shell.o
   CC       xmllint-xmllint.o
-  CC       libxml2_la-buf.lo
+  CC       xmllint-shell.o
   CC       xmllint-lintmain.o
+  CC       libxml2_la-buf.lo
   CC       libxml2_la-chvalid.lo
   CC       libxml2_la-dict.lo
   CC       libxml2_la-entities.lo
@@ -168,8 +168,8 @@ make[2]: Entering directory '/home/tester/ens491-work/builds/3w-08'
   CC       libxml2_la-xinclude.lo
   CC       xmlcatalog-xmlcatalog.o
   CCLD     libxml2.la
-  CCLD     xmlcatalog
   CCLD     xmllint
+  CCLD     xmlcatalog
 make[2]: Leaving directory '/home/tester/ens491-work/builds/3w-08'
 Making all in example
 make[2]: Entering directory '/home/tester/ens491-work/builds/3w-08/example'
@@ -186,19 +186,20 @@ $ make -j4 runtest testrecurse testapi testcatalog testchar testdict testparser 
   CC       testapi.o
   CC       testrecurse.o
   CC       testcatalog.o
-  CC       testchar.o
 /opt/libxml2-2.15.4/runtest.c:2035:1: warning: ‘endElementBnd’ defined but not used [-Wunused-function]
  2035 | endElementBnd(void *ctx, const xmlChar *name) {
       | ^~~~~~~~~~~~~
 /opt/libxml2-2.15.4/runtest.c:2021:1: warning: ‘startElementBnd’ defined but not used [-Wunused-function]
  2021 | startElementBnd(void *ctx, const xmlChar *xname, const xmlChar **atts) {
       | ^~~~~~~~~~~~~~~
+  CC       testchar.o
   CC       testdict.o
   CC       testparser.o
   CC       testModule.o
   CC       runxmlconf.o
   CC       runsuite.o
   CC       testdso.lo
+  CCLD     runtest
   CCLD     testrecurse
   CCLD     testapi
   CCLD     testcatalog
@@ -209,4 +210,3 @@ $ make -j4 runtest testrecurse testapi testcatalog testchar testdict testparser 
   CCLD     runxmlconf
   CCLD     runsuite
   CCLD     testdso.la
-  CCLD     runtest

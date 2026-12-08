@@ -132,8 +132,8 @@ make[3]: Leaving directory '/home/tester/ens491-work/builds/2w-02/include'
 make[2]: Leaving directory '/home/tester/ens491-work/builds/2w-02/include'
 Making all in .
 make[2]: Entering directory '/home/tester/ens491-work/builds/2w-02'
-  CC       xmllint-shell.o
   CC       xmllint-xmllint.o
+  CC       xmllint-shell.o
   CC       xmllint-lintmain.o
   CC       libxml2_la-buf.lo
   CC       libxml2_la-chvalid.lo
