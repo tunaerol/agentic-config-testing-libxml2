@@ -1,0 +1,134 @@
+{
+ "configuration": "3w-03",
+ "tests": {
+  "gen_html_schemas": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_html_threads": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_html_valid": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_html_zlib": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_relaxng_valid": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_schemas_threads": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_schemas_valid": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_schemas_zlib": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_valid_threads": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_valid_zlib": {
+   "checks": 4,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_xpath_html": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_xpath_schemas": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_xpath_threads": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_xpath_zlib": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_zlib_threads": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  }
+ },
+ "before": {
+  "line_covered": 20719,
+  "line_total": 34831,
+  "function_covered": 1534,
+  "branch_covered": 13938,
+  "branch_total": 29216
+ },
+ "after": {
+  "line_covered": 20721,
+  "line_total": 34831,
+  "function_covered": 1534,
+  "branch_covered": 13941,
+  "branch_total": 29216
+ },
+ "new_lines_by_file": {
+  "parser.c": [
+   10460
+  ],
+  "parserInternals.c": [
+   2514
+  ]
+ },
+ "new_lines": 2,
+ "lines_lost_sanity_check": 0
+}

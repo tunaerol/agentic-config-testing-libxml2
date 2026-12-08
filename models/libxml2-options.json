@@ -1,0 +1,14 @@
+{
+  "system": "libxml2",
+  "version": "2.15.4",
+  "source": "https://github.com/GNOME/libxml2/tree/v2.15.4 (commit 96498992efa48d52b0e8b83058bd88dbdaf153c1)",
+  "note": "'on' passes --with-<x> to configure, 'off' passes --without-<x>. 'feature' is the word xmllint --version prints under 'compiled with:' when the module is built in; scripts/run_config.py checks it after every build.",
+  "options": {
+    "XPATH":   {"values": ["off", "on"], "on": ["--with-xpath"],   "off": ["--without-xpath"],   "feature": "XPath",    "default": "on"},
+    "HTML":    {"values": ["off", "on"], "on": ["--with-html"],    "off": ["--without-html"],    "feature": "HTML",     "default": "on"},
+    "SCHEMAS": {"values": ["off", "on"], "on": ["--with-schemas"], "off": ["--without-schemas"], "feature": "Schemas",  "default": "on"},
+    "VALID":   {"values": ["off", "on"], "on": ["--with-valid"],   "off": ["--without-valid"],   "feature": "DTDValid", "default": "on"},
+    "ZLIB":    {"values": ["off", "on"], "on": ["--with-zlib"],    "off": ["--without-zlib"],    "feature": "Zlib",     "default": "off"},
+    "THREADS": {"values": ["off", "on"], "on": ["--with-threads"], "off": ["--without-threads"], "feature": "Threads",  "default": "on"}
+  }
+}

@@ -1,0 +1,209 @@
+{
+ "configuration": "2w-01",
+ "tests": {
+  "gen_html_schemas": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_html_threads": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_html_valid": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_html_zlib": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_relaxng_valid": {
+   "checks": 3,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_schemas_threads": {
+   "checks": 2,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_schemas_valid": {
+   "checks": 7,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_schemas_zlib": {
+   "checks": 5,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_valid_threads": {
+   "checks": 1,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_valid_zlib": {
+   "checks": 4,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_xpath_html": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_xpath_schemas": {
+   "checks": 5,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_xpath_threads": {
+   "checks": 2,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_xpath_zlib": {
+   "checks": 3,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_zlib_threads": {
+   "checks": 1,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  }
+ },
+ "before": {
+  "line_covered": 39825,
+  "line_total": 61417,
+  "function_covered": 2408,
+  "branch_covered": 28456,
+  "branch_total": 53170
+ },
+ "after": {
+  "line_covered": 39894,
+  "line_total": 61417,
+  "function_covered": 2410,
+  "branch_covered": 28508,
+  "branch_total": 53170
+ },
+ "new_lines_by_file": {
+  "parser.c": [
+   10460
+  ],
+  "parserInternals.c": [
+   2514
+  ],
+  "tree.c": [
+   3168,
+   3169,
+   3174,
+   3175,
+   3179,
+   3180,
+   3181,
+   3182,
+   3184
+  ],
+  "xmlschemas.c": [
+   2221,
+   2259,
+   2264,
+   2432,
+   9341,
+   10335,
+   10337,
+   10338,
+   10346,
+   10428,
+   10429,
+   10434,
+   20911
+  ],
+  "xmlschemastypes.c": [
+   1066,
+   1067
+  ],
+  "xpath.c": [
+   4538,
+   4539,
+   4543,
+   4544,
+   4546,
+   5060,
+   5062,
+   5066,
+   5067,
+   5072,
+   5073,
+   5074,
+   5075,
+   5076,
+   5077,
+   5078,
+   5079,
+   5080,
+   5081,
+   5082,
+   5083,
+   5089,
+   5090,
+   5091,
+   5271,
+   5273,
+   5274,
+   5277,
+   5278,
+   5279,
+   5886,
+   5890,
+   5891,
+   5898,
+   8035,
+   8036,
+   8039,
+   8041,
+   8042,
+   8043,
+   8044,
+   8047,
+   8048
+  ]
+ },
+ "new_lines": 69,
+ "lines_lost_sanity_check": 0
+}

@@ -1,0 +1,188 @@
+
+===== runtest: ./runtest
+
+$ ./runtest
+## XML regression tests
+## XML regression tests on memory
+## XML entity subst regression tests
+## XML Namespaces regression tests
+## Reader regression tests
+## Reader entities substitution regression tests
+## Reader on memory regression tests
+## Walker regression tests
+## SAX1 callbacks regression tests
+## SAX2 callbacks regression tests
+## SAX2 callbacks regression tests with entity substitution
+## XML push regression tests
+## XML push boundary tests
+## HTML regression tests
+## HTML regression tests from file descriptor
+## Push HTML regression tests
+## Push HTML boundary tests
+## HTML SAX regression tests
+## HTML tokenization tests
+## XInclude regression tests
+## XInclude xmlReader regression tests
+## XInclude regression tests stripping include nodes
+## XInclude xmlReader regression tests stripping include nodes
+## XInclude regression tests without reader
+## XInclude issue1120 regression tests
+## XInclude xmlXIncludeProcess() issue1120 regression tests
+## XPath expressions regression tests
+## XPath document queries regression tests
+## XPointer document queries regression tests
+## URI parsing tests
+## URI base composition tests
+## Path URI conversion tests
+## Schemas regression tests
+## Schemas XSI assembly tests
+## Relax-NG regression tests
+## Relax-NG include limit tests
+## Relax-NG streaming regression tests
+## Pattern regression tests
+## C14N with comments regression tests
+## C14N without comments regression tests
+## C14N exclusive without comments regression tests
+## C14N 1.1 without comments regression tests
+## SVG parsing regression tests
+## Regexp regression tests
+## Automata regression tests
+## xmlReaderForFd memory leak tests
+## xmlReaderForFdGz memory leak tests
+## xmlTextReaderReadOuterXml copy XML_DTD_NODE
+## xmlCopyEntity children test
+## xml Entity values normalization
+Total 3078 tests, no errors
+
+===== testrecurse: ./testrecurse
+
+$ ./testrecurse
+## Parsing recursive test cases
+## Parsing recursive test cases (no substitution)
+## Parsing recursive test cases (SAX)
+## Parsing recursive test cases (SAX, no substitution)
+## Parsing non-recursive test cases
+## Parsing non-recursive test cases (SAX)
+## Parsing non-recursive huge case
+## Parsing non-recursive huge case (no substitution)
+## Parsing non-recursive huge case (SAX)
+## Parsing non-recursive huge case (SAX, no substitution)
+## Parsing non-recursive huge DTD case
+Total 49 tests, no errors
+
+===== testapi: ./testapi
+
+$ ./testapi
+
+===== testcatalog: ./testcatalog
+
+$ ./testcatalog
+
+===== testchar: ./testchar
+
+$ ./testchar
+testing char range: 1 2 3 4 done
+testing 1 byte char in document: 1 2 3 4 done
+testing 2 byte char in document: 1 2 3 4 done
+
+===== testdict: ./testdict
+
+$ ./testdict
+
+===== testparser: ./testparser
+
+$ ./testparser
+I/O warning : failed to load "http://example.invalid/imported.xsd": No such file or directory
+test/schemas/v012-reader-schema-main.xsd:4: element import: Schemas parser warning : Element '{http://www.w3.org/2001/XMLSchema}import': Failed to locate a schema at location 'http://example.invalid/imported.xsd'. Skipping the import.
+test/schemas/v012-reader-schema-main.xsd:5: element element: Schemas parser error : element decl. 'doc', attribute 'type': The QName value '{urn:remote}RemoteType' does not resolve to a(n) type definition.
+doc.xml:2: Schemas validity error : Element 'e': 'not-an-intnot-an-int' is not a valid value of the atomic type 'xs:integer'.
+I/O warning : failed to load "http://example.invalid/imported.rng": No such file or directory
+test/relaxng/v012-reader-main.rng:2: element include: Relax-NG parser error : xmlRelaxNG: could not load http://example.invalid/imported.rng
+test/relaxng/v012-reader-main.rng:2: element include: Relax-NG parser error : Failed to load include http://example.invalid/imported.rng
+test/relaxng/v012-reader-main.rng:3: element ref: Relax-NG parser error : Reference docdef has no matching definition
+test/relaxng/v012-reader-main.rng:3: element ref: Relax-NG parser error : Internal found no define for ref docdef
+
+===== testModule: ./testModule
+
+$ ./testModule
+Success!
+
+===== runxmlconf: ./runxmlconf -d /opt/libxml2-2.15.4/xmlconf
+
+$ ./runxmlconf -d /opt/libxml2-2.15.4/xmlconf
+/home/tester/ens491-work/builds/3w-01/.libs/runxmlconf need XPath and validation support
+
+===== runsuite: ./runsuite
+
+$ ./runsuite
+Failed to parse xstc/Tests/Metadata/NISTXMLSchemaDatatypes.testSet
+Failed to parse xstc/Tests/Metadata/SunXMLSchema1-0-20020116.testSet
+Failed to parse xstc/Tests/Metadata/MSXMLSchema1-0-20020116.testSet
+## XML Schemas datatypes test suite from James Clark
+Ran 1035 tests, 3 errors, 0 leaks
+3 errors were expected
+## Relax NG test suite from James Clark
+Ran 253 tests, no errors
+## Relax NG test suite for libxml2
+Ran 183 tests, 4 errors, 0 leaks
+Ran 0 tests (0 schemata), no errors
+Ran 0 tests (0 schemata), no errors
+Ran 0 tests (0 schemata), no errors
+Total 1471 tests, 4 errors, 0 leaks
+
+===== scripts: sh test/scripts/test.sh ./xmllint
+
+$ sh test/scripts/test.sh ./xmllint
+## Scripts regression tests
+
+===== catalogs: sh test/catalogs/test.sh ./xmlcatalog
+
+$ sh test/catalogs/test.sh ./xmlcatalog
+## Catalog regression tests
+> Unrecognized command A
+Commands available:
+	public PublicID: make a PUBLIC identifier lookup
+	system SystemID: make a SYSTEM identifier lookup
+	resolve PublicID SystemID: do a full resolver lookup
+	add 'type' 'orig' 'replace' : add an entry
+	del 'values' : remove values
+	dump: print the current catalog state
+	debug: increase the verbosity level
+	quiet: decrease the verbosity level
+	exit:  quit the shell
+> > No entry for PUBLIC A
+> > No entry for PUBLIC x
+> 
+===== catalogs-sgml: sh test/catalogs/test_sgml.sh ./xmlcatalog
+
+$ sh test/catalogs/test_sgml.sh ./xmlcatalog
+## SGML catalog regression tests
+
+===== fuzz: make -C fuzz check
+
+$ make -C fuzz check
+make: Entering directory '/home/tester/ens491-work/builds/3w-01/fuzz'
+make  testFuzzer
+make[1]: Entering directory '/home/tester/ens491-work/builds/3w-01/fuzz'
+  CC       testFuzzer.o
+  CC       fuzz.o
+  CCLD     testFuzzer
+make[1]: Leaving directory '/home/tester/ens491-work/builds/3w-01/fuzz'
+make  check-local
+make[1]: Entering directory '/home/tester/ens491-work/builds/3w-01/fuzz'
+  CC       genSeed.o
+  CCLD     genSeed
+./genSeed html '/opt/libxml2-2.15.4/test/HTML/*'
+./genSeed lint '/opt/libxml2-2.15.4/test/*' '/opt/libxml2-2.15.4/test/errors/*.xml' '/opt/libxml2-2.15.4/test/errors10/*.xml' '/opt/libxml2-2.15.4/test/namespaces/*' '/opt/libxml2-2.15.4/test/recurse/*.xml' '/opt/libxml2-2.15.4/test/SVG/*.xml' '/opt/libxml2-2.15.4/test/valid/*.xml' '/opt/libxml2-2.15.4/test/VC/*' '/opt/libxml2-2.15.4/test/VCM/*' '/opt/libxml2-2.15.4/test/XInclude/docs/*' '/opt/libxml2-2.15.4/test/XInclude/without-reader/*' '/opt/libxml2-2.15.4/test/xmlid/*'
+./genSeed reader '/opt/libxml2-2.15.4/test/*' '/opt/libxml2-2.15.4/test/errors/*.xml' '/opt/libxml2-2.15.4/test/errors10/*.xml' '/opt/libxml2-2.15.4/test/namespaces/*' '/opt/libxml2-2.15.4/test/recurse/*.xml' '/opt/libxml2-2.15.4/test/SVG/*.xml' '/opt/libxml2-2.15.4/test/valid/*.xml' '/opt/libxml2-2.15.4/test/VC/*' '/opt/libxml2-2.15.4/test/VCM/*' '/opt/libxml2-2.15.4/test/XInclude/docs/*' '/opt/libxml2-2.15.4/test/XInclude/without-reader/*' '/opt/libxml2-2.15.4/test/xmlid/*'
+cp -r /opt/libxml2-2.15.4/fuzz/static_seed/regexp seed
+./genSeed schema '/opt/libxml2-2.15.4/test/schemas/*.xsd'
+cp -r /opt/libxml2-2.15.4/fuzz/static_seed/uri seed
+./genSeed valid '/opt/libxml2-2.15.4/test/*' '/opt/libxml2-2.15.4/test/errors/*.xml' '/opt/libxml2-2.15.4/test/errors10/*.xml' '/opt/libxml2-2.15.4/test/namespaces/*' '/opt/libxml2-2.15.4/test/recurse/*.xml' '/opt/libxml2-2.15.4/test/SVG/*.xml' '/opt/libxml2-2.15.4/test/valid/*.xml' '/opt/libxml2-2.15.4/test/VC/*' '/opt/libxml2-2.15.4/test/VCM/*' '/opt/libxml2-2.15.4/test/XInclude/docs/*' '/opt/libxml2-2.15.4/test/XInclude/without-reader/*' '/opt/libxml2-2.15.4/test/xmlid/*'
+./genSeed xinclude '/opt/libxml2-2.15.4/test/*' '/opt/libxml2-2.15.4/test/errors/*.xml' '/opt/libxml2-2.15.4/test/errors10/*.xml' '/opt/libxml2-2.15.4/test/namespaces/*' '/opt/libxml2-2.15.4/test/recurse/*.xml' '/opt/libxml2-2.15.4/test/SVG/*.xml' '/opt/libxml2-2.15.4/test/valid/*.xml' '/opt/libxml2-2.15.4/test/VC/*' '/opt/libxml2-2.15.4/test/VCM/*' '/opt/libxml2-2.15.4/test/XInclude/docs/*' '/opt/libxml2-2.15.4/test/XInclude/without-reader/*' '/opt/libxml2-2.15.4/test/xmlid/*'
+./genSeed xml '/opt/libxml2-2.15.4/test/*' '/opt/libxml2-2.15.4/test/errors/*.xml' '/opt/libxml2-2.15.4/test/errors10/*.xml' '/opt/libxml2-2.15.4/test/namespaces/*' '/opt/libxml2-2.15.4/test/recurse/*.xml' '/opt/libxml2-2.15.4/test/SVG/*.xml' '/opt/libxml2-2.15.4/test/valid/*.xml' '/opt/libxml2-2.15.4/test/VC/*' '/opt/libxml2-2.15.4/test/VCM/*' '/opt/libxml2-2.15.4/test/XInclude/docs/*' '/opt/libxml2-2.15.4/test/XInclude/without-reader/*' '/opt/libxml2-2.15.4/test/xmlid/*'
+./genSeed xpath '/opt/libxml2-2.15.4/test/XPath'
+./testFuzzer
+Successfully tested 1863 inputs
+make[1]: Leaving directory '/home/tester/ens491-work/builds/3w-01/fuzz'
+make: Leaving directory '/home/tester/ens491-work/builds/3w-01/fuzz'

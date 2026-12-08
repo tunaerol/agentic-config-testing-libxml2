@@ -1,0 +1,111 @@
+
+===== gen_html_schemas
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-02/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_schemas.c -o /tmp/gen-3w-02-lo7nfedz/gen_html_schemas -L /home/tester/ens491-work/builds/3w-02/.libs -lxml2 -lpthread --coverage
+ok   html_schemas-1.0 schema compiles
+ok   html_schemas-1.1 HTML document type
+ok   html_schemas-1.2 implied html/body validate
+ok   html_schemas-1.3 unexpected div is invalid
+ok   html_schemas-1.4 HTML_PARSE_NOIMPLIED: no html root, invalid
+RESULT gen_html_schemas checks=5 failures=0 skipped=0
+(exit 0)
+
+===== gen_html_threads
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-02/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_threads.c -o /tmp/gen-3w-02-lo7nfedz/gen_html_threads -L /home/tester/ens491-work/builds/3w-02/.libs -lxml2 -lpthread --coverage
+ok   html_threads-1.0 reference serialization
+ok   html_threads-1.1 8 threads x 100 parses give identical output
+RESULT gen_html_threads checks=2 failures=0 skipped=0
+(exit 0)
+
+===== gen_html_valid
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-02/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_valid.c -o /tmp/gen-3w-02-lo7nfedz/gen_html_valid -L /home/tester/ens491-work/builds/3w-02/.libs -lxml2 -lpthread --coverage
+ok   html_valid-1.0 external DTD parsed
+ok   html_valid-1.1 implied html/body match the DTD
+ok   html_valid-1.2 element not in DTD is invalid
+ok   html_valid-1.3 duplicate HTML id is invalid
+ok   html_valid-1.4 xmlValidateDocument without DTD fails
+RESULT gen_html_valid checks=5 failures=0 skipped=0
+(exit 0)
+
+===== gen_html_zlib
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-02/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_zlib.c -o /tmp/gen-3w-02-lo7nfedz/gen_html_zlib -L /home/tester/ens491-work/builds/3w-02/.libs -lxml2 -lpthread --coverage
+skip html_zlib-*  (needs HTML and ZLIB)
+RESULT gen_html_zlib checks=0 failures=0 skipped=1
+(exit 0)
+
+===== gen_relaxng_valid
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-02/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_relaxng_valid.c -o /tmp/gen-3w-02-lo7nfedz/gen_relaxng_valid -L /home/tester/ens491-work/builds/3w-02/.libs -lxml2 -lpthread --coverage
+ok   relaxng_valid-1.0 schema compiles
+ok   relaxng_valid-1.1 matching IDREF is valid
+ok   relaxng_valid-1.2 dangling IDREF is invalid
+RESULT gen_relaxng_valid checks=3 failures=0 skipped=0
+(exit 0)
+
+===== gen_schemas_threads
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-02/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_schemas_threads.c -o /tmp/gen-3w-02-lo7nfedz/gen_schemas_threads -L /home/tester/ens491-work/builds/3w-02/.libs -lxml2 -lpthread --coverage
+ok   schemas_threads-1.0 schema compiles
+ok   schemas_threads-1.1 8 threads x 100: valid stays valid, invalid stays invalid
+RESULT gen_schemas_threads checks=2 failures=0 skipped=0
+(exit 0)
+
+===== gen_schemas_valid
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-02/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_schemas_valid.c -o /tmp/gen-3w-02-lo7nfedz/gen_schemas_valid -L /home/tester/ens491-work/builds/3w-02/.libs -lxml2 -lpthread --coverage
+ok   schemas_valid-1.0 setup
+ok   schemas_valid-1.1 without DTD defaults the required attribute is missing
+ok   schemas_valid-1.2 DTD default satisfies the schema
+ok   schemas_valid-1.3 DTDVALID alone does not add the default
+ok   schemas_valid-1.6 DTDVALID|DTDATTR satisfies the schema
+ok   schemas_valid-1.4 DTD-valid default rejected by schema enum
+ok   schemas_valid-1.5 same document is DTD-valid
+RESULT gen_schemas_valid checks=7 failures=0 skipped=0
+(exit 0)
+
+===== gen_schemas_zlib
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-02/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_schemas_zlib.c -o /tmp/gen-3w-02-lo7nfedz/gen_schemas_zlib -L /home/tester/ens491-work/builds/3w-02/.libs -lxml2 -lpthread --coverage
+skip schemas_zlib-*  (needs SCHEMAS and ZLIB)
+RESULT gen_schemas_zlib checks=0 failures=0 skipped=1
+(exit 0)
+
+===== gen_valid_threads
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-02/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_valid_threads.c -o /tmp/gen-3w-02-lo7nfedz/gen_valid_threads -L /home/tester/ens491-work/builds/3w-02/.libs -lxml2 -lpthread --coverage
+ok   valid_threads-1.1 8 threads x 100: validity and error counts per context
+RESULT gen_valid_threads checks=1 failures=0 skipped=0
+(exit 0)
+
+===== gen_valid_zlib
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-02/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_valid_zlib.c -o /tmp/gen-3w-02-lo7nfedz/gen_valid_zlib -L /home/tester/ens491-work/builds/3w-02/.libs -lxml2 -lpthread --coverage
+skip valid_zlib-*  (needs VALID and ZLIB)
+RESULT gen_valid_zlib checks=0 failures=0 skipped=1
+(exit 0)
+
+===== gen_xpath_html
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-02/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_html.c -o /tmp/gen-3w-02-lo7nfedz/gen_xpath_html -L /home/tester/ens491-work/builds/3w-02/.libs -lxml2 -lpthread --coverage
+skip xpath_html-*  (needs XPATH and HTML)
+RESULT gen_xpath_html checks=0 failures=0 skipped=1
+(exit 0)
+
+===== gen_xpath_schemas
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-02/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_schemas.c -o /tmp/gen-3w-02-lo7nfedz/gen_xpath_schemas -L /home/tester/ens491-work/builds/3w-02/.libs -lxml2 -lpthread --coverage
+ok   xpath_schemas-1.0 schema with xs:unique compiles
+ok   xpath_schemas-1.1 unique values valid
+ok   xpath_schemas-1.2 duplicate xs:unique value invalid
+skip xpath_schemas-2.*  (needs XPATH)
+RESULT gen_xpath_schemas checks=3 failures=0 skipped=1
+(exit 0)
+
+===== gen_xpath_threads
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-02/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_threads.c -o /tmp/gen-3w-02-lo7nfedz/gen_xpath_threads -L /home/tester/ens491-work/builds/3w-02/.libs -lxml2 -lpthread --coverage
+skip xpath_threads-*  (needs XPATH and THREADS)
+RESULT gen_xpath_threads checks=0 failures=0 skipped=1
+(exit 0)
+
+===== gen_xpath_zlib
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-02/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_zlib.c -o /tmp/gen-3w-02-lo7nfedz/gen_xpath_zlib -L /home/tester/ens491-work/builds/3w-02/.libs -lxml2 -lpthread --coverage
+skip xpath_zlib-*  (needs XPATH and ZLIB)
+RESULT gen_xpath_zlib checks=0 failures=0 skipped=1
+(exit 0)
+
+===== gen_zlib_threads
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-02/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_zlib_threads.c -o /tmp/gen-3w-02-lo7nfedz/gen_zlib_threads -L /home/tester/ens491-work/builds/3w-02/.libs -lxml2 -lpthread --coverage
+skip zlib_threads-*  (needs ZLIB and THREADS)
+RESULT gen_zlib_threads checks=0 failures=0 skipped=1
+(exit 0)

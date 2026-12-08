@@ -1,0 +1,191 @@
+{
+  "configuration": "2w-01",
+  "array": "configs/libxml2-2way.csv",
+  "row": 1,
+  "values": {
+    "XPATH": "on",
+    "HTML": "off",
+    "SCHEMAS": "on",
+    "VALID": "on",
+    "ZLIB": "on",
+    "THREADS": "on"
+  },
+  "configure_flags": [
+    "--with-xpath",
+    "--without-html",
+    "--with-schemas",
+    "--with-valid",
+    "--with-zlib",
+    "--with-threads"
+  ],
+  "libxml2_source": "/opt/libxml2-2.15.4",
+  "started": "2026-12-08T09:04:57",
+  "machine": "Linux x86_64",
+  "build": {
+    "cflags": "-O0 -g --coverage -fprofile-update=atomic",
+    "exit_code": 0,
+    "seconds": 7,
+    "status": "ok"
+  },
+  "effective_options": {
+    "compiled_with": [
+      "Threads",
+      "Tree",
+      "Output",
+      "Push",
+      "Reader",
+      "Patterns",
+      "Writer",
+      "SAXv1",
+      "DTDValid",
+      "C14N",
+      "Catalog",
+      "XPath",
+      "XPointer",
+      "XInclude",
+      "Iconv",
+      "ISO8859X",
+      "Regexps",
+      "Automata",
+      "RelaxNG",
+      "Schemas",
+      "Modules",
+      "Debug",
+      "Zlib"
+    ],
+    "XPATH": {
+      "requested": "on",
+      "present": true
+    },
+    "HTML": {
+      "requested": "off",
+      "present": false
+    },
+    "SCHEMAS": {
+      "requested": "on",
+      "present": true
+    },
+    "VALID": {
+      "requested": "on",
+      "present": true
+    },
+    "ZLIB": {
+      "requested": "on",
+      "present": true
+    },
+    "THREADS": {
+      "requested": "on",
+      "present": true
+    },
+    "status": "ok"
+  },
+  "tests": {
+    "seconds": 29,
+    "steps": {
+      "runtest": {
+        "exit_code": 1,
+        "seconds": 12,
+        "status": "failed",
+        "tests": 3663,
+        "errors": 11
+      },
+      "testrecurse": {
+        "exit_code": 0,
+        "seconds": 2,
+        "status": "passed",
+        "tests": 49,
+        "errors": 0
+      },
+      "testapi": {
+        "exit_code": 0,
+        "seconds": 0,
+        "status": "passed"
+      },
+      "testcatalog": {
+        "exit_code": 0,
+        "seconds": 0,
+        "status": "passed"
+      },
+      "testchar": {
+        "exit_code": 0,
+        "seconds": 2,
+        "status": "passed"
+      },
+      "testdict": {
+        "exit_code": 0,
+        "seconds": 2,
+        "status": "passed"
+      },
+      "testparser": {
+        "exit_code": 0,
+        "seconds": 2,
+        "status": "passed"
+      },
+      "testModule": {
+        "exit_code": 0,
+        "seconds": 0,
+        "status": "passed"
+      },
+      "runxmlconf": {
+        "exit_code": 0,
+        "seconds": 0,
+        "status": "passed",
+        "tests": 0,
+        "errors": 0
+      },
+      "runsuite": {
+        "exit_code": 0,
+        "seconds": 1,
+        "status": "passed",
+        "tests": 1471,
+        "errors": 0
+      },
+      "scripts": {
+        "exit_code": 0,
+        "seconds": 0,
+        "status": "passed"
+      },
+      "catalogs": {
+        "exit_code": 0,
+        "seconds": 0,
+        "status": "passed"
+      },
+      "catalogs-sgml": {
+        "exit_code": 0,
+        "seconds": 0,
+        "status": "passed"
+      },
+      "fuzz": {
+        "exit_code": 0,
+        "seconds": 7,
+        "status": "passed"
+      }
+    },
+    "programs_run": 14,
+    "programs_failed": 1,
+    "programs_not_built": 0,
+    "counted_tests": 5183,
+    "counted_errors": 11,
+    "failed_programs": [
+      "runtest"
+    ],
+    "note": "counted_tests sums the 'Total N tests' lines of runtest, testrecurse, runxmlconf and runsuite; the other programs report only an exit code"
+  },
+  "coverage": {
+    "status": "ok",
+    "tool": "gcovr 8.3",
+    "files": "libxml2 library sources (*.c at top level)",
+    "full_report": "/home/tester/ens491-work/coverage/2w-01.json",
+    "line_percent": 64.8,
+    "line_covered": 39825,
+    "line_total": 61417,
+    "function_percent": 91.8,
+    "function_covered": 2408,
+    "function_total": 2623,
+    "branch_percent": 53.5,
+    "branch_covered": 28456,
+    "branch_total": 53170
+  },
+  "finished": "2026-12-08T09:05:36",
+  "result": "done"
+}

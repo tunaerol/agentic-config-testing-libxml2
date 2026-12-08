@@ -1,0 +1,137 @@
+{
+ "configuration": "3w-07",
+ "tests": {
+  "gen_html_schemas": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_html_threads": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_html_valid": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_html_zlib": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_relaxng_valid": {
+   "checks": 3,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_schemas_threads": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_schemas_valid": {
+   "checks": 7,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_schemas_zlib": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_valid_threads": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_valid_zlib": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_xpath_html": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_xpath_schemas": {
+   "checks": 5,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_xpath_threads": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_xpath_zlib": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_zlib_threads": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  }
+ },
+ "before": {
+  "line_covered": 39722,
+  "line_total": 61317,
+  "function_covered": 2403,
+  "branch_covered": 28405,
+  "branch_total": 53124
+ },
+ "after": {
+  "line_covered": 39727,
+  "line_total": 61317,
+  "function_covered": 2403,
+  "branch_covered": 28413,
+  "branch_total": 53124
+ },
+ "new_lines_by_file": {
+  "xmlschemas.c": [
+   2221,
+   2432,
+   9341
+  ],
+  "xmlschemastypes.c": [
+   1066,
+   1067
+  ]
+ },
+ "new_lines": 5,
+ "lines_lost_sanity_check": 0
+}

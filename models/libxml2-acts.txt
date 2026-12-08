@@ -1,0 +1,10 @@
+[System]
+Name: libxml2_2_15_4
+
+[Parameter]
+XPATH (enum): off, on
+HTML (enum): off, on
+SCHEMAS (enum): off, on
+VALID (enum): off, on
+ZLIB (enum): off, on
+THREADS (enum): off, on

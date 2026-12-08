@@ -1,0 +1,743 @@
+{
+ "source": "/opt/libxml2-2.15.4",
+ "files": {
+  "fuzz/api.c": 3593,
+  "fuzz/fuzz.c": 599,
+  "fuzz/genSeed.c": 625,
+  "fuzz/html.c": 220,
+  "fuzz/lint.c": 254,
+  "fuzz/reader.c": 560,
+  "fuzz/regexp.c": 61,
+  "fuzz/schema.c": 87,
+  "fuzz/testFuzzer.c": 280,
+  "fuzz/uri.c": 116,
+  "fuzz/valid.c": 135,
+  "fuzz/xinclude.c": 103,
+  "fuzz/xml.c": 245,
+  "fuzz/xpath.c": 84,
+  "runsuite.c": 1331,
+  "runtest.c": 5724,
+  "runxmlconf.c": 605,
+  "testModule.c": 71,
+  "testapi.c": 1340,
+  "testcatalog.c": 202,
+  "testchar.c": 1011,
+  "testdict.c": 813,
+  "testparser.c": 1791,
+  "testrecurse.c": 918
+ },
+ "option_lines": {
+  "XPATH": 1051,
+  "HTML": 759,
+  "SCHEMAS": 709,
+  "VALID": 834,
+  "ZLIB": 74,
+  "THREADS": 185
+ },
+ "pairs": {
+  "XPATH \u00d7 HTML": {
+   "lines": 0,
+   "files": [],
+   "runtest_groups": []
+  },
+  "XPATH \u00d7 SCHEMAS": {
+   "lines": 0,
+   "files": [],
+   "runtest_groups": []
+  },
+  "XPATH \u00d7 VALID": {
+   "lines": 659,
+   "files": [
+    "runtest.c",
+    "runxmlconf.c"
+   ],
+   "runtest_groups": [
+    "xml:id regression tests"
+   ]
+  },
+  "XPATH \u00d7 ZLIB": {
+   "lines": 0,
+   "files": [],
+   "runtest_groups": []
+  },
+  "XPATH \u00d7 THREADS": {
+   "lines": 0,
+   "files": [],
+   "runtest_groups": []
+  },
+  "HTML \u00d7 SCHEMAS": {
+   "lines": 0,
+   "files": [],
+   "runtest_groups": []
+  },
+  "HTML \u00d7 VALID": {
+   "lines": 0,
+   "files": [],
+   "runtest_groups": []
+  },
+  "HTML \u00d7 ZLIB": {
+   "lines": 0,
+   "files": [],
+   "runtest_groups": []
+  },
+  "HTML \u00d7 THREADS": {
+   "lines": 0,
+   "files": [],
+   "runtest_groups": []
+  },
+  "SCHEMAS \u00d7 VALID": {
+   "lines": 0,
+   "files": [],
+   "runtest_groups": []
+  },
+  "SCHEMAS \u00d7 ZLIB": {
+   "lines": 0,
+   "files": [],
+   "runtest_groups": []
+  },
+  "SCHEMAS \u00d7 THREADS": {
+   "lines": 0,
+   "files": [],
+   "runtest_groups": []
+  },
+  "VALID \u00d7 ZLIB": {
+   "lines": 0,
+   "files": [],
+   "runtest_groups": []
+  },
+  "VALID \u00d7 THREADS": {
+   "lines": 0,
+   "files": [],
+   "runtest_groups": []
+  },
+  "ZLIB \u00d7 THREADS": {
+   "lines": 0,
+   "files": [],
+   "runtest_groups": []
+  }
+ },
+ "runtest_groups": [
+  {
+   "group": "XML regression tests",
+   "line": 5489,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "XML regression tests on memory",
+   "line": 5492,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "XML entity subst regression tests",
+   "line": 5495,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "XML Namespaces regression tests",
+   "line": 5498,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "Error cases regression tests",
+   "line": 5502,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_VALID_ENABLED"
+   ],
+   "model_options": [
+    "VALID"
+   ]
+  },
+  {
+   "group": "Error cases regression tests from file descriptor",
+   "line": 5505,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_VALID_ENABLED"
+   ],
+   "model_options": [
+    "VALID"
+   ]
+  },
+  {
+   "group": "Error cases regression tests with entity substitution",
+   "line": 5508,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_VALID_ENABLED"
+   ],
+   "model_options": [
+    "VALID"
+   ]
+  },
+  {
+   "group": "Error cases regression tests (old 1.0)",
+   "line": 5511,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_VALID_ENABLED"
+   ],
+   "model_options": [
+    "VALID"
+   ]
+  },
+  {
+   "group": "Error cases stream regression tests",
+   "line": 5517,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_READER_ENABLED",
+    "LIBXML_VALID_ENABLED"
+   ],
+   "model_options": [
+    "VALID"
+   ]
+  },
+  {
+   "group": "Reader regression tests",
+   "line": 5521,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_READER_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "Reader entities substitution regression tests",
+   "line": 5524,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_READER_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "Reader on memory regression tests",
+   "line": 5527,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_READER_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "Walker regression tests",
+   "line": 5530,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_READER_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "SAX1 callbacks regression tests",
+   "line": 5535,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_SAX1_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "SAX2 callbacks regression tests",
+   "line": 5539,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "SAX2 callbacks regression tests with entity substitution",
+   "line": 5542,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "XML push regression tests",
+   "line": 5546,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_PUSH_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "XML push boundary tests",
+   "line": 5549,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_PUSH_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "HTML regression tests",
+   "line": 5554,
+   "guards": [
+    "LIBXML_HTML_ENABLED",
+    "LIBXML_OUTPUT_ENABLED"
+   ],
+   "model_options": [
+    "HTML"
+   ]
+  },
+  {
+   "group": "HTML regression tests from file descriptor",
+   "line": 5557,
+   "guards": [
+    "LIBXML_HTML_ENABLED",
+    "LIBXML_OUTPUT_ENABLED"
+   ],
+   "model_options": [
+    "HTML"
+   ]
+  },
+  {
+   "group": "Push HTML regression tests",
+   "line": 5561,
+   "guards": [
+    "LIBXML_HTML_ENABLED",
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_PUSH_ENABLED"
+   ],
+   "model_options": [
+    "HTML"
+   ]
+  },
+  {
+   "group": "Push HTML boundary tests",
+   "line": 5564,
+   "guards": [
+    "LIBXML_HTML_ENABLED",
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_PUSH_ENABLED"
+   ],
+   "model_options": [
+    "HTML"
+   ]
+  },
+  {
+   "group": "HTML SAX regression tests",
+   "line": 5568,
+   "guards": [
+    "LIBXML_HTML_ENABLED",
+    "LIBXML_OUTPUT_ENABLED"
+   ],
+   "model_options": [
+    "HTML"
+   ]
+  },
+  {
+   "group": "HTML tokenization tests",
+   "line": 5572,
+   "guards": [
+    "LIBXML_HTML_ENABLED",
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_PUSH_ENABLED"
+   ],
+   "model_options": [
+    "HTML"
+   ]
+  },
+  {
+   "group": "Valid documents regression tests",
+   "line": 5578,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_VALID_ENABLED"
+   ],
+   "model_options": [
+    "VALID"
+   ]
+  },
+  {
+   "group": "Validity checking regression tests",
+   "line": 5581,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_VALID_ENABLED"
+   ],
+   "model_options": [
+    "VALID"
+   ]
+  },
+  {
+   "group": "Streaming validity checking regression tests",
+   "line": 5585,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_READER_ENABLED",
+    "LIBXML_VALID_ENABLED"
+   ],
+   "model_options": [
+    "VALID"
+   ]
+  },
+  {
+   "group": "Streaming validity error checking regression tests",
+   "line": 5588,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_READER_ENABLED",
+    "LIBXML_VALID_ENABLED"
+   ],
+   "model_options": [
+    "VALID"
+   ]
+  },
+  {
+   "group": "General documents valid regression tests",
+   "line": 5592,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_VALID_ENABLED"
+   ],
+   "model_options": [
+    "VALID"
+   ]
+  },
+  {
+   "group": "XInclude regression tests",
+   "line": 5597,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_XINCLUDE_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "XInclude xmlReader regression tests",
+   "line": 5601,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_READER_ENABLED",
+    "LIBXML_XINCLUDE_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "XInclude regression tests stripping include nodes",
+   "line": 5605,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_XINCLUDE_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "XInclude xmlReader regression tests stripping include nodes",
+   "line": 5609,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_READER_ENABLED",
+    "LIBXML_XINCLUDE_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "XInclude regression tests without reader",
+   "line": 5613,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_XINCLUDE_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "XInclude issue1120 regression tests",
+   "line": 5616,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_XINCLUDE_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "XInclude xmlXIncludeProcess() issue1120 regression tests",
+   "line": 5619,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_XINCLUDE_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "XPath expressions regression tests",
+   "line": 5625,
+   "guards": [
+    "LIBXML_DEBUG_ENABLED",
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_XPATH_ENABLED"
+   ],
+   "model_options": [
+    "XPATH"
+   ]
+  },
+  {
+   "group": "XPath document queries regression tests",
+   "line": 5628,
+   "guards": [
+    "LIBXML_DEBUG_ENABLED",
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_XPATH_ENABLED"
+   ],
+   "model_options": [
+    "XPATH"
+   ]
+  },
+  {
+   "group": "XPointer document queries regression tests",
+   "line": 5632,
+   "guards": [
+    "LIBXML_DEBUG_ENABLED",
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_XPATH_ENABLED",
+    "LIBXML_XPTR_ENABLED"
+   ],
+   "model_options": [
+    "XPATH"
+   ]
+  },
+  {
+   "group": "xml:id regression tests",
+   "line": 5637,
+   "guards": [
+    "LIBXML_DEBUG_ENABLED",
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_VALID_ENABLED",
+    "LIBXML_XPATH_ENABLED"
+   ],
+   "model_options": [
+    "VALID",
+    "XPATH"
+   ]
+  },
+  {
+   "group": "URI parsing tests",
+   "line": 5643,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "URI base composition tests",
+   "line": 5646,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "Path URI conversion tests",
+   "line": 5649,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "Schemas regression tests",
+   "line": 5653,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_SCHEMAS_ENABLED"
+   ],
+   "model_options": [
+    "SCHEMAS"
+   ]
+  },
+  {
+   "group": "Schemas XSI assembly tests",
+   "line": 5656,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_SCHEMAS_ENABLED"
+   ],
+   "model_options": [
+    "SCHEMAS"
+   ]
+  },
+  {
+   "group": "Relax-NG regression tests",
+   "line": 5661,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_RELAXNG_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "Relax-NG include limit tests",
+   "line": 5664,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_RELAXNG_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "Relax-NG streaming regression tests",
+   "line": 5668,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_READER_ENABLED",
+    "LIBXML_RELAXNG_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "Schematron regression tests",
+   "line": 5674,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_SCHEMATRON_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "Pattern regression tests",
+   "line": 5680,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_PATTERN_ENABLED",
+    "LIBXML_READER_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "C14N with comments regression tests",
+   "line": 5686,
+   "guards": [
+    "LIBXML_C14N_ENABLED",
+    "LIBXML_OUTPUT_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "C14N without comments regression tests",
+   "line": 5689,
+   "guards": [
+    "LIBXML_C14N_ENABLED",
+    "LIBXML_OUTPUT_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "C14N exclusive without comments regression tests",
+   "line": 5692,
+   "guards": [
+    "LIBXML_C14N_ENABLED",
+    "LIBXML_OUTPUT_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "C14N 1.1 without comments regression tests",
+   "line": 5695,
+   "guards": [
+    "LIBXML_C14N_ENABLED",
+    "LIBXML_OUTPUT_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "Catalog and Threads regression tests",
+   "line": 5700,
+   "guards": [
+    "LIBXML_CATALOG_ENABLED",
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_THREAD_ENABLED"
+   ],
+   "model_options": [
+    "THREADS"
+   ]
+  },
+  {
+   "group": "SVG parsing regression tests",
+   "line": 5704,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "Regexp regression tests",
+   "line": 5708,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_REGEXP_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "Automata regression tests",
+   "line": 5711,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_REGEXP_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "xmlReaderForFd memory leak tests",
+   "line": 5717,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_READER_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "xmlReaderForFdGz memory leak tests",
+   "line": 5720,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_READER_ENABLED",
+    "LIBXML_ZLIB_ENABLED"
+   ],
+   "model_options": [
+    "ZLIB"
+   ]
+  },
+  {
+   "group": "xmlTextReaderReadOuterXml copy XML_DTD_NODE",
+   "line": 5725,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED",
+    "LIBXML_READER_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "xmlCopyEntity children test",
+   "line": 5728,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED"
+   ],
+   "model_options": []
+  },
+  {
+   "group": "xml Entity values normalization",
+   "line": 5729,
+   "guards": [
+    "LIBXML_OUTPUT_ENABLED"
+   ],
+   "model_options": []
+  }
+ ]
+}

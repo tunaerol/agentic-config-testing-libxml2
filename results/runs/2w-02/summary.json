@@ -1,0 +1,183 @@
+{
+  "configuration": "2w-02",
+  "array": "configs/libxml2-2way.csv",
+  "row": 2,
+  "values": {
+    "XPATH": "off",
+    "HTML": "on",
+    "SCHEMAS": "on",
+    "VALID": "off",
+    "ZLIB": "off",
+    "THREADS": "off"
+  },
+  "configure_flags": [
+    "--without-xpath",
+    "--with-html",
+    "--with-schemas",
+    "--without-valid",
+    "--without-zlib",
+    "--without-threads"
+  ],
+  "libxml2_source": "/opt/libxml2-2.15.4",
+  "started": "2026-12-08T09:05:36",
+  "machine": "Linux x86_64",
+  "build": {
+    "cflags": "-O0 -g --coverage -fprofile-update=atomic",
+    "exit_code": 0,
+    "seconds": 8,
+    "status": "ok"
+  },
+  "effective_options": {
+    "compiled_with": [
+      "Tree",
+      "Output",
+      "Push",
+      "Reader",
+      "Patterns",
+      "Writer",
+      "SAXv1",
+      "HTML",
+      "Catalog",
+      "XInclude",
+      "Iconv",
+      "ISO8859X",
+      "Regexps",
+      "Automata",
+      "RelaxNG",
+      "Schemas",
+      "Modules",
+      "Debug"
+    ],
+    "XPATH": {
+      "requested": "off",
+      "present": false
+    },
+    "HTML": {
+      "requested": "on",
+      "present": true
+    },
+    "SCHEMAS": {
+      "requested": "on",
+      "present": true
+    },
+    "VALID": {
+      "requested": "off",
+      "present": false
+    },
+    "ZLIB": {
+      "requested": "off",
+      "present": false
+    },
+    "THREADS": {
+      "requested": "off",
+      "present": false
+    },
+    "status": "ok"
+  },
+  "tests": {
+    "seconds": 23,
+    "steps": {
+      "runtest": {
+        "exit_code": 1,
+        "seconds": 10,
+        "status": "failed",
+        "tests": 2651,
+        "errors": 30
+      },
+      "testrecurse": {
+        "exit_code": 0,
+        "seconds": 2,
+        "status": "passed",
+        "tests": 49,
+        "errors": 0
+      },
+      "testapi": {
+        "exit_code": 0,
+        "seconds": 0,
+        "status": "passed"
+      },
+      "testcatalog": {
+        "exit_code": 0,
+        "seconds": 0,
+        "status": "passed"
+      },
+      "testchar": {
+        "exit_code": 0,
+        "seconds": 2,
+        "status": "passed"
+      },
+      "testdict": {
+        "exit_code": 0,
+        "seconds": 2,
+        "status": "passed"
+      },
+      "testparser": {
+        "exit_code": 0,
+        "seconds": 2,
+        "status": "passed"
+      },
+      "testModule": {
+        "exit_code": 0,
+        "seconds": 0,
+        "status": "passed"
+      },
+      "runxmlconf": {
+        "exit_code": 0,
+        "seconds": 0,
+        "status": "passed"
+      },
+      "runsuite": {
+        "exit_code": 0,
+        "seconds": 0,
+        "status": "passed"
+      },
+      "scripts": {
+        "exit_code": 1,
+        "seconds": 0,
+        "status": "failed"
+      },
+      "catalogs": {
+        "exit_code": 0,
+        "seconds": 0,
+        "status": "passed"
+      },
+      "catalogs-sgml": {
+        "exit_code": 0,
+        "seconds": 0,
+        "status": "passed"
+      },
+      "fuzz": {
+        "exit_code": 0,
+        "seconds": 5,
+        "status": "passed"
+      }
+    },
+    "programs_run": 14,
+    "programs_failed": 2,
+    "programs_not_built": 0,
+    "counted_tests": 2700,
+    "counted_errors": 30,
+    "failed_programs": [
+      "runtest",
+      "scripts"
+    ],
+    "note": "counted_tests sums the 'Total N tests' lines of runtest, testrecurse, runxmlconf and runsuite; the other programs report only an exit code"
+  },
+  "coverage": {
+    "status": "ok",
+    "tool": "gcovr 8.3",
+    "files": "libxml2 library sources (*.c at top level)",
+    "full_report": "/home/tester/ens491-work/coverage/2w-02.json",
+    "line_percent": 63.1,
+    "line_covered": 35297,
+    "line_total": 55975,
+    "function_percent": 90.5,
+    "function_covered": 2153,
+    "function_total": 2379,
+    "branch_percent": 51.9,
+    "branch_covered": 24688,
+    "branch_total": 47561
+  },
+  "finished": "2026-12-08T09:06:09",
+  "result": "done"
+}

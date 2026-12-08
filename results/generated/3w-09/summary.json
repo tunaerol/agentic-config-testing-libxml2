@@ -1,0 +1,185 @@
+{
+ "configuration": "3w-09",
+ "tests": {
+  "gen_html_schemas": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_html_threads": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_html_valid": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_html_zlib": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_relaxng_valid": {
+   "checks": 3,
+   "failures": 1,
+   "skipped": 0,
+   "failed_checks": [
+    "relaxng_valid-1.2"
+   ],
+   "status": "failed"
+  },
+  "gen_schemas_threads": {
+   "checks": 2,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_schemas_valid": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_schemas_zlib": {
+   "checks": 5,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_valid_threads": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_valid_zlib": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_xpath_html": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_xpath_schemas": {
+   "checks": 3,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_xpath_threads": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_xpath_zlib": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_zlib_threads": {
+   "checks": 1,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  }
+ },
+ "before": {
+  "line_covered": 32729,
+  "line_total": 52834,
+  "function_covered": 2032,
+  "branch_covered": 22766,
+  "branch_total": 44893
+ },
+ "after": {
+  "line_covered": 32772,
+  "line_total": 52834,
+  "function_covered": 2033,
+  "branch_covered": 22794,
+  "branch_total": 44893
+ },
+ "new_lines_by_file": {
+  "parser.c": [
+   10460
+  ],
+  "parserInternals.c": [
+   2514
+  ],
+  "relaxng.c": [
+   1390,
+   1394,
+   1395,
+   1399,
+   1401,
+   1404,
+   1405,
+   1407,
+   6589,
+   6590,
+   6594,
+   6595,
+   6596,
+   6597,
+   7325,
+   7326,
+   7327,
+   7333,
+   7334
+  ],
+  "tree.c": [
+   3168,
+   3169,
+   3174,
+   3175,
+   3179,
+   3180,
+   3181,
+   3182,
+   3184
+  ],
+  "xmlschemas.c": [
+   2259,
+   2264,
+   9341,
+   10335,
+   10337,
+   10338,
+   10346,
+   10428,
+   10429,
+   10434,
+   20911
+  ],
+  "xmlschemastypes.c": [
+   1066,
+   1067
+  ]
+ },
+ "new_lines": 43,
+ "lines_lost_sanity_check": 0
+}

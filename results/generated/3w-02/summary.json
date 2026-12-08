@@ -1,0 +1,220 @@
+{
+ "configuration": "3w-02",
+ "tests": {
+  "gen_html_schemas": {
+   "checks": 5,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_html_threads": {
+   "checks": 2,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_html_valid": {
+   "checks": 5,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_html_zlib": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_relaxng_valid": {
+   "checks": 3,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_schemas_threads": {
+   "checks": 2,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_schemas_valid": {
+   "checks": 7,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_schemas_zlib": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_valid_threads": {
+   "checks": 1,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_valid_zlib": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_xpath_html": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_xpath_schemas": {
+   "checks": 3,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_xpath_threads": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_xpath_zlib": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_zlib_threads": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  }
+ },
+ "before": {
+  "line_covered": 36939,
+  "line_total": 57997,
+  "function_covered": 2227,
+  "branch_covered": 25939,
+  "branch_total": 49396
+ },
+ "after": {
+  "line_covered": 37015,
+  "line_total": 57997,
+  "function_covered": 2228,
+  "branch_covered": 25999,
+  "branch_total": 49396
+ },
+ "new_lines_by_file": {
+  "HTMLparser.c": [
+   1489,
+   5756
+  ],
+  "parser.c": [
+   11643,
+   11644,
+   11647,
+   11652,
+   11653,
+   11662,
+   11663,
+   11665,
+   11672,
+   11675,
+   11677,
+   11679,
+   11680
+  ],
+  "relaxng.c": [
+   1390,
+   1394,
+   1395,
+   1399,
+   1401,
+   1404,
+   1405,
+   1407,
+   6589,
+   6590,
+   6594,
+   6595,
+   6596,
+   6597,
+   7325,
+   7326,
+   7327,
+   7333,
+   7334,
+   10514
+  ],
+  "tree.c": [
+   1386
+  ],
+  "valid.c": [
+   92,
+   93,
+   96,
+   97,
+   98,
+   100,
+   105,
+   1528,
+   5606,
+   5607,
+   5608,
+   5623,
+   6068,
+   6071,
+   6072,
+   6073,
+   6074,
+   6075,
+   6076,
+   6077,
+   6079,
+   6084,
+   6085,
+   6086,
+   6087,
+   6088,
+   6091,
+   6092,
+   6093,
+   6094,
+   6095,
+   6097,
+   6102
+  ],
+  "xmlIO.c": [
+   184,
+   185
+  ],
+  "xmlschemas.c": [
+   2221,
+   2432,
+   9341
+  ],
+  "xmlschemastypes.c": [
+   1066,
+   1067
+  ]
+ },
+ "new_lines": 76,
+ "lines_lost_sanity_check": 0
+}

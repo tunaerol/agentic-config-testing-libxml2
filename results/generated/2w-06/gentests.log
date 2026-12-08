@@ -1,0 +1,90 @@
+
+===== gen_html_schemas
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-06/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_schemas.c -o /tmp/gen-2w-06-f1_s19st/gen_html_schemas -L /home/tester/ens491-work/builds/2w-06/.libs -lxml2 -lpthread --coverage
+skip html_schemas-*  (needs HTML and SCHEMAS)
+RESULT gen_html_schemas checks=0 failures=0 skipped=1
+(exit 0)
+
+===== gen_html_threads
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-06/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_threads.c -o /tmp/gen-2w-06-f1_s19st/gen_html_threads -L /home/tester/ens491-work/builds/2w-06/.libs -lxml2 -lpthread --coverage
+skip html_threads-*  (needs HTML and THREADS)
+RESULT gen_html_threads checks=0 failures=0 skipped=1
+(exit 0)
+
+===== gen_html_valid
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-06/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_valid.c -o /tmp/gen-2w-06-f1_s19st/gen_html_valid -L /home/tester/ens491-work/builds/2w-06/.libs -lxml2 -lpthread --coverage
+skip html_valid-*  (needs HTML and VALID)
+RESULT gen_html_valid checks=0 failures=0 skipped=1
+(exit 0)
+
+===== gen_html_zlib
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-06/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_zlib.c -o /tmp/gen-2w-06-f1_s19st/gen_html_zlib -L /home/tester/ens491-work/builds/2w-06/.libs -lxml2 -lpthread --coverage
+skip html_zlib-*  (needs HTML and ZLIB)
+RESULT gen_html_zlib checks=0 failures=0 skipped=1
+(exit 0)
+
+===== gen_relaxng_valid
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-06/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_relaxng_valid.c -o /tmp/gen-2w-06-f1_s19st/gen_relaxng_valid -L /home/tester/ens491-work/builds/2w-06/.libs -lxml2 -lpthread --coverage
+skip relaxng_valid-*  (needs RELAXNG (built with SCHEMAS))
+RESULT gen_relaxng_valid checks=0 failures=0 skipped=1
+(exit 0)
+
+===== gen_schemas_threads
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-06/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_schemas_threads.c -o /tmp/gen-2w-06-f1_s19st/gen_schemas_threads -L /home/tester/ens491-work/builds/2w-06/.libs -lxml2 -lpthread --coverage
+skip schemas_threads-*  (needs SCHEMAS and THREADS)
+RESULT gen_schemas_threads checks=0 failures=0 skipped=1
+(exit 0)
+
+===== gen_schemas_valid
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-06/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_schemas_valid.c -o /tmp/gen-2w-06-f1_s19st/gen_schemas_valid -L /home/tester/ens491-work/builds/2w-06/.libs -lxml2 -lpthread --coverage
+skip schemas_valid-*  (needs SCHEMAS and VALID)
+RESULT gen_schemas_valid checks=0 failures=0 skipped=1
+(exit 0)
+
+===== gen_schemas_zlib
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-06/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_schemas_zlib.c -o /tmp/gen-2w-06-f1_s19st/gen_schemas_zlib -L /home/tester/ens491-work/builds/2w-06/.libs -lxml2 -lpthread --coverage
+skip schemas_zlib-*  (needs SCHEMAS and ZLIB)
+RESULT gen_schemas_zlib checks=0 failures=0 skipped=1
+(exit 0)
+
+===== gen_valid_threads
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-06/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_valid_threads.c -o /tmp/gen-2w-06-f1_s19st/gen_valid_threads -L /home/tester/ens491-work/builds/2w-06/.libs -lxml2 -lpthread --coverage
+skip valid_threads-*  (needs VALID and THREADS)
+RESULT gen_valid_threads checks=0 failures=0 skipped=1
+(exit 0)
+
+===== gen_valid_zlib
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-06/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_valid_zlib.c -o /tmp/gen-2w-06-f1_s19st/gen_valid_zlib -L /home/tester/ens491-work/builds/2w-06/.libs -lxml2 -lpthread --coverage
+skip valid_zlib-*  (needs VALID and ZLIB)
+RESULT gen_valid_zlib checks=0 failures=0 skipped=1
+(exit 0)
+
+===== gen_xpath_html
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-06/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_html.c -o /tmp/gen-2w-06-f1_s19st/gen_xpath_html -L /home/tester/ens491-work/builds/2w-06/.libs -lxml2 -lpthread --coverage
+skip xpath_html-*  (needs XPATH and HTML)
+RESULT gen_xpath_html checks=0 failures=0 skipped=1
+(exit 0)
+
+===== gen_xpath_schemas
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-06/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_schemas.c -o /tmp/gen-2w-06-f1_s19st/gen_xpath_schemas -L /home/tester/ens491-work/builds/2w-06/.libs -lxml2 -lpthread --coverage
+skip xpath_schemas-*  (needs SCHEMAS)
+RESULT gen_xpath_schemas checks=0 failures=0 skipped=1
+(exit 0)
+
+===== gen_xpath_threads
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-06/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_threads.c -o /tmp/gen-2w-06-f1_s19st/gen_xpath_threads -L /home/tester/ens491-work/builds/2w-06/.libs -lxml2 -lpthread --coverage
+skip xpath_threads-*  (needs XPATH and THREADS)
+RESULT gen_xpath_threads checks=0 failures=0 skipped=1
+(exit 0)
+
+===== gen_xpath_zlib
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-06/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_zlib.c -o /tmp/gen-2w-06-f1_s19st/gen_xpath_zlib -L /home/tester/ens491-work/builds/2w-06/.libs -lxml2 -lpthread --coverage
+skip xpath_zlib-*  (needs XPATH and ZLIB)
+RESULT gen_xpath_zlib checks=0 failures=0 skipped=1
+(exit 0)
+
+===== gen_zlib_threads
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/2w-06/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_zlib_threads.c -o /tmp/gen-2w-06-f1_s19st/gen_zlib_threads -L /home/tester/ens491-work/builds/2w-06/.libs -lxml2 -lpthread --coverage
+skip zlib_threads-*  (needs ZLIB and THREADS)
+RESULT gen_zlib_threads checks=0 failures=0 skipped=1
+(exit 0)

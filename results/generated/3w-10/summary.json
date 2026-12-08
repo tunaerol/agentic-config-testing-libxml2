@@ -1,0 +1,186 @@
+{
+ "configuration": "3w-10",
+ "tests": {
+  "gen_html_schemas": {
+   "checks": 5,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_html_threads": {
+   "checks": 2,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_html_valid": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_html_zlib": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_relaxng_valid": {
+   "checks": 3,
+   "failures": 1,
+   "skipped": 0,
+   "failed_checks": [
+    "relaxng_valid-1.2"
+   ],
+   "status": "failed"
+  },
+  "gen_schemas_threads": {
+   "checks": 2,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_schemas_valid": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_schemas_zlib": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_valid_threads": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_valid_zlib": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_xpath_html": {
+   "checks": 8,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_xpath_schemas": {
+   "checks": 5,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_xpath_threads": {
+   "checks": 2,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_xpath_zlib": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_zlib_threads": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  }
+ },
+ "before": {
+  "line_covered": 40872,
+  "line_total": 62640,
+  "function_covered": 2458,
+  "branch_covered": 29186,
+  "branch_total": 54037
+ },
+ "after": {
+  "line_covered": 40920,
+  "line_total": 62640,
+  "function_covered": 2460,
+  "branch_covered": 29224,
+  "branch_total": 54037
+ },
+ "new_lines_by_file": {
+  "HTMLparser.c": [
+   1489,
+   5756
+  ],
+  "xmlschemas.c": [
+   9341
+  ],
+  "xmlschemastypes.c": [
+   1066,
+   1067
+  ],
+  "xpath.c": [
+   4538,
+   4539,
+   4543,
+   4544,
+   4546,
+   5060,
+   5062,
+   5066,
+   5067,
+   5072,
+   5073,
+   5074,
+   5075,
+   5076,
+   5077,
+   5078,
+   5079,
+   5080,
+   5081,
+   5082,
+   5083,
+   5089,
+   5090,
+   5091,
+   5271,
+   5273,
+   5274,
+   5277,
+   5278,
+   5279,
+   5886,
+   5890,
+   5891,
+   5898,
+   8035,
+   8036,
+   8039,
+   8041,
+   8042,
+   8043,
+   8044,
+   8047,
+   8048
+  ]
+ },
+ "new_lines": 48,
+ "lines_lost_sanity_check": 0
+}

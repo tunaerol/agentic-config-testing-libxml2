@@ -1,0 +1,188 @@
+{
+  "configuration": "3w-10",
+  "array": "configs/libxml2-3way.csv",
+  "row": 10,
+  "values": {
+    "XPATH": "on",
+    "HTML": "on",
+    "SCHEMAS": "on",
+    "VALID": "off",
+    "ZLIB": "off",
+    "THREADS": "on"
+  },
+  "configure_flags": [
+    "--with-xpath",
+    "--with-html",
+    "--with-schemas",
+    "--without-valid",
+    "--without-zlib",
+    "--with-threads"
+  ],
+  "libxml2_source": "/opt/libxml2-2.15.4",
+  "started": "2026-12-08T09:12:21",
+  "machine": "Linux x86_64",
+  "build": {
+    "cflags": "-O0 -g --coverage -fprofile-update=atomic",
+    "exit_code": 0,
+    "seconds": 8,
+    "status": "ok"
+  },
+  "effective_options": {
+    "compiled_with": [
+      "Threads",
+      "Tree",
+      "Output",
+      "Push",
+      "Reader",
+      "Patterns",
+      "Writer",
+      "SAXv1",
+      "HTML",
+      "C14N",
+      "Catalog",
+      "XPath",
+      "XPointer",
+      "XInclude",
+      "Iconv",
+      "ISO8859X",
+      "Regexps",
+      "Automata",
+      "RelaxNG",
+      "Schemas",
+      "Modules",
+      "Debug"
+    ],
+    "XPATH": {
+      "requested": "on",
+      "present": true
+    },
+    "HTML": {
+      "requested": "on",
+      "present": true
+    },
+    "SCHEMAS": {
+      "requested": "on",
+      "present": true
+    },
+    "VALID": {
+      "requested": "off",
+      "present": false
+    },
+    "ZLIB": {
+      "requested": "off",
+      "present": false
+    },
+    "THREADS": {
+      "requested": "on",
+      "present": true
+    },
+    "status": "ok"
+  },
+  "tests": {
+    "seconds": 26,
+    "steps": {
+      "runtest": {
+        "exit_code": 0,
+        "seconds": 12,
+        "status": "passed",
+        "tests": 3578,
+        "errors": 0
+      },
+      "testrecurse": {
+        "exit_code": 0,
+        "seconds": 2,
+        "status": "passed",
+        "tests": 49,
+        "errors": 0
+      },
+      "testapi": {
+        "exit_code": 0,
+        "seconds": 0,
+        "status": "passed"
+      },
+      "testcatalog": {
+        "exit_code": 0,
+        "seconds": 0,
+        "status": "passed"
+      },
+      "testchar": {
+        "exit_code": 0,
+        "seconds": 2,
+        "status": "passed"
+      },
+      "testdict": {
+        "exit_code": 0,
+        "seconds": 2,
+        "status": "passed"
+      },
+      "testparser": {
+        "exit_code": 0,
+        "seconds": 2,
+        "status": "passed"
+      },
+      "testModule": {
+        "exit_code": 0,
+        "seconds": 0,
+        "status": "passed"
+      },
+      "runxmlconf": {
+        "exit_code": 0,
+        "seconds": 0,
+        "status": "passed"
+      },
+      "runsuite": {
+        "exit_code": 1,
+        "seconds": 1,
+        "status": "failed",
+        "tests": 1471,
+        "errors": 4
+      },
+      "scripts": {
+        "exit_code": 0,
+        "seconds": 0,
+        "status": "passed"
+      },
+      "catalogs": {
+        "exit_code": 0,
+        "seconds": 0,
+        "status": "passed"
+      },
+      "catalogs-sgml": {
+        "exit_code": 0,
+        "seconds": 0,
+        "status": "passed"
+      },
+      "fuzz": {
+        "exit_code": 0,
+        "seconds": 5,
+        "status": "passed"
+      }
+    },
+    "programs_run": 14,
+    "programs_failed": 1,
+    "programs_not_built": 0,
+    "counted_tests": 5098,
+    "counted_errors": 4,
+    "failed_programs": [
+      "runsuite"
+    ],
+    "note": "counted_tests sums the 'Total N tests' lines of runtest, testrecurse, runxmlconf and runsuite; the other programs report only an exit code"
+  },
+  "coverage": {
+    "status": "ok",
+    "tool": "gcovr 8.3",
+    "files": "libxml2 library sources (*.c at top level)",
+    "full_report": "/home/tester/ens491-work/coverage/3w-10.json",
+    "line_percent": 65.2,
+    "line_covered": 40872,
+    "line_total": 62640,
+    "function_percent": 91.6,
+    "function_covered": 2458,
+    "function_total": 2684,
+    "branch_percent": 54.0,
+    "branch_covered": 29186,
+    "branch_total": 54037
+  },
+  "finished": "2026-12-08T09:12:58",
+  "result": "done"
+}

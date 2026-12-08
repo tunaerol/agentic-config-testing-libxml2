@@ -1,0 +1,209 @@
+{
+ "configuration": "2w-04",
+ "tests": {
+  "gen_html_schemas": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_html_threads": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_html_valid": {
+   "checks": 5,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_html_zlib": {
+   "checks": 3,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_relaxng_valid": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_schemas_threads": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_schemas_valid": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_schemas_zlib": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_valid_threads": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_valid_zlib": {
+   "checks": 4,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_xpath_html": {
+   "checks": 8,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_xpath_schemas": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_xpath_threads": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_xpath_zlib": {
+   "checks": 3,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_zlib_threads": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "skipped"
+  }
+ },
+ "before": {
+  "line_covered": 27966,
+  "line_total": 44684,
+  "function_covered": 1955,
+  "branch_covered": 19419,
+  "branch_total": 38388
+ },
+ "after": {
+  "line_covered": 28033,
+  "line_total": 44684,
+  "function_covered": 1955,
+  "branch_covered": 19475,
+  "branch_total": 38388
+ },
+ "new_lines_by_file": {
+  "HTMLparser.c": [
+   5716,
+   5756
+  ],
+  "parser.c": [
+   10460,
+   11643,
+   11644,
+   11647,
+   11652,
+   11653,
+   11662,
+   11663,
+   11665,
+   11672,
+   11675,
+   11677,
+   11679,
+   11680
+  ],
+  "parserInternals.c": [
+   2514
+  ],
+  "tree.c": [
+   1386
+  ],
+  "valid.c": [
+   92,
+   93,
+   96,
+   97,
+   98,
+   100,
+   105,
+   1528,
+   5606,
+   5607,
+   5608,
+   5623,
+   6068,
+   6071,
+   6072,
+   6073,
+   6074,
+   6075,
+   6076,
+   6077,
+   6079,
+   6084,
+   6085,
+   6086,
+   6087,
+   6088,
+   6091,
+   6092,
+   6093,
+   6094,
+   6095,
+   6097,
+   6102
+  ],
+  "xmlIO.c": [
+   184,
+   185
+  ],
+  "xpath.c": [
+   4538,
+   4539,
+   4543,
+   4544,
+   4546,
+   8035,
+   8036,
+   8039,
+   8041,
+   8042,
+   8043,
+   8044,
+   8047,
+   8048
+  ]
+ },
+ "new_lines": 67,
+ "lines_lost_sanity_check": 0
+}

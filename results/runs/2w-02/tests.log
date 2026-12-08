@@ -1,0 +1,377 @@
+
+===== runtest: ./runtest
+
+$ ./runtest
+file result/XInclude/base.xml is 407 bytes, result is 98 bytes
+Result for ./test/XInclude/docs/base.xml failed in result/XInclude/base.xml
+File ./test/XInclude/docs/base.xml generated an error
+file result/XInclude/coalesce.xml is 226 bytes, result is 102 bytes
+Result for ./test/XInclude/docs/coalesce.xml failed in result/XInclude/coalesce.xml
+File ./test/XInclude/docs/coalesce.xml generated an error
+file result/XInclude/issue733.xml is 252 bytes, result is 126 bytes
+Result for ./test/XInclude/docs/issue733.xml failed in result/XInclude/issue733.xml
+File ./test/XInclude/docs/issue733.xml generated an error
+file result/XInclude/nodes.xml is 298 bytes, result is 157 bytes
+Result for ./test/XInclude/docs/nodes.xml failed in result/XInclude/nodes.xml
+File ./test/XInclude/docs/nodes.xml generated an error
+file result/XInclude/nodes2.xml is 298 bytes, result is 157 bytes
+Result for ./test/XInclude/docs/nodes2.xml failed in result/XInclude/nodes2.xml
+File ./test/XInclude/docs/nodes2.xml generated an error
+file result/XInclude/red.xml is 280 bytes, result is 241 bytes
+Result for ./test/XInclude/docs/red.xml failed in result/XInclude/red.xml
+File ./test/XInclude/docs/red.xml generated an error
+Result for ./test/XInclude/docs/base.xml failed in result/XInclude/base.xml.rdr
+File ./test/XInclude/docs/base.xml generated an error
+Result for ./test/XInclude/docs/coalesce.xml failed in result/XInclude/coalesce.xml.rdr
+File ./test/XInclude/docs/coalesce.xml generated an error
+Result for ./test/XInclude/docs/issue733.xml failed in result/XInclude/issue733.xml.rdr
+File ./test/XInclude/docs/issue733.xml generated an error
+Result for ./test/XInclude/docs/nodes.xml failed in result/XInclude/nodes.xml.rdr
+File ./test/XInclude/docs/nodes.xml generated an error
+Result for ./test/XInclude/docs/nodes2.xml failed in result/XInclude/nodes2.xml.rdr
+File ./test/XInclude/docs/nodes2.xml generated an error
+Result for ./test/XInclude/docs/red.xml failed in result/XInclude/red.xml.rdr
+File ./test/XInclude/docs/red.xml generated an error
+file result/XInclude/base.xml is 407 bytes, result is 98 bytes
+Result for ./test/XInclude/docs/base.xml failed in result/XInclude/base.xml
+File ./test/XInclude/docs/base.xml generated an error
+file result/XInclude/coalesce.xml is 226 bytes, result is 102 bytes
+Result for ./test/XInclude/docs/coalesce.xml failed in result/XInclude/coalesce.xml
+File ./test/XInclude/docs/coalesce.xml generated an error
+file result/XInclude/issue733.xml is 252 bytes, result is 126 bytes
+Result for ./test/XInclude/docs/issue733.xml failed in result/XInclude/issue733.xml
+File ./test/XInclude/docs/issue733.xml generated an error
+file result/XInclude/nodes.xml is 298 bytes, result is 157 bytes
+Result for ./test/XInclude/docs/nodes.xml failed in result/XInclude/nodes.xml
+File ./test/XInclude/docs/nodes.xml generated an error
+file result/XInclude/nodes2.xml is 298 bytes, result is 157 bytes
+Result for ./test/XInclude/docs/nodes2.xml failed in result/XInclude/nodes2.xml
+File ./test/XInclude/docs/nodes2.xml generated an error
+file result/XInclude/red.xml is 280 bytes, result is 241 bytes
+Result for ./test/XInclude/docs/red.xml failed in result/XInclude/red.xml
+File ./test/XInclude/docs/red.xml generated an error
+Result for ./test/XInclude/docs/base.xml failed in result/XInclude/base.xml.rdr
+File ./test/XInclude/docs/base.xml generated an error
+Result for ./test/XInclude/docs/coalesce.xml failed in result/XInclude/coalesce.xml.rdr
+File ./test/XInclude/docs/coalesce.xml generated an error
+Result for ./test/XInclude/docs/issue733.xml failed in result/XInclude/issue733.xml.rdr
+File ./test/XInclude/docs/issue733.xml generated an error
+Result for ./test/XInclude/docs/nodes.xml failed in result/XInclude/nodes.xml.rdr
+File ./test/XInclude/docs/nodes.xml generated an error
+Result for ./test/XInclude/docs/nodes2.xml failed in result/XInclude/nodes2.xml.rdr
+File ./test/XInclude/docs/nodes2.xml generated an error
+Result for ./test/XInclude/docs/red.xml failed in result/XInclude/red.xml.rdr
+File ./test/XInclude/docs/red.xml generated an error
+file result/XInclude/fallback7.xml is 271 bytes, result is 164 bytes
+Result for ./test/XInclude/without-reader/fallback7.xml failed in result/XInclude/fallback7.xml
+File ./test/XInclude/without-reader/fallback7.xml generated an error
+file result/XInclude/issue424-1.xml is 154 bytes, result is 115 bytes
+Result for ./test/XInclude/without-reader/issue424-1.xml failed in result/XInclude/issue424-1.xml
+xmlCtxtParseContent failed for ./test/XInclude/without-reader/issue424-1.xml
+xmlParseInNodeContext failed for ./test/XInclude/without-reader/issue424-1.xml
+File ./test/XInclude/without-reader/issue424-1.xml generated an error
+file result/XInclude/issue424-2.xml is 154 bytes, result is 115 bytes
+Result for ./test/XInclude/without-reader/issue424-2.xml failed in result/XInclude/issue424-2.xml
+xmlCtxtParseContent failed for ./test/XInclude/without-reader/issue424-2.xml
+xmlParseInNodeContext failed for ./test/XInclude/without-reader/issue424-2.xml
+File ./test/XInclude/without-reader/issue424-2.xml generated an error
+failed to stat result/XInclude/loop.xml
+Result for ./test/XInclude/without-reader/loop.xml failed in result/XInclude/loop.xml
+xmlCtxtParseContent failed for ./test/XInclude/without-reader/loop.xml
+xmlParseInNodeContext failed for ./test/XInclude/without-reader/loop.xml
+File ./test/XInclude/without-reader/loop.xml generated an error
+failed to stat result/XInclude/max-recurse.xml
+Result for ./test/XInclude/without-reader/max-recurse.xml failed in result/XInclude/max-recurse.xml
+xmlCtxtParseContent failed for ./test/XInclude/without-reader/max-recurse.xml
+xmlParseInNodeContext failed for ./test/XInclude/without-reader/max-recurse.xml
+File ./test/XInclude/without-reader/max-recurse.xml generated an error
+file result/XInclude/ns1.xml is 251 bytes, result is 211 bytes
+Result for ./test/XInclude/without-reader/ns1.xml failed in result/XInclude/ns1.xml
+File ./test/XInclude/without-reader/ns1.xml generated an error
+## XML regression tests
+## XML regression tests on memory
+## XML entity subst regression tests
+## XML Namespaces regression tests
+## Reader regression tests
+## Reader entities substitution regression tests
+## Reader on memory regression tests
+## Walker regression tests
+## SAX1 callbacks regression tests
+## SAX2 callbacks regression tests
+## SAX2 callbacks regression tests with entity substitution
+## XML push regression tests
+## XML push boundary tests
+## HTML regression tests
+## HTML regression tests from file descriptor
+## Push HTML regression tests
+## Push HTML boundary tests
+## HTML SAX regression tests
+## HTML tokenization tests
+## XInclude regression tests
+## XInclude xmlReader regression tests
+## XInclude regression tests stripping include nodes
+## XInclude xmlReader regression tests stripping include nodes
+## XInclude regression tests without reader
+## XInclude issue1120 regression tests
+## XInclude xmlXIncludeProcess() issue1120 regression tests
+## URI parsing tests
+## URI base composition tests
+## Path URI conversion tests
+## Schemas regression tests
+## Schemas XSI assembly tests
+## Relax-NG regression tests
+## Relax-NG include limit tests
+## Relax-NG streaming regression tests
+## Pattern regression tests
+## SVG parsing regression tests
+## Regexp regression tests
+## Automata regression tests
+## xmlReaderForFd memory leak tests
+## xmlTextReaderReadOuterXml copy XML_DTD_NODE
+## xmlCopyEntity children test
+## xml Entity values normalization
+Total 2651 tests, 30 errors, 0 leaks
+
+===== testrecurse: ./testrecurse
+
+$ ./testrecurse
+## Parsing recursive test cases
+## Parsing recursive test cases (no substitution)
+## Parsing recursive test cases (SAX)
+## Parsing recursive test cases (SAX, no substitution)
+## Parsing non-recursive test cases
+## Parsing non-recursive test cases (SAX)
+## Parsing non-recursive huge case
+## Parsing non-recursive huge case (no substitution)
+## Parsing non-recursive huge case (SAX)
+## Parsing non-recursive huge case (SAX, no substitution)
+## Parsing non-recursive huge DTD case
+Total 49 tests, no errors
+
+===== testapi: ./testapi
+
+$ ./testapi
+
+===== testcatalog: ./testcatalog
+
+$ ./testcatalog
+
+===== testchar: ./testchar
+
+$ ./testchar
+testing char range: 1 2 3 4 done
+testing 1 byte char in document: 1 2 3 4 done
+testing 2 byte char in document: 1 2 3 4 done
+
+===== testdict: ./testdict
+
+$ ./testdict
+
+===== testparser: ./testparser
+
+$ ./testparser
+I/O warning : failed to load "http://example.invalid/imported.xsd": No such file or directory
+test/schemas/v012-reader-schema-main.xsd:4: element import: Schemas parser warning : Element '{http://www.w3.org/2001/XMLSchema}import': Failed to locate a schema at location 'http://example.invalid/imported.xsd'. Skipping the import.
+test/schemas/v012-reader-schema-main.xsd:5: element element: Schemas parser error : element decl. 'doc', attribute 'type': The QName value '{urn:remote}RemoteType' does not resolve to a(n) type definition.
+doc.xml:2: Schemas validity error : Element 'e': 'not-an-intnot-an-int' is not a valid value of the atomic type 'xs:integer'.
+I/O warning : failed to load "http://example.invalid/imported.rng": No such file or directory
+test/relaxng/v012-reader-main.rng:2: element include: Relax-NG parser error : xmlRelaxNG: could not load http://example.invalid/imported.rng
+test/relaxng/v012-reader-main.rng:2: element include: Relax-NG parser error : Failed to load include http://example.invalid/imported.rng
+test/relaxng/v012-reader-main.rng:3: element ref: Relax-NG parser error : Reference docdef has no matching definition
+test/relaxng/v012-reader-main.rng:3: element ref: Relax-NG parser error : Internal found no define for ref docdef
+
+===== testModule: ./testModule
+
+$ ./testModule
+Success!
+
+===== runxmlconf: ./runxmlconf -d /opt/libxml2-2.15.4/xmlconf
+
+$ ./runxmlconf -d /opt/libxml2-2.15.4/xmlconf
+/home/tester/ens491-work/builds/2w-02/.libs/runxmlconf need XPath and validation support
+
+===== runsuite: ./runsuite
+
+$ ./runsuite
+runsuite requires support for schemas and xpath in libxml2
+
+===== scripts: sh test/scripts/test.sh ./xmllint
+
+$ sh test/scripts/test.sh ./xmllint
+## Scripts regression tests
+base result
+--- result/scripts/base	2026-12-08 09:03:12.000000000 +0000
++++ shell.out	2026-12-08 09:06:01.615692229 +0000
+@@ -1,4 +1,4 @@
+ / > ./test/scripts/base.xml
+-/ > e > http://example.com/base/
+-e > img > http://example.com/base/images/
+-img > 
+\ No newline at end of file
++/ > / > ./test/scripts/base.xml
++/ > / > ./test/scripts/base.xml
++/ > 
+\ No newline at end of file
+base2 result
+--- result/scripts/base2	2026-12-08 09:03:12.000000000 +0000
++++ shell.out	2026-12-08 09:06:01.631692230 +0000
+@@ -1,4 +1,4 @@
+ / > ./test/scripts/base2.xml
+-/ > e > test/scripts/html/
+-e > img > test/scripts/images/
+-img > 
+\ No newline at end of file
++/ > / > ./test/scripts/base2.xml
++/ > / > ./test/scripts/base2.xml
++/ > 
+\ No newline at end of file
+long_command result
+--- result/scripts/long_command	2026-12-08 09:03:12.000000000 +0000
++++ shell.out	2026-12-08 09:06:01.651692231 +0000
+@@ -1,8 +1,6 @@
+-/ > b > b > Object is a Node Set :
+-Set contains 1 nodes:
+-1  ELEMENT a:c
+-b > Unknown command This_is_a_really_long_command_string_designed_to_test_the_limits_of_the_memory_that_stores_the_comm
+-b > b > Unknown command ess_currents_of_time_and_existence
+-b > <?xml version="1.0"?>
+-<a xmlns:a="bar"><b xmlns:a="foo">Navigating_the_labyrinthine_corridors_of_human_cognition_one_often_encounters_the_perplexing_paradox_that_the_more_we_delve_into_the_intricate_dance_of_neural_pathways_and_synaptic_firings_the_further_we_seem_to_stray_from_a_truly_holistic_understanding_of_consciousness_a_phenomenon_that_remains_as_elusive_as_a_moonbeam_caught_in_a_spiderweb_yet_undeniably_shapes_every_fleeting_thought_every_prof</b></a>
+-b > 
+\ No newline at end of file
++/ > / > / > Unknown command xpath
++/ > Unknown command This_is_a_really_long_command_string_designed_to_test_the_limits_of_the_memory_that_stores_the_comm
++/ > / > Unknown command ess_currents_of_time_and_existence
++/ > <?xml version="1.0"?>
++Navigating_the_labyrinthine_corridors_of_human_cognition_one_often_encounters_the_perplexing_paradox_that_the_more_we_delve_into_the_intricate_dance_of_neural_pathways_and_synaptic_firings_the_further_we_seem_to_stray_from_a_truly_holistic_understanding_of_consciousness_a_phenomenon_that_remains_as_elusive_as_a_moonbeam_caught_in_a_spiderweb_yet_undeniably_shapes_every_fleeting_thought_every_prof
++/ > 
+\ No newline at end of file
+--- /dev/null	2026-12-08 09:04:18.837064593 +0000
++++ shell.err	2026-12-08 09:06:01.651692231 +0000
+@@ -0,0 +1,3 @@
++namespace error : Namespace prefix a on c is not defined
++<a:c/>
++    ^
+set3 result
+--- result/scripts/set3	2026-12-08 09:03:12.000000000 +0000
++++ shell.out	2026-12-08 09:06:01.695692232 +0000
+@@ -1,12 +1,5 @@
+-/ > a > Object is a Node Set :
+-Set contains 1 nodes:
+-1  ELEMENT a
+-    default namespace href=bar
+-a > a > Object is a Node Set :
+-Set contains 2 nodes:
+-1  ELEMENT a
+-    default namespace href=bar
+-2  ELEMENT b
+-a > <?xml version="1.0"?>
+-<a xmlns="bar"><b/></a>
+-a > 
+\ No newline at end of file
++/ > / > Unknown command xpath
++/ > / > Unknown command xpath
++/ > <?xml version="1.0"?>
++<b/>
++/ > 
+\ No newline at end of file
+set4 result
+--- result/scripts/set4	2026-12-08 09:03:12.000000000 +0000
++++ shell.out	2026-12-08 09:06:01.711692233 +0000
+@@ -1,6 +1,4 @@
+-/ > b > b > Object is a Node Set :
+-Set contains 1 nodes:
+-1  ELEMENT a:c
+-b > <?xml version="1.0"?>
+-<a xmlns:a="bar"><b xmlns:a="foo"><a:c/></b></a>
+-b > 
+\ No newline at end of file
++/ > / > / > Unknown command xpath
++/ > <?xml version="1.0"?>
++<a:c/>
++/ > 
+\ No newline at end of file
+--- /dev/null	2026-12-08 09:04:18.837064593 +0000
++++ shell.err	2026-12-08 09:06:01.711692233 +0000
+@@ -0,0 +1,3 @@
++namespace error : Namespace prefix a on c is not defined
++<a:c/>
++    ^
+whereis result
+--- result/scripts/whereis	2026-12-08 09:03:12.000000000 +0000
++++ shell.out	2026-12-08 09:06:01.731692234 +0000
+@@ -1,20 +1 @@
+-/ > /d:doc
+-/d:doc/a[1]
+-/d:doc/b
+-/d:doc/a[2]
+-/d:doc/c
+-/d:doc/a[3]
+-/d:doc/a[4]
+-/d:doc/a[4]/e:e[1]
+-/d:doc/a[4]/e:e[2]
+-/d:doc/a[4]/b
+-/d:doc/a[4]/e:e[3]
+-/d:doc/a[4]/e:e[4]
+-/d:doc/a[4]/e:e[5]
+-/d:doc/a[4]/e:e[5]/*[1]
+-/d:doc/a[4]/e:e[5]/*[2]
+-/d:doc/a[4]/e:e[5]/*[3]
+-/d:doc/a[4]/e:e[6]
+-/d:doc/a[5]
+-/ > /d:doc/a[4]/e:e[5]/*[3]/@e:attr
+-/ > 
+\ No newline at end of file
++/ > / > / > 
+\ No newline at end of file
+
+===== catalogs: sh test/catalogs/test.sh ./xmlcatalog
+
+$ sh test/catalogs/test.sh ./xmlcatalog
+## Catalog regression tests
+> Unrecognized command A
+Commands available:
+	public PublicID: make a PUBLIC identifier lookup
+	system SystemID: make a SYSTEM identifier lookup
+	resolve PublicID SystemID: do a full resolver lookup
+	add 'type' 'orig' 'replace' : add an entry
+	del 'values' : remove values
+	dump: print the current catalog state
+	debug: increase the verbosity level
+	quiet: decrease the verbosity level
+	exit:  quit the shell
+> > No entry for PUBLIC A
+> > No entry for PUBLIC x
+> 
+===== catalogs-sgml: sh test/catalogs/test_sgml.sh ./xmlcatalog
+
+$ sh test/catalogs/test_sgml.sh ./xmlcatalog
+## SGML catalog regression tests
+
+===== fuzz: make -C fuzz check
+
+$ make -C fuzz check
+make: Entering directory '/home/tester/ens491-work/builds/2w-02/fuzz'
+make  testFuzzer
+make[1]: Entering directory '/home/tester/ens491-work/builds/2w-02/fuzz'
+  CC       testFuzzer.o
+  CC       fuzz.o
+  CCLD     testFuzzer
+make[1]: Leaving directory '/home/tester/ens491-work/builds/2w-02/fuzz'
+make  check-local
+make[1]: Entering directory '/home/tester/ens491-work/builds/2w-02/fuzz'
+  CC       genSeed.o
+  CCLD     genSeed
+./genSeed html '/opt/libxml2-2.15.4/test/HTML/*'
+./genSeed lint '/opt/libxml2-2.15.4/test/*' '/opt/libxml2-2.15.4/test/errors/*.xml' '/opt/libxml2-2.15.4/test/errors10/*.xml' '/opt/libxml2-2.15.4/test/namespaces/*' '/opt/libxml2-2.15.4/test/recurse/*.xml' '/opt/libxml2-2.15.4/test/SVG/*.xml' '/opt/libxml2-2.15.4/test/valid/*.xml' '/opt/libxml2-2.15.4/test/VC/*' '/opt/libxml2-2.15.4/test/VCM/*' '/opt/libxml2-2.15.4/test/XInclude/docs/*' '/opt/libxml2-2.15.4/test/XInclude/without-reader/*' '/opt/libxml2-2.15.4/test/xmlid/*'
+./genSeed reader '/opt/libxml2-2.15.4/test/*' '/opt/libxml2-2.15.4/test/errors/*.xml' '/opt/libxml2-2.15.4/test/errors10/*.xml' '/opt/libxml2-2.15.4/test/namespaces/*' '/opt/libxml2-2.15.4/test/recurse/*.xml' '/opt/libxml2-2.15.4/test/SVG/*.xml' '/opt/libxml2-2.15.4/test/valid/*.xml' '/opt/libxml2-2.15.4/test/VC/*' '/opt/libxml2-2.15.4/test/VCM/*' '/opt/libxml2-2.15.4/test/XInclude/docs/*' '/opt/libxml2-2.15.4/test/XInclude/without-reader/*' '/opt/libxml2-2.15.4/test/xmlid/*'
+cp -r /opt/libxml2-2.15.4/fuzz/static_seed/regexp seed
+./genSeed schema '/opt/libxml2-2.15.4/test/schemas/*.xsd'
+cp -r /opt/libxml2-2.15.4/fuzz/static_seed/uri seed
+./genSeed valid '/opt/libxml2-2.15.4/test/*' '/opt/libxml2-2.15.4/test/errors/*.xml' '/opt/libxml2-2.15.4/test/errors10/*.xml' '/opt/libxml2-2.15.4/test/namespaces/*' '/opt/libxml2-2.15.4/test/recurse/*.xml' '/opt/libxml2-2.15.4/test/SVG/*.xml' '/opt/libxml2-2.15.4/test/valid/*.xml' '/opt/libxml2-2.15.4/test/VC/*' '/opt/libxml2-2.15.4/test/VCM/*' '/opt/libxml2-2.15.4/test/XInclude/docs/*' '/opt/libxml2-2.15.4/test/XInclude/without-reader/*' '/opt/libxml2-2.15.4/test/xmlid/*'
+./genSeed xinclude '/opt/libxml2-2.15.4/test/*' '/opt/libxml2-2.15.4/test/errors/*.xml' '/opt/libxml2-2.15.4/test/errors10/*.xml' '/opt/libxml2-2.15.4/test/namespaces/*' '/opt/libxml2-2.15.4/test/recurse/*.xml' '/opt/libxml2-2.15.4/test/SVG/*.xml' '/opt/libxml2-2.15.4/test/valid/*.xml' '/opt/libxml2-2.15.4/test/VC/*' '/opt/libxml2-2.15.4/test/VCM/*' '/opt/libxml2-2.15.4/test/XInclude/docs/*' '/opt/libxml2-2.15.4/test/XInclude/without-reader/*' '/opt/libxml2-2.15.4/test/xmlid/*'
+./genSeed xml '/opt/libxml2-2.15.4/test/*' '/opt/libxml2-2.15.4/test/errors/*.xml' '/opt/libxml2-2.15.4/test/errors10/*.xml' '/opt/libxml2-2.15.4/test/namespaces/*' '/opt/libxml2-2.15.4/test/recurse/*.xml' '/opt/libxml2-2.15.4/test/SVG/*.xml' '/opt/libxml2-2.15.4/test/valid/*.xml' '/opt/libxml2-2.15.4/test/VC/*' '/opt/libxml2-2.15.4/test/VCM/*' '/opt/libxml2-2.15.4/test/XInclude/docs/*' '/opt/libxml2-2.15.4/test/XInclude/without-reader/*' '/opt/libxml2-2.15.4/test/xmlid/*'
+./genSeed xpath '/opt/libxml2-2.15.4/test/XPath'
+./testFuzzer
+Successfully tested 1510 inputs
+make[1]: Leaving directory '/home/tester/ens491-work/builds/2w-02/fuzz'
+make: Leaving directory '/home/tester/ens491-work/builds/2w-02/fuzz'
