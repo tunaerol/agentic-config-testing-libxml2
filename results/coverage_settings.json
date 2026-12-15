@@ -1,0 +1,320 @@
+[
+  {
+    "setting": "1",
+    "tests": "Existing tests",
+    "configurations": "default (1 config)",
+    "reports": [
+      "default"
+    ],
+    "union": {
+      "line": {
+        "covered": 42480,
+        "total": 64609
+      },
+      "branch": {
+        "covered": 30421,
+        "total": 55854
+      },
+      "function": {
+        "covered": 2530,
+        "total": 2751
+      }
+    },
+    "per_config": null,
+    "common": {
+      "line": {
+        "covered": 42480,
+        "total": 64675
+      },
+      "branch": {
+        "covered": 30421,
+        "total": 55884
+      },
+      "function": {
+        "covered": 2530,
+        "total": 2755
+      }
+    }
+  },
+  {
+    "setting": "2",
+    "tests": "Existing + generated tests",
+    "configurations": "default (1 config)",
+    "reports": [
+      "default-after"
+    ],
+    "union": {
+      "line": {
+        "covered": 45068,
+        "total": 64609
+      },
+      "branch": {
+        "covered": 32210,
+        "total": 55854
+      },
+      "function": {
+        "covered": 2571,
+        "total": 2751
+      }
+    },
+    "per_config": null,
+    "common": {
+      "line": {
+        "covered": 45068,
+        "total": 64675
+      },
+      "branch": {
+        "covered": 32210,
+        "total": 55884
+      },
+      "function": {
+        "covered": 2571,
+        "total": 2755
+      }
+    }
+  },
+  {
+    "setting": "3a",
+    "tests": "Existing tests",
+    "configurations": "2-way array (6 configs)",
+    "reports": [
+      "2w-01",
+      "2w-02",
+      "2w-03",
+      "2w-04",
+      "2w-05",
+      "2w-06"
+    ],
+    "union": {
+      "line": {
+        "covered": 42538,
+        "total": 64675
+      },
+      "branch": {
+        "covered": 30441,
+        "total": 55884
+      },
+      "function": {
+        "covered": 2533,
+        "total": 2755
+      }
+    },
+    "per_config": {
+      "line": {
+        "min": 58.25917939684757,
+        "mean": 61.65611270680368,
+        "max": 64.84849471644658
+      },
+      "branch": {
+        "min": 46.38806840972906,
+        "mean": 49.971199875253625,
+        "max": 53.52266315591499
+      },
+      "function": {
+        "min": 89.72307692307692,
+        "mean": 91.02927019619649,
+        "max": 92.0
+      }
+    },
+    "common": {
+      "line": {
+        "covered": 42538,
+        "total": 64675
+      },
+      "branch": {
+        "covered": 30441,
+        "total": 55884
+      },
+      "function": {
+        "covered": 2533,
+        "total": 2755
+      }
+    }
+  },
+  {
+    "setting": "3b",
+    "tests": "Existing tests",
+    "configurations": "3-way array (12 configs)",
+    "reports": [
+      "3w-01",
+      "3w-02",
+      "3w-03",
+      "3w-04",
+      "3w-05",
+      "3w-06",
+      "3w-07",
+      "3w-08",
+      "3w-09",
+      "3w-10",
+      "3w-11",
+      "3w-12"
+    ],
+    "union": {
+      "line": {
+        "covered": 42543,
+        "total": 64675
+      },
+      "branch": {
+        "covered": 30446,
+        "total": 55884
+      },
+      "function": {
+        "covered": 2533,
+        "total": 2755
+      }
+    },
+    "per_config": {
+      "line": {
+        "min": 59.49585139674428,
+        "mean": 62.21436204945797,
+        "max": 65.25542784163474
+      },
+      "branch": {
+        "min": 47.717004381161004,
+        "mean": 50.6419859594146,
+        "max": 54.016692266410054
+      },
+      "function": {
+        "min": 90.17704169046259,
+        "mean": 91.07519415238447,
+        "max": 92.0075223319229
+      }
+    },
+    "common": {
+      "line": {
+        "covered": 42543,
+        "total": 64675
+      },
+      "branch": {
+        "covered": 30446,
+        "total": 55884
+      },
+      "function": {
+        "covered": 2533,
+        "total": 2755
+      }
+    }
+  },
+  {
+    "setting": "4a",
+    "tests": "Existing + generated tests",
+    "configurations": "2-way array (6 configs)",
+    "reports": [
+      "2w-01-after",
+      "2w-02-after",
+      "2w-03-after",
+      "2w-04-after",
+      "2w-05-after",
+      "2w-06-after"
+    ],
+    "union": {
+      "line": {
+        "covered": 45144,
+        "total": 64675
+      },
+      "branch": {
+        "covered": 32244,
+        "total": 55884
+      },
+      "function": {
+        "covered": 2575,
+        "total": 2755
+      }
+    },
+    "per_config": {
+      "line": {
+        "min": 65.44173474656057,
+        "mean": 67.47173031430643,
+        "max": 69.07533744728659
+      },
+      "branch": {
+        "min": 51.76676512416584,
+        "mean": 54.456011655790874,
+        "max": 56.86101184878691
+      },
+      "function": {
+        "min": 92.5178646490122,
+        "mean": 93.31125356527227,
+        "max": 94.07058823529412
+      }
+    },
+    "common": {
+      "line": {
+        "covered": 45144,
+        "total": 64675
+      },
+      "branch": {
+        "covered": 32244,
+        "total": 55884
+      },
+      "function": {
+        "covered": 2575,
+        "total": 2755
+      }
+    }
+  },
+  {
+    "setting": "4b",
+    "tests": "Existing + generated tests",
+    "configurations": "3-way array (12 configs)",
+    "reports": [
+      "3w-01-after",
+      "3w-02-after",
+      "3w-03-after",
+      "3w-04-after",
+      "3w-05-after",
+      "3w-06-after",
+      "3w-07-after",
+      "3w-08-after",
+      "3w-09-after",
+      "3w-10-after",
+      "3w-11-after",
+      "3w-12-after"
+    ],
+    "union": {
+      "line": {
+        "covered": 45146,
+        "total": 64675
+      },
+      "branch": {
+        "covered": 32247,
+        "total": 55884
+      },
+      "function": {
+        "covered": 2575,
+        "total": 2755
+      }
+    },
+    "per_config": {
+      "line": {
+        "min": 66.4530996758509,
+        "mean": 67.69674504745288,
+        "max": 69.17464878671775
+      },
+      "branch": {
+        "min": 52.76539199763768,
+        "mean": 54.88731835319528,
+        "max": 57.08681088883543
+      },
+      "function": {
+        "min": 92.36573457612073,
+        "mean": 93.23316160238498,
+        "max": 94.02914903620122
+      }
+    },
+    "common": {
+      "line": {
+        "covered": 45146,
+        "total": 64675
+      },
+      "branch": {
+        "covered": 32247,
+        "total": 55884
+      },
+      "function": {
+        "covered": 2575,
+        "total": 2755
+      }
+    }
+  }
+]

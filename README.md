@@ -107,6 +107,25 @@ Full table with per-program results: [results/coverage_table.md](results/coverag
 - Baseline coverage is **65.7% of lines, 54.5% of branches, 92.0% of functions** (function coverage is high
   because `testapi` calls every public function once with trivial arguments).
 
+### 3.1 Coverage under the four test settings
+
+Union over the configurations of an array: a line counts if any configuration ran it.
+Full tables (common denominator, per-configuration min/mean/max, gains per step):
+[results/coverage_settings.md](results/coverage_settings.md)
+
+| # | Tests | Configurations | Line | Branch | Function |
+|---|---|---|--:|--:|--:|
+| 1 | Existing tests | default | 65.7% | 54.5% | 92.0% |
+| 2 | Existing + generated | default | 69.8% | 57.7% | 93.5% |
+| 3a | Existing tests | 2-way array (6) | 65.8% | 54.5% | 91.9% |
+| 3b | Existing tests | 3-way array (12) | 65.8% | 54.5% | 91.9% |
+| 4a | Existing + generated | 2-way array (6) | 69.8% | 57.7% | 93.5% |
+| 4b | Existing + generated | 3-way array (12) | 69.8% | 57.7% | 93.5% |
+
+The generated tests add about 2,600 lines and 1,800 branches in every setting. Running on the
+covering arrays instead of the default build adds only about 60 lines (ZLIB and THREADS-off code),
+and 3-way adds only 5 lines over 2-way, within run-to-run noise.
+
 ## 4. 2-way vs. 3-way
 
 The question behind the additional covering array: does testing every *triple* find anything that testing
