@@ -1,6 +1,977 @@
 
+===== gen_cov4_catalog
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov4_catalog.c -o /tmp/gen-3w-10-m2qebuc6/gen_cov4_catalog -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+/work/tests/generated/gen_cov4_catalog.c: In function ‘main’:
+/work/tests/generated/gen_cov4_catalog.c:69:5: warning: ‘xmlLoadACatalog’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   69 |     xmlCatalogPtr c = xmlLoadACatalog("main.xml");
+      |     ^~~~~~~~~~~~~
+In file included from /work/tests/generated/gen_cov4_catalog.c:14:
+/opt/libxml2-2.15.4/include/libxml/catalog.h:78:17: note: declared here
+   78 |                 xmlLoadACatalog         (const char *filename);
+      |                 ^~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:72:9: warning: ‘xmlACatalogResolvePublic’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   72 |         CHECK("cat-1.1 public entry", is(xmlACatalogResolvePublic(c, BAD_CAST "-//T//DTD Test//EN"), B("local.dtd")));
+      |         ^~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:108:17: note: declared here
+  108 |                 xmlACatalogResolvePublic(xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:73:9: warning: ‘xmlACatalogResolvePublic’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   73 |         CHECK("cat-1.2 public ids are normalized (6.2)",
+      |         ^~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:108:17: note: declared here
+  108 |                 xmlACatalogResolvePublic(xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:75:9: warning: ‘xmlACatalogResolveSystem’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   75 |         CHECK("cat-1.3 system entry", is(xmlACatalogResolveSystem(c, BAD_CAST "http://example.org/sys.dtd"), B("sys.dtd")));
+      |         ^~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:104:17: note: declared here
+  104 |                 xmlACatalogResolveSystem(xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:76:9: warning: ‘xmlACatalogResolveSystem’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   76 |         CHECK("cat-1.4 rewriteSystem", is(xmlACatalogResolveSystem(c, BAD_CAST "http://example.org/rw/a/b.dtd"), B("rewritten/a/b.dtd")));
+      |         ^~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:104:17: note: declared here
+  104 |                 xmlACatalogResolveSystem(xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:79:9: warning: ‘xmlACatalogResolveSystem’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   79 |         CHECK("cat-1.5 systemSuffix (1.1) is not supported", xmlACatalogResolveSystem(c, BAD_CAST "http://any.host/x/suffix.dtd") == NULL);
+      |         ^~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:104:17: note: declared here
+  104 |                 xmlACatalogResolveSystem(xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:80:9: warning: ‘xmlACatalogResolveURI’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   80 |         CHECK("cat-1.6 uri entry", is(xmlACatalogResolveURI(c, BAD_CAST "http://example.org/u.xml"), B("u-local.xml")));
+      |         ^~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:112:17: note: declared here
+  112 |                 xmlACatalogResolveURI   (xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:81:9: warning: ‘xmlACatalogResolveURI’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   81 |         CHECK("cat-1.7 rewriteURI", is(xmlACatalogResolveURI(c, BAD_CAST "http://example.org/ru/z.xml"), B("ru-local/z.xml")));
+      |         ^~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:112:17: note: declared here
+  112 |                 xmlACatalogResolveURI   (xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:82:9: warning: ‘xmlACatalogResolveURI’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   82 |         CHECK("cat-1.8 uriSuffix (1.1) is not supported", xmlACatalogResolveURI(c, BAD_CAST "http://h/p/end.xsd") == NULL);
+      |         ^~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:112:17: note: declared here
+  112 |                 xmlACatalogResolveURI   (xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:83:9: warning: ‘xmlACatalogResolvePublic’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   83 |         CHECK("cat-1.9 entry inside a group uses the group's xml:base",
+      |         ^~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:108:17: note: declared here
+  108 |                 xmlACatalogResolvePublic(xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:85:9: warning: ‘xmlACatalogResolvePublic’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   85 |         CHECK("cat-1.10 delegatePublic", is(xmlACatalogResolvePublic(c, BAD_CAST "-//DELEGATED//DTD D//EN"), B("delegated.dtd")));
+      |         ^~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:108:17: note: declared here
+  108 |                 xmlACatalogResolvePublic(xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:86:9: warning: ‘xmlACatalogResolveSystem’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   86 |         CHECK("cat-1.11 delegateSystem", is(xmlACatalogResolveSystem(c, BAD_CAST "http://delegated.example/d.dtd"), B("delegated-sys.dtd")));
+      |         ^~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:104:17: note: declared here
+  104 |                 xmlACatalogResolveSystem(xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:87:9: warning: ‘xmlACatalogResolveURI’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   87 |         CHECK("cat-1.12 delegateURI", is(xmlACatalogResolveURI(c, BAD_CAST "http://delegated.example/u/x"), B("delegated-uri.xml")));
+      |         ^~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:112:17: note: declared here
+  112 |                 xmlACatalogResolveURI   (xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:88:9: warning: ‘xmlACatalogResolveSystem’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   88 |         CHECK("cat-1.13 nextCatalog is consulted when nothing matches",
+      |         ^~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:104:17: note: declared here
+  104 |                 xmlACatalogResolveSystem(xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:90:9: warning: ‘xmlACatalogResolveSystem’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   90 |         CHECK("cat-1.14 unknown identifiers resolve to NULL",
+      |         ^~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:104:17: note: declared here
+  104 |                 xmlACatalogResolveSystem(xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:90:9: warning: ‘xmlACatalogResolvePublic’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   90 |         CHECK("cat-1.14 unknown identifiers resolve to NULL",
+      |         ^~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:108:17: note: declared here
+  108 |                 xmlACatalogResolvePublic(xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:93:9: warning: ‘xmlACatalogResolve’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   93 |         CHECK("cat-1.15 xmlACatalogResolve: system id wins when both match",
+      |         ^~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:99:17: note: declared here
+   99 |                 xmlACatalogResolve      (xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:96:9: warning: ‘xmlACatalogResolvePublic’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   96 |         CHECK("cat-1.16 urn:publicid: public id is unwrapped",
+      |         ^~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:108:17: note: declared here
+  108 |                 xmlACatalogResolvePublic(xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:98:9: warning: ‘xmlACatalogResolve’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   98 |         CHECK("cat-1.17 urn:publicid: system id is treated as public id",
+      |         ^~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:99:17: note: declared here
+   99 |                 xmlACatalogResolve      (xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:101:9: warning: ‘xmlACatalogAdd’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  101 |         CHECK("cat-1.18 xmlACatalogAdd a system entry", xmlACatalogAdd(c, BAD_CAST "system", BAD_CAST "http://added/a.dtd", BAD_CAST "added.dtd") == 0);
+      |         ^~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:89:17: note: declared here
+   89 |                 xmlACatalogAdd          (xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:102:9: warning: ‘xmlACatalogResolveSystem’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  102 |         xmlChar *added = xmlACatalogResolveSystem(c, BAD_CAST "http://added/a.dtd");
+      |         ^~~~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:104:17: note: declared here
+  104 |                 xmlACatalogResolveSystem(xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:105:9: warning: ‘xmlACatalogRemove’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  105 |         CHECK("cat-1.20 xmlACatalogRemove removes it", xmlACatalogRemove(c, BAD_CAST "http://added/a.dtd") >= 0 &&
+      |         ^~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:95:17: note: declared here
+   95 |                 xmlACatalogRemove       (xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:105:9: warning: ‘xmlACatalogResolveSystem’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  105 |         CHECK("cat-1.20 xmlACatalogRemove removes it", xmlACatalogRemove(c, BAD_CAST "http://added/a.dtd") >= 0 &&
+      |         ^~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:104:17: note: declared here
+  104 |                 xmlACatalogResolveSystem(xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:107:9: warning: ‘xmlCatalogIsEmpty’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  107 |         CHECK("cat-1.21 the catalog is not empty", xmlCatalogIsEmpty(c) == 0);
+      |         ^~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:125:17: note: declared here
+  125 |                 xmlCatalogIsEmpty       (xmlCatalog *catal);
+      |                 ^~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:110:9: warning: ‘xmlACatalogDump’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  110 |         xmlACatalogDump(c, f);
+      |         ^~~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:117:17: note: declared here
+  117 |                 xmlACatalogDump         (xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:113:9: warning: ‘xmlFreeCatalog’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  113 |         xmlFreeCatalog(c);
+      |         ^~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:122:17: note: declared here
+  122 |                 xmlFreeCatalog          (xmlCatalog *catal);
+      |                 ^~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:133:5: warning: ‘xmlLoadACatalog’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  133 |     xmlCatalogPtr s = xmlLoadACatalog("sgml.cat");
+      |     ^~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:78:17: note: declared here
+   78 |                 xmlLoadACatalog         (const char *filename);
+      |                 ^~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:136:9: warning: ‘xmlACatalogResolvePublic’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  136 |         xmlChar *r = xmlACatalogResolvePublic(s, BAD_CAST "-//S//DTD Sgml//EN");
+      |         ^~~~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:108:17: note: declared here
+  108 |                 xmlACatalogResolvePublic(xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:140:9: warning: ‘xmlACatalogResolvePublic’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  140 |         r = xmlACatalogResolvePublic(s, BAD_CAST "-//S//DTD Quoted//EN");
+      |         ^
+/opt/libxml2-2.15.4/include/libxml/catalog.h:108:17: note: declared here
+  108 |                 xmlACatalogResolvePublic(xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:143:9: warning: ‘xmlACatalogResolveSystem’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  143 |         r = xmlACatalogResolveSystem(s, BAD_CAST "http://s/sys.dtd");
+      |         ^
+/opt/libxml2-2.15.4/include/libxml/catalog.h:104:17: note: declared here
+  104 |                 xmlACatalogResolveSystem(xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:146:9: warning: ‘xmlCatalogIsEmpty’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  146 |         CHECK("cat-2.4 xmlCatalogIsEmpty is false", xmlCatalogIsEmpty(s) == 0);
+      |         ^~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:125:17: note: declared here
+  125 |                 xmlCatalogIsEmpty       (xmlCatalog *catal);
+      |                 ^~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:151:9: warning: ‘xmlConvertSGMLCatalog’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  151 |         int converted = xmlConvertSGMLCatalog(s);
+      |         ^~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:85:17: note: declared here
+   85 |                 xmlConvertSGMLCatalog   (xmlCatalog *catal);
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:153:9: warning: ‘xmlACatalogResolvePublic’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  153 |         xmlChar *still = xmlACatalogResolvePublic(s, BAD_CAST "-//S//DTD Sgml//EN");
+      |         ^~~~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:108:17: note: declared here
+  108 |                 xmlACatalogResolvePublic(xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:159:9: warning: ‘xmlACatalogDump’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  159 |         xmlACatalogDump(s, f);
+      |         ^~~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:117:17: note: declared here
+  117 |                 xmlACatalogDump         (xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:162:9: warning: ‘xmlFreeCatalog’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  162 |         xmlFreeCatalog(x);
+      |         ^~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:122:17: note: declared here
+  122 |                 xmlFreeCatalog          (xmlCatalog *catal);
+      |                 ^~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:163:9: warning: ‘xmlFreeCatalog’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  163 |         xmlFreeCatalog(s);
+      |         ^~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:122:17: note: declared here
+  122 |                 xmlFreeCatalog          (xmlCatalog *catal);
+      |                 ^~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:165:5: warning: ‘xmlLoadSGMLSuperCatalog’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  165 |     xmlCatalogPtr sup = xmlLoadSGMLSuperCatalog("sgml.cat");
+      |     ^~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:82:17: note: declared here
+   82 |                 xmlLoadSGMLSuperCatalog (const char *filename);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:167:5: warning: ‘xmlFreeCatalog’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  167 |     xmlFreeCatalog(sup);
+      |     ^~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:122:17: note: declared here
+  122 |                 xmlFreeCatalog          (xmlCatalog *catal);
+      |                 ^~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:169:5: warning: ‘xmlLoadACatalog’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  169 |     xmlCatalogPtr br = xmlLoadACatalog("broken.cat");
+      |     ^~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:78:17: note: declared here
+   78 |                 xmlLoadACatalog         (const char *filename);
+      |                 ^~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:170:5: warning: ‘xmlCatalogIsEmpty’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  170 |     CHECK("cat-2.7 a broken SGML catalog is rejected or empty", br == NULL || xmlCatalogIsEmpty(br));
+      |     ^~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:125:17: note: declared here
+  125 |                 xmlCatalogIsEmpty       (xmlCatalog *catal);
+      |                 ^~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:171:5: warning: ‘xmlFreeCatalog’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  171 |     xmlFreeCatalog(br);
+      |     ^~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:122:17: note: declared here
+  122 |                 xmlFreeCatalog          (xmlCatalog *catal);
+      |                 ^~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_catalog.c:176:5: warning: ‘xmlCatalogSetDefaultPrefer’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  176 |     xmlCatalogSetDefaultPrefer(XML_CATA_PREFER_PUBLIC);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:191:17: note: declared here
+  191 |                 xmlCatalogSetDefaultPrefer(xmlCatalogPrefer prefer);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
+ok   cat-1.0 XML catalog loaded
+ok   cat-1.1 public entry
+ok   cat-1.2 public ids are normalized (6.2)
+ok   cat-1.3 system entry
+ok   cat-1.4 rewriteSystem
+ok   cat-1.5 systemSuffix (1.1) is not supported
+ok   cat-1.6 uri entry
+ok   cat-1.7 rewriteURI
+ok   cat-1.8 uriSuffix (1.1) is not supported
+ok   cat-1.9 entry inside a group uses the group's xml:base
+ok   cat-1.10 delegatePublic
+ok   cat-1.11 delegateSystem
+ok   cat-1.12 delegateURI
+ok   cat-1.13 nextCatalog is consulted when nothing matches
+ok   cat-1.14 unknown identifiers resolve to NULL
+ok   cat-1.15 xmlACatalogResolve: system id wins when both match
+ok   cat-1.16 urn:publicid: public id is unwrapped
+ok   cat-1.17 urn:publicid: system id is treated as public id
+ok   cat-1.18 xmlACatalogAdd a system entry
+ok   cat-1.19 the added entry resolves
+ok   cat-1.20 xmlACatalogRemove removes it
+ok   cat-1.21 the catalog is not empty
+ok   cat-2.0 SGML catalog loaded
+ok   cat-2.1 SGML PUBLIC entry resolves relative to BASE
+ok   cat-2.2 single quotes and unquoted file names
+ok   cat-2.3 SGML SYSTEM entry
+ok   cat-2.4 xmlCatalogIsEmpty is false
+ok   cat-2.5 xmlConvertSGMLCatalog returns 0 (converts nothing)
+ok   cat-2.5b the SGML entries are still there afterwards
+ok   cat-2.6 xmlLoadSGMLSuperCatalog
+ok   cat-2.7 a broken SGML catalog is rejected or empty
+ok   cat-3.0 xmlCatalogGetDefaults returns what was set
+ok   cat-3.1 xmlLoadCatalog adds main.xml to the global catalog
+ok   cat-3.2 global public resolution
+ok   cat-3.3 global system resolution
+ok   cat-3.4 global URI resolution
+ok   cat-3.5 global xmlCatalogResolve
+ok   cat-3.6 xmlCatalogAdd to the global catalog
+ok   cat-3.7 xmlCatalogRemove from the global catalog
+ok   cat-3.8 parser loads the external DTD through the catalog (entity from it expands)
+ok   cat-3.9 xmlCatalogAddLocal
+ok   cat-3.10 xmlCatalogLocalResolve uses the local catalog
+ok   cat-3.11 xmlCatalogLocalResolveURI: nothing for an unknown URI
+ok   cat-3.12 a document with an oasis-xml-catalog PI parses
+ok   cat-3.13 after cleanup the global catalog no longer resolves
+RESULT gen_cov4_catalog checks=45 failures=0 skipped=0
+(exit 0)
+
+===== gen_cov4_debug
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov4_debug.c -o /tmp/gen-3w-10-m2qebuc6/gen_cov4_debug -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+/work/tests/generated/gen_cov4_debug.c: In function ‘main’:
+/work/tests/generated/gen_cov4_debug.c:150:5: warning: ‘xmlXPathNAN’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  150 |     o = xmlXPathNewFloat(xmlXPathNAN); xmlXPathDebugDumpObject(out, o, 0); xmlXPathFreeObject(o);
+      |     ^
+In file included from /opt/libxml2-2.15.4/include/libxml/debugXML.h:22,
+                 from /work/tests/generated/gen_cov4_debug.c:15:
+/opt/libxml2-2.15.4/include/libxml/xpath.h:413:18: note: declared here
+  413 | XMLPUBVAR double xmlXPathNAN;
+      |                  ^~~~~~~~~~~
+/work/tests/generated/gen_cov4_debug.c:151:5: warning: ‘xmlXPathPINF’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  151 |     o = xmlXPathNewFloat(xmlXPathPINF); xmlXPathDebugDumpObject(out, o, 0); xmlXPathFreeObject(o);
+      |     ^
+/opt/libxml2-2.15.4/include/libxml/xpath.h:415:18: note: declared here
+  415 | XMLPUBVAR double xmlXPathPINF;
+      |                  ^~~~~~~~~~~~
+/work/tests/generated/gen_cov4_debug.c:152:5: warning: ‘xmlXPathNINF’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  152 |     o = xmlXPathNewFloat(xmlXPathNINF); xmlXPathDebugDumpObject(out, o, 0); xmlXPathFreeObject(o);
+      |     ^
+/opt/libxml2-2.15.4/include/libxml/xpath.h:417:18: note: declared here
+  417 | XMLPUBVAR double xmlXPathNINF;
+      |                  ^~~~~~~~~~~~
+/work/tests/generated/gen_cov4_debug.c:227:5: warning: ‘xmlLoadACatalog’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  227 |     xmlCatalogPtr cat = xmlLoadACatalog("cat.xml");
+      |     ^~~~~~~~~~~~~
+In file included from /work/tests/generated/gen_cov4_debug.c:29:
+/opt/libxml2-2.15.4/include/libxml/catalog.h:78:17: note: declared here
+   78 |                 xmlLoadACatalog         (const char *filename);
+      |                 ^~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_debug.c:228:5: warning: ‘xmlACatalogAdd’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  228 |     xmlACatalogAdd(cat, BAD_CAST "public", BAD_CAST "-//X//DTD X//EN", BAD_CAST "x.dtd");
+      |     ^~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:89:17: note: declared here
+   89 |                 xmlACatalogAdd          (xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_debug.c:229:5: warning: ‘xmlACatalogAdd’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  229 |     xmlACatalogAdd(cat, BAD_CAST "system", BAD_CAST "http://x/x.dtd", BAD_CAST "x.dtd");
+      |     ^~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:89:17: note: declared here
+   89 |                 xmlACatalogAdd          (xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_debug.c:230:5: warning: ‘xmlACatalogAdd’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  230 |     xmlACatalogAdd(cat, BAD_CAST "rewriteSystem", BAD_CAST "http://y/", BAD_CAST "local/y/");
+      |     ^~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:89:17: note: declared here
+   89 |                 xmlACatalogAdd          (xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_debug.c:231:5: warning: ‘xmlACatalogAdd’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  231 |     xmlACatalogAdd(cat, BAD_CAST "delegatePublic", BAD_CAST "-//D", BAD_CAST "d.xml");
+      |     ^~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:89:17: note: declared here
+   89 |                 xmlACatalogAdd          (xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_debug.c:232:5: warning: ‘xmlACatalogAdd’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  232 |     xmlACatalogAdd(cat, BAD_CAST "uri", BAD_CAST "urn:u", BAD_CAST "u.xml");
+      |     ^~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:89:17: note: declared here
+   89 |                 xmlACatalogAdd          (xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_debug.c:233:5: warning: ‘xmlACatalogAdd’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  233 |     xmlACatalogAdd(cat, BAD_CAST "rewriteURI", BAD_CAST "http://r/", BAD_CAST "r/");
+      |     ^~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:89:17: note: declared here
+   89 |                 xmlACatalogAdd          (xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_debug.c:234:5: warning: ‘xmlACatalogAdd’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  234 |     xmlACatalogAdd(cat, BAD_CAST "nextCatalog", NULL, BAD_CAST "next.xml");
+      |     ^~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:89:17: note: declared here
+   89 |                 xmlACatalogAdd          (xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_debug.c:235:5: warning: ‘xmlACatalogDump’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  235 |     begin(); xmlACatalogDump(cat, out); t = end();
+      |     ^~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:117:17: note: declared here
+  117 |                 xmlACatalogDump         (xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_debug.c:237:5: warning: ‘xmlFreeCatalog’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  237 |     xmlFreeCatalog(cat);
+      |     ^~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:122:17: note: declared here
+  122 |                 xmlFreeCatalog          (xmlCatalog *catal);
+      |                 ^~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_debug.c:239:5: warning: ‘xmlNewCatalog’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  239 |     cat = xmlNewCatalog(1);   /* SGML catalog */
+      |     ^~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:75:17: note: declared here
+   75 |                 xmlNewCatalog           (int sgml);
+      |                 ^~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_debug.c:240:5: warning: ‘xmlACatalogAdd’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  240 |     xmlACatalogAdd(cat, BAD_CAST "CATALOG", BAD_CAST "a.cat", NULL);
+      |     ^~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:89:17: note: declared here
+   89 |                 xmlACatalogAdd          (xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_debug.c:241:5: warning: ‘xmlACatalogDump’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  241 |     begin(); xmlACatalogDump(cat, out); t = end();
+      |     ^~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:117:17: note: declared here
+  117 |                 xmlACatalogDump         (xmlCatalog *catal,
+      |                 ^~~~~~~~~~~~~~~
+/work/tests/generated/gen_cov4_debug.c:243:5: warning: ‘xmlFreeCatalog’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  243 |     xmlFreeCatalog(cat);
+      |     ^~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/catalog.h:122:17: note: declared here
+  122 |                 xmlFreeCatalog          (xmlCatalog *catal);
+      |                 ^~~~~~~~~~~~~~
+ok   dbg-0.0 fixture parsed
+ok   dbg-1.0 xmlDebugDumpDocument names elements
+ok   dbg-1.1 ... and attribute declarations
+ok   dbg-1.2 ... and entity declarations
+ok   dbg-1.3 xmlDebugDumpDocumentHead writes the head
+ok   dbg-1.4 xmlDebugDumpDTD writes the DTD
+ok   dbg-1.5 xmlDebugDumpEntities lists the general entities
+ok   dbg-1.6 xmlDebugDumpNodeList
+ok   dbg-1.7 xmlDebugDumpAttrList
+ok   dbg-1.8 xmlDebugDumpOneNode / xmlDebugDumpString
+ok   dbg-1.12 xmlDebugCheckDocument finds no problem in a parsed document
+ok   dbg-1.13 xmlDebugCheckDocument reports a wrong parent pointer
+ok   dbg-1.14 dump of every DTD child node
+ok   dbg-2.0 every test expression compiles
+ok   dbg-2.1 compiled-expression dump mentions the step kinds
+ok   dbg-3.0 schema with every particle kind compiles
+ok   dbg-3.1 xmlSchemaDump names the types
+ok   dbg-4.0 Relax NG grammar with every pattern kind compiles
+ok   dbg-4.1 xmlRelaxNGDump / DumpTree write the grammar
+ok   dbg-6.0 xmlACatalogDump writes an XML catalog
+ok   dbg-6.1 xmlACatalogDump writes an SGML catalog
+RESULT gen_cov4_debug checks=21 failures=0 skipped=0
+(exit 0)
+
+===== gen_cov4_dom
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov4_dom.c -o /tmp/gen-3w-10-m2qebuc6/gen_cov4_dom -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+ok   dom-0.0 fixtures parsed
+ok   dom-1.0 xmlDOMWrapCloneNode deep clone succeeds
+ok   dom-1.1 clone keeps the expanded name
+ok   dom-1.2 clone belongs to the destination document
+ok   dom-1.3 all namespaces of the clone are declared in scope
+ok   dom-1.4 namespaced attribute keeps its namespace (not urn:clash)
+ok   dom-1.5 deep clone copies text, CDATA and entity text
+ok   dom-1.6 shallow clone has attributes but no children
+ok   dom-1.7 attribute as starting node: 'not supported' (1)
+ok   dom-1.8 text, CDATA, comment and PI as starting node: 'not supported' (1)
+ok   dom-2.0 xmlDOMWrapAdoptNode succeeds
+ok   dom-2.1 adopted node keeps the expanded name of its child
+ok   dom-2.2 adopted subtree belongs to the destination document
+ok   dom-2.3 all namespaces still declared in scope after adoption
+ok   dom-2.4 attribute adopted
+ok   dom-3.0 xmlDOMWrapRemoveNode without a context succeeds
+ok   dom-3.1 ... and the removed node keeps its namespace (stored in doc->oldNs)
+ok   dom-3.2 ... and so does its descendant with a namespace from an ancestor
+FAIL dom-3.3 with a context, removed s:s2 keeps namespace urn:src  (/work/tests/generated/gen_cov4_dom.c:145: r == 0 && s2->ns && xmlStrEqual(s2->ns->href, BAD_CAST "urn:src"))
+ok   dom-4.0 xmlDOMWrapReconcileNamespaces succeeds
+ok   dom-4.1 after reconciliation every namespace is declared in scope
+ok   dom-4.2 xmlReconciliateNs on the whole tree
+ok   dom-5.0 xmlSearchNsByHref finds prefix a
+ok   dom-5.1 the xml namespace is always found
+ok   dom-5.2 xmlGetNsList lists the 3 namespaces in scope
+ok   dom-6.0 path of the second <a> is /r/a[2]
+ok   dom-6.1 path of attribute x is /r/a[2]/@x
+ok   dom-6.3 path of the first n:b uses its prefix and position
+ok   dom-6.2 path of the text node is /r/a[2]/text()[1]
+ok   dom-6.4 path of the document is /
+ok   dom-6.5 every child of <a> has a path
+ok   dom-7.0 xmlCopyDoc recursive
+ok   dom-7.1 xmlCopyDtd copies declarations
+ok   dom-7.2 xmlCopyDoc copies the internal subset and entity references
+RESULT gen_cov4_dom checks=34 failures=1 skipped=0
+(exit 1)
+
+===== gen_cov4_errors
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov4_errors.c -o /tmp/gen-3w-10-m2qebuc6/gen_cov4_errors -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+ok   err-1.00 not well-formed input rejected
+ok   err-1.01 not well-formed input rejected
+ok   err-1.02 not well-formed input rejected
+ok   err-1.03 not well-formed input rejected
+ok   err-1.04 not well-formed input rejected
+ok   err-1.05 not well-formed input rejected
+ok   err-1.06 not well-formed input rejected
+ok   err-1.07 not well-formed input rejected
+ok   err-1.08 not well-formed input rejected
+ok   err-1.09 not well-formed input rejected
+ok   err-1.10 not well-formed input rejected
+ok   err-1.11 not well-formed input rejected
+ok   err-1.12 not well-formed input rejected
+ok   err-1.13 not well-formed input rejected
+ok   err-1.14 not well-formed input rejected
+ok   err-1.15 not well-formed input rejected
+ok   err-1.16 not well-formed input rejected
+ok   err-1.17 not well-formed input rejected
+ok   err-1.18 not well-formed input rejected
+ok   err-1.19 not well-formed input rejected
+ok   err-1.20 not well-formed input rejected
+ok   err-1.21 not well-formed input rejected
+ok   err-1.22 not well-formed input rejected
+ok   err-1.23 not well-formed input rejected
+ok   err-1.24 not well-formed input rejected
+ok   err-1.25 not well-formed input rejected
+ok   err-1.26 not well-formed input rejected
+ok   err-1.27 not well-formed input rejected
+ok   err-1.28 not well-formed input rejected
+ok   err-1.29 not well-formed input rejected
+ok   err-1.30 not well-formed input rejected
+ok   err-1.31 not well-formed input rejected
+ok   err-1.32 not well-formed input rejected
+ok   err-1.33 not well-formed input rejected
+ok   err-1.34 not well-formed input rejected
+ok   err-1.35 not well-formed input rejected
+ok   err-1.36 not well-formed input rejected
+ok   err-1.37 not well-formed input rejected
+ok   err-1.38 not well-formed input rejected
+ok   err-1.39 not well-formed input rejected
+ok   err-1.40 not well-formed input rejected
+ok   err-1.41 not well-formed input rejected
+ok   err-1.42 not well-formed input rejected
+ok   err-1.43 not well-formed input rejected
+ok   err-1.44 not well-formed input rejected
+ok   err-1.45 not well-formed input rejected
+ok   err-1.46 not well-formed input rejected
+ok   err-1.47 not well-formed input rejected
+ok   err-1.48 not well-formed input rejected
+ok   err-1.49 not well-formed input rejected
+ok   err-1.50 not well-formed input rejected
+ok   err-1.51 not well-formed input rejected
+ok   err-1.52 not well-formed input rejected
+ok   err-1.53 not well-formed input rejected
+ok   err-1.54 not well-formed input rejected
+ok   err-1.55 not well-formed input rejected
+ok   err-1.56 not well-formed input rejected
+ok   err-1.57 not well-formed input rejected
+ok   err-1.58 not well-formed input rejected
+ok   err-1.59 not well-formed input rejected
+ok   err-1.60 not well-formed input rejected
+ok   err-1.61 not well-formed input rejected
+ok   err-1.62 not well-formed input rejected
+ok   err-1.63 not well-formed input rejected
+ok   err-1.64 not well-formed input rejected
+ok   err-1.65 not well-formed input rejected
+ok   err-1.66 not well-formed input rejected
+ok   err-1.67 not well-formed input rejected
+ok   err-1.68 not well-formed input rejected
+ok   err-1.69 not well-formed input rejected
+ok   err-1.70 not well-formed input rejected
+ok   err-1.71 not well-formed input rejected
+ok   err-1.72 not well-formed input rejected
+ok   err-1.73 not well-formed input rejected
+ok   err-1.74 not well-formed input rejected
+ok   err-1.75 not well-formed input rejected
+ok   err-1.76 not well-formed input rejected
+info: 77 of 77 rejected, 77 reported
+ok   err-1.x every rejected input reported an error with a message
+ok   err-2.00 namespace problem reported, tree kept
+ok   err-2.01 namespace problem reported, tree kept
+ok   err-2.02 namespace problem reported, tree kept
+ok   err-2.03 namespace problem reported, tree kept
+ok   err-2.04 namespace problem reported, tree kept
+ok   err-2.05 namespace problem reported, tree kept
+ok   err-2.06 namespace problem reported, tree kept
+ok   err-2.07 namespace problem reported, tree kept
+ok   err-2.08 namespace problem reported, tree kept
+ok   err-2.09 namespace problem reported, tree kept
+ok   err-2.10 namespace problem reported, tree kept
+ok   err-2.11 namespace problem reported, tree kept
+ok   err-2.12 namespace problem reported, tree kept
+ok   err-3.0 xmlResetLastError clears the last error
+ok   err-3.1 global last error set after a failed parse
+ok   err-3.2 error domain is the parser
+ok   err-3.3 error records the file name and line
+ok   err-3.4 xmlCopyError copies the error
+ok   err-3.5 xmlResetError clears a copied error
+ok   err-3.6 xmlCopyError(NULL, ...) fails
+ok   err-4.0 default handler prints file:line and 'parser error'
+ok   err-4.1 default handler prints the source line and a caret
+ok   err-4.2 namespace errors are printed as 'namespace error'
+RESULT gen_cov4_errors checks=101 failures=0 skipped=0
+(exit 0)
+
+===== gen_cov4_misc
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov4_misc.c -o /tmp/gen-3w-10-m2qebuc6/gen_cov4_misc -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+/work/tests/generated/gen_cov4_misc.c: In function ‘main’:
+/work/tests/generated/gen_cov4_misc.c:187:5: warning: ‘xmlSchemaCleanupTypes’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  187 |     xmlSchemaCleanupTypes();
+      |     ^~~~~~~~~~~~~~~~~~~~~
+In file included from /work/tests/generated/gen_cov4_misc.c:17:
+/opt/libxml2-2.15.4/include/libxml/xmlschemastypes.h:43:17: note: declared here
+   43 |                 xmlSchemaCleanupTypes           (void);
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+ok   typ-1.0 canonical forms of all built-in types
+ok   typ-1.1 xmlSchemaGetCanonValueWhtsp collapse
+ok   typ-1.2 xmlSchemaGetCanonValueWhtsp replace
+ok   typ-1.3 xmlSchemaCopyValue gives an equal value for 8 types
+ok   typ-2.0 same instant in two zones is equal
+ok   typ-2.1 earlier instant compares less
+ok   typ-2.2 zoned vs unzoned beyond 14h is determinate
+ok   typ-2.3 zoned vs unzoned within 14h is indeterminate (2)
+ok   typ-2.4 dates across a month boundary
+FAIL typ-2.5 time values in different zones: same instant compares equal  (/work/tests/generated/gen_cov4_misc.c:141: cmp(XML_SCHEMAS_TIME, "13:00:00-02:00", "15:00:00Z") == 0 && cmp(XML_SCHEMAS_TIME, "13:00:00-02:00", "14:59:59Z") == 1)
+ok   typ-2.6 gYearMonth
+ok   typ-2.7 gMonthDay
+ok   typ-2.8 gDay / gMonth / gYear
+ok   typ-2.9 durations: P1M vs P30D is indeterminate
+ok   typ-2.10 durations: P1Y > P364D
+ok   typ-2.11 durations: PT36H = P1DT12H
+ok   typ-2.12 different primitive types are incomparable
+ok   typ-2.13 decimals of different scale
+ok   typ-2.14 integer vs long values
+ok   typ-2.15 doubles incl. NaN and INF
+ok   typ-2.16 hexBinary and base64Binary
+ok   typ-2.17 QName-free string types compare by value
+ok   typ-2.18 preserve vs collapse: ' a\tb ' collapses to 'a b'
+ok   typ-2.19 preserve vs preserve: different
+ok   typ-2.20 replace vs collapse: ' a b ' vs 'a b' differ
+ok   typ-2.21 collapse vs replace (reverse order)
+ok   typ-3.0 invalid lexical forms are rejected
+info: saved http://us%20er:pw@example.org:8080/a%20b/c%25/%C3%A9?q=1&r=a%20b#frag%20ment
+ok   uri-1.0 xmlSaveUri escapes space in user, path and fragment
+ok   uri-1.1 opaque URI
+ok   uri-1.2 server written as given, query escaped (characterization)
+ok   uri-1.3 relative path with a colon in the first segment is escaped
+ok   uri-1.3b urn path colons come back as %3A (characterization)
+ok   uri-1.4 parse + save round-trips RFC 3986 example URIs
+ok   uri-1.5 xmlBuildRelativeURI walks up
+ok   uri-1.6 different host: absolute URI returned
+ok   uri-1.7 relative result is escaped
+ok   uri-1.8 xmlURIEscape keeps a URI that needs no escaping
+ok   uri-1.8b xmlURIEscape of a string with a space returns NULL (characterization)
+ok   uri-1.9 xmlCanonicPath of an absolute file path
+ok   wr4-1.0 DTD header with public and system id
+ok   wr4-1.1 element and attlist declarations
+ok   wr4-1.2 internal, parameter, external and unparsed entities
+ok   wr4-1.3 notations
+ok   wr4-1.4 the written document with its DTD parses again
+ok   wr4-1.5 EndElement without a start fails
+ok   wr4-1.6 EndDTDElement outside a DTD fails
+ok   wr4-1.7 DTD after the root element fails
+ok   rd4-1.0 attribute count includes namespace declarations
+ok   rd4-1.1 GetAttribute by name
+ok   rd4-1.2 GetAttribute by qualified name
+ok   rd4-1.3 GetAttribute of a namespace declaration
+ok   rd4-1.4 GetAttributeNs
+ok   rd4-1.5 GetAttributeNo(0) is a namespace declaration
+ok   rd4-1.6 GetAttributeNo out of range is NULL
+ok   rd4-1.7 MoveToAttribute by qualified name
+ok   rd4-1.8 Name of an attribute node
+ok   rd4-1.9 ReadAttributeValue gives a text node
+ok   rd4-1.10 Value of that text node
+ok   rd4-1.11 MoveToAttribute xmlns:p
+ok   rd4-1.12 Name of a namespace declaration
+ok   rd4-1.13 MoveToAttribute xmlns (default)
+ok   rd4-1.14 MoveToAttributeNs
+ok   rd4-1.15 MoveToAttributeNs for xmlns namespace
+ok   rd4-1.16 MoveToAttribute of a missing name returns 0
+ok   rd4-1.17 MoveToAttributeNo / First / Next / Element
+ok   rd4-1.18 Name of the element again
+ok   rd4-1.19 Name of a text node is #text
+ok   rd4-2.0 walker visits elements, comment and PI (and end tags)
+ok   rd4-3.0 xmlReaderNewMemory reuses a reader
+ok   rd4-3.1 xmlReaderNewWalker
+ok   rd4-3.2 xmlReaderNewFile
+ok   rd4-3.3 xmlReaderNewDoc
+RESULT gen_cov4_misc checks=72 failures=1 skipped=0
+(exit 1)
+
+===== gen_cov4_parser
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov4_parser.c -o /tmp/gen-3w-10-m2qebuc6/gen_cov4_parser -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+/work/tests/generated/gen_cov4_parser.c: In function ‘main’:
+/work/tests/generated/gen_cov4_parser.c:110:9: warning: ‘nbErrors’ is deprecated [-Wdeprecated-declarations]
+  110 |         if (d && c->nbErrors == 0 && c->nbWarnings == 0) warn_ok++;
+      |         ^~
+In file included from /work/tests/generated/gen_common.h:17,
+                 from /work/tests/generated/gen_cov4_parser.c:11:
+/opt/libxml2-2.15.4/include/libxml/parser.h:623:20: note: declared here
+  623 |     unsigned short nbErrors XML_DEPRECATED_MEMBER;
+      |                    ^~~~~~~~
+/work/tests/generated/gen_cov4_parser.c:110:9: warning: ‘nbWarnings’ is deprecated [-Wdeprecated-declarations]
+  110 |         if (d && c->nbErrors == 0 && c->nbWarnings == 0) warn_ok++;
+      |         ^~
+/opt/libxml2-2.15.4/include/libxml/parser.h:625:20: note: declared here
+  625 |     unsigned short nbWarnings XML_DEPRECATED_MEMBER;
+      |                    ^~~~~~~~~~
+/work/tests/generated/gen_cov4_parser.c:117:9: warning: ‘nbErrors’ is deprecated [-Wdeprecated-declarations]
+  117 |         if (d && (c->nbErrors > 0 || c->nbWarnings > 0)) warn_bad++;
+      |         ^~
+/opt/libxml2-2.15.4/include/libxml/parser.h:623:20: note: declared here
+  623 |     unsigned short nbErrors XML_DEPRECATED_MEMBER;
+      |                    ^~~~~~~~
+/work/tests/generated/gen_cov4_parser.c:117:9: warning: ‘nbWarnings’ is deprecated [-Wdeprecated-declarations]
+  117 |         if (d && (c->nbErrors > 0 || c->nbWarnings > 0)) warn_bad++;
+      |         ^~
+/opt/libxml2-2.15.4/include/libxml/parser.h:625:20: note: declared here
+  625 |     unsigned short nbWarnings XML_DEPRECATED_MEMBER;
+      |                    ^~~~~~~~~~
+ok   par-1.0 SAX1 parse succeeds
+ok   par-1.1 SAX1 and SAX2 trees have the same shape, attributes and namespaces
+FAIL par-1.2 SAX1: NMTOKENS value normalized (XML 1.0 3.3.3)  (/work/tests/generated/gen_cov4_parser.c:68: y && xmlStrEqual(y, BAD_CAST "t1 t2"))
+ok   par-1.3 SAX1: DTD default attribute added
+ok   par-1.4 SAX1: default xmlns from the DTD puts r in urn:default
+ok   par-1.5 SAX1 + NOENT + DTDVALID parse
+ok   par-1.6 SAX1 rejects a duplicate attribute
+ok   par-1.7 SAX1 namespace handling matches SAX2
+info: lang ok without warning 8/8, bad with warning 10/10
+ok   par-2.0 pedantic: well-formed language tags give no warning
+ok   par-2.1 pedantic: malformed language tags are reported, document kept
+ok   par-3.0 SAX1 events: 3 start, 3 end
+ok   par-3.1 SAX1 events: 2 attributes, 5 chars, 5 CDATA bytes
+ok   par-3.2 SAX1 events: one PI, one comment, one startDocument
+ok   par-4.0 push parsing in 1/2/3/7/64-byte chunks gives the same tree, reset contexts report errors
+ok   par-4.1 push: Latin-1 declared in the first chunk is decoded
+ok   par-5.0 xmlParseBalancedChunkMemory: 4 nodes (entity from the document's DTD)
+ok   par-5.1 unbalanced chunk rejected
+ok   par-5.2 recover mode keeps what it could parse
+ok   par-5.3 xmlParseInNodeContext returns the two new nodes
+ok   par-5.4 xmlParseInNodeContext reports a broken fragment
+ok   par-6.0 NOENT substitutes nested entities
+ok   par-6.1 NOBLANKS drops the whitespace-only text
+ok   par-6.2 the document parses under every option
+ok   par-7.0 xmlCreateMemoryParserCtxt + xmlParseDocument
+ok   par-7.1 xmlCreateFileParserCtxt + xmlParseDocument
+ok   par-7.2 xmlCreateURLParserCtxt
+ok   par-7.3 a reset context parses another document
+ok   par-7.4 xmlCtxtSetMaxAmplification accepts a value
+RESULT gen_cov4_parser checks=28 failures=1 skipped=0
+(exit 1)
+
+===== gen_cov4_regexp_pattern
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov4_regexp_pattern.c -o /tmp/gen-3w-10-m2qebuc6/gen_cov4_regexp_pattern -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+ok   rx-1.0 every \p{category} and \P{category} matches its member only
+ok   rx-1.1 \p{IsBlock} matches a character of the block, \P{IsBlock} does not
+ok   rx-1.2 unknown category is a syntax error
+ok   rx-1.3 unknown block compiles, execution returns an error (characterization)
+ok   rx-2.0 \s \S
+ok   rx-2.1 \i \I (initial name chars)
+ok   rx-2.2 \c \C (name chars)
+ok   rx-2.3 \d \D \w \W
+ok   rx-2.4 single-char escapes
+ok   rx-2.5 class subtraction
+ok   rx-2.6 nested subtraction: '4' excluded, '5' not matched either (characterization)
+ok   rx-2.7 negated class with escapes
+ok   rx-2.8 class with category and range
+ok   rx-2.9 '-' at start/end of a class is literal
+ok   rx-2.10 bad ranges and classes are syntax errors
+ok   rx-2.11 quantifiers
+ok   rx-2.12 dot does not match newline
+ok   rx-2.13 non-BMP character
+ok   rx-3.0 disjoint letters are deterministic
+ok   rx-3.1 same first letter is not
+ok   rx-3.2 \d vs [0-9] overlap
+ok   rx-3.3 \d vs [a-z]: disjoint, reported not deterministic (characterization)
+ok   rx-3.4 \s vs \S do not overlap
+ok   rx-3.5 \w vs \d: overlap, reported deterministic (characterization)
+ok   rx-3.6 \i vs \c overlap
+ok   rx-3.7 \p{Lu} vs \p{Ll} do not overlap
+ok   rx-3.8 \p{L} vs \p{Lu} overlap
+ok   rx-3.9 \p{N} vs \p{L} do not overlap
+ok   rx-3.10 ranges [a-m] vs [n-z] do not overlap
+ok   rx-3.11 ranges [a-m] vs [k-z] overlap
+ok   rx-3.12 [^a-m] vs [a-z]: overlap, reported deterministic (characterization)
+ok   rx-3.13 dot overlaps everything
+ok   rx-3.14 IsBasicLatin vs IsGreek: disjoint, reported not deterministic (characterization)
+ok   rx-3.15 letter vs its category
+ok   rx-3.16 \s vs space character
+ok   rx-3.17 counted repetitions
+ok   rx-4.0 strings made of class members match
+ok   pat-1.0 every pattern matches the expected nodes
+ok   pat-1.1 XSD selector and field patterns compile
+info: 11 of 11 bad patterns rejected
+ok   pat-1.2 malformed patterns are rejected
+RESULT gen_cov4_regexp_pattern checks=40 failures=0 skipped=0
+(exit 0)
+
+===== gen_cov4_schemas
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov4_schemas.c -o /tmp/gen-3w-10-m2qebuc6/gen_cov4_schemas -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+ok   xsd-0.0 known gap: schema compiles (characterization)
+ok   xsd-0.1 known gap: schema compiles (characterization)
+ok   xsd-0.2 known gap: schema compiles (characterization)
+ok   xsd-1.00 schema breaking a constraint is rejected
+ok   xsd-1.01 schema breaking a constraint is rejected
+ok   xsd-1.02 schema breaking a constraint is rejected
+ok   xsd-1.03 schema breaking a constraint is rejected
+ok   xsd-1.04 schema breaking a constraint is rejected
+ok   xsd-1.05 schema breaking a constraint is rejected
+ok   xsd-1.06 schema breaking a constraint is rejected
+ok   xsd-1.07 schema breaking a constraint is rejected
+ok   xsd-1.08 schema breaking a constraint is rejected
+ok   xsd-1.09 schema breaking a constraint is rejected
+ok   xsd-1.10 schema breaking a constraint is rejected
+ok   xsd-1.11 schema breaking a constraint is rejected
+ok   xsd-1.12 schema breaking a constraint is rejected
+ok   xsd-1.13 schema breaking a constraint is rejected
+ok   xsd-1.14 schema breaking a constraint is rejected
+ok   xsd-1.15 schema breaking a constraint is rejected
+ok   xsd-1.16 schema breaking a constraint is rejected
+ok   xsd-1.17 schema breaking a constraint is rejected
+ok   xsd-1.18 schema breaking a constraint is rejected
+ok   xsd-1.19 schema breaking a constraint is rejected
+ok   xsd-1.20 schema breaking a constraint is rejected
+ok   xsd-1.21 schema breaking a constraint is rejected
+ok   xsd-1.22 schema breaking a constraint is rejected
+ok   xsd-1.23 schema breaking a constraint is rejected
+ok   xsd-1.24 schema breaking a constraint is rejected
+ok   xsd-1.25 schema breaking a constraint is rejected
+ok   xsd-1.26 schema breaking a constraint is rejected
+ok   xsd-1.27 schema breaking a constraint is rejected
+ok   xsd-1.28 schema breaking a constraint is rejected
+ok   xsd-1.29 schema breaking a constraint is rejected
+ok   xsd-1.30 schema breaking a constraint is rejected
+ok   xsd-1.31 schema breaking a constraint is rejected
+ok   xsd-1.32 schema breaking a constraint is rejected
+ok   xsd-1.33 schema breaking a constraint is rejected
+ok   xsd-1.34 schema breaking a constraint is rejected
+ok   xsd-1.35 schema breaking a constraint is rejected
+ok   xsd-1.36 schema breaking a constraint is rejected
+ok   xsd-1.37 schema breaking a constraint is rejected
+ok   xsd-1.38 schema breaking a constraint is rejected
+ok   xsd-1.39 schema breaking a constraint is rejected
+ok   xsd-1.40 schema breaking a constraint is rejected
+ok   xsd-1.41 schema breaking a constraint is rejected
+ok   xsd-1.42 schema breaking a constraint is rejected
+ok   xsd-1.43 schema breaking a constraint is rejected
+ok   xsd-1.44 schema breaking a constraint is rejected
+info: 45 of 45 bad schemas rejected
+ok   xsd-2.0 schema with key, unique and keyref compiles
+ok   xsd-2.1 unique keys and matching keyref are valid
+ok   xsd-2.2 duplicate composite key is invalid
+ok   xsd-2.3 missing key field is invalid
+ok   xsd-2.4 duplicate unique value is invalid
+ok   xsd-2.5 keyref without a matching key is invalid
+ok   xsd-2.6 unique over a union selector
+ok   xsd-2.7 typed key values: ed 01 equals ed 1 (xs:int value space)
+ok   xsd-3.0 schema with substitution groups and derivations compiles
+ok   xsd-3.1 members of the substitution group are accepted
+ok   xsd-3.2 the abstract head itself is invalid
+ok   xsd-3.3 fixed value in a restriction is enforced
+ok   xsd-3.4 xsi:type with a derived type is accepted
+ok   xsd-3.5 xsi:type with an unrelated type is invalid
+ok   xsd-3.6 xsi:type naming an unknown type is invalid
+ok   xsd-3.7 block='extension' forbids xsi:type of an extension
+ok   xsd-3.8 xsi:nil on a nillable element is valid
+ok   xsd-3.9 a nilled element must be empty
+ok   xsd-3.10 xsi:nil on a non-nillable element is invalid
+ok   xsd-3.11 fixed element value enforced
+ok   xsd-3.12 empty element gets its default/fixed value
+ok   xsd-3.13 schemaLocation hints are allowed
+ok   xsd-4.0 schema with redefine, import, chameleon include and annotations compiles
+ok   xsd-4.1 instance using redefined, imported and included components is valid
+ok   xsd-4.2 redefined simple type adds the pattern
+ok   xsd-4.3 redefined complex type requires the new element
+ok   xsd-4.4 chameleon-included type is in the including namespace
+ok   xsd-5.0 xmlSchemaValidateFile reports the invalid file
+ok   xsd-5.1 xmlSchemaIsValid on the context
+ok   xsd-5.2 xmlSchemaValidateOneElement on the root
+ok   xsd-5.3 xmlSchemaValidateStream
+ok   xsd-5.4 xmlSchemaValidCtxtGetOptions
+RESULT gen_cov4_schemas checks=80 failures=0 skipped=0
+(exit 0)
+
+===== gen_cov4_xpath
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov4_xpath.c -o /tmp/gen-3w-10-m2qebuc6/gen_cov4_xpath -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+/work/tests/generated/gen_cov4_xpath.c: In function ‘main’:
+/work/tests/generated/gen_cov4_xpath.c:212:5: warning: ‘xmlXPathNAN’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  212 |     CHECK("xp4-6.5 xmlXPathIsNaN / xmlXPathIsInf", xmlXPathIsNaN(xmlXPathNAN) && xmlXPathIsInf(xmlXPathNINF) == -1);
+      |     ^~~~~
+In file included from /work/tests/generated/gen_cov4_xpath.c:13:
+/opt/libxml2-2.15.4/include/libxml/xpath.h:413:18: note: declared here
+  413 | XMLPUBVAR double xmlXPathNAN;
+      |                  ^~~~~~~~~~~
+/work/tests/generated/gen_cov4_xpath.c:212:5: warning: ‘xmlXPathNINF’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+  212 |     CHECK("xp4-6.5 xmlXPathIsNaN / xmlXPathIsInf", xmlXPathIsNaN(xmlXPathNAN) && xmlXPathIsInf(xmlXPathNINF) == -1);
+      |     ^~~~~
+/opt/libxml2-2.15.4/include/libxml/xpath.h:417:18: note: declared here
+  417 | XMLPUBVAR double xmlXPathNINF;
+      |                  ^~~~~~~~~~~~
+ok   xp4-0.0 fixture parsed
+ok   xp4-1.0 nodeset = nodeset: true if any pair of string-values is equal
+ok   xp4-1.1 nodeset != nodeset: true if any pair differs
+ok   xp4-1.2 disjoint node-sets are not =
+ok   xp4-1.3 empty node-set = anything is false
+ok   xp4-1.4 nodeset = number compares numerically
+ok   xp4-1.5 nodeset = string
+ok   xp4-1.6 nodeset = boolean uses boolean(nodeset)
+ok   xp4-1.7 nodeset != number
+ok   xp4-1.8 nodeset < nodeset (numeric, any pair)
+ok   xp4-1.9 nodeset >= number
+ok   xp4-1.10 number <= nodeset
+ok   xp4-1.11 NaN never compares equal
+ok   xp4-1.12 string = number converts the string
+ok   xp4-1.13 boolean = string
+ok   xp4-1.14 -0 = 0
+ok   xp4-2.0 (union)[1] is first in document order
+ok   xp4-2.1 (union)[last()]
+ok   xp4-2.2 (path)[1] of a long node-set
+ok   xp4-2.3 (path)[last()]
+ok   xp4-2.4 filter then [1]
+ok   xp4-2.5 filter then [last()]
+ok   xp4-2.6 nested predicates
+ok   xp4-2.7 position() in a predicate after a filter
+ok   xp4-2.8 reverse axis position: preceding-sibling::*[1] is the nearest
+ok   xp4-2.9 ancestor::*[last()] is the farthest
+ok   xp4-2.10 last() of a reverse axis
+ok   xp4-2.11 (a | b)[1] where b comes first
+ok   xp4-2.12 first() of an empty set
+ok   xp4-2.13 union of attributes and elements in document order
+ok   xp4-3.0 namespace axis lists xml, a and b
+ok   xp4-3.1 namespace node by name
+ok   xp4-3.2 namespace node's name()
+ok   xp4-3.3 comment() and processing-instruction() tests
+ok   xp4-3.4 processing-instruction('p2')
+ok   xp4-3.5 text() matches text and CDATA
+ok   xp4-3.6 attribute with a namespace test
+ok   xp4-3.7 element by namespace wildcard
+ok   xp4-3.8 following axis
+ok   xp4-3.9 preceding axis excludes ancestors
+ok   xp4-3.10 descendant-or-self::node() count
+ok   xp4-3.11 self::v on a v
+ok   xp4-3.12 parent of an attribute
+ok   xp4-3.13 following-sibling of an attribute is empty
+ok   xp4-3.14 node() on the attribute axis
+ok   xp4-3.15 local-name and namespace-uri of a namespaced attribute
+ok   xp4-4.0 substring with fractional and infinite args (XPath 4.2 examples)
+ok   xp4-4.1 translate removes characters with no replacement
+ok   xp4-4.2 normalize-space
+ok   xp4-4.3 round/floor/ceiling on negatives and halves
+ok   xp4-4.4 mod with negative operands
+ok   xp4-4.5 division by zero gives Infinity
+ok   xp4-4.6 boolean of NaN and of -0 is false
+ok   xp4-4.7 string of large and small numbers
+ok   xp4-4.8 sum of a node-set with a non-number is NaN
+ok   xp4-4.9 starts-with / contains / substring-before / -after
+ok   xp4-5.0 xmlXPathNodeSetGetLength / Item
+ok   xp4-5.1 xmlXPathIntersection
+ok   xp4-5.2 xmlXPathDifference
+ok   xp4-5.3 xmlXPathHasSameNodes
+ok   xp4-5.4 xmlXPathNodeLeading: nodes before the first v of g[2]
+ok   xp4-5.5 xmlXPathNodeTrailing
+FAIL xp4-5.6 xmlXPathLeading: nodes before the FIRST node of nodes2  (/work/tests/generated/gen_cov4_xpath.c:159: xmlXPathNodeSetGetLength(lead2) == 3)
+ok   xp4-5.6b xmlXPathTrailing: nodes after the first node of nodes2
+ok   xp4-5.7 merge + sort puts g[1] nodes first
+ok   xp4-5.8 xmlXPathNodeSetAdd does not add a duplicate
+ok   xp4-5.9 xmlXPathNodeSetAddUnique
+ok   xp4-5.10 Del and Remove
+ok   xp4-5.11 xmlXPathNodeSetContains
+ok   xp4-5.12 xmlXPathDistinct by string value (1,2,3,4,x,'')
+ok   xp4-5.13 xmlXPathCmpNodes: earlier node gives 1
+ok   xp4-5.14 xmlXPathCmpNodes of a node with itself is 0
+ok   xp4-5.15 attribute nodes compare after their element
+ok   xp4-5.16 xmlXPathOrderDocElems numbers the elements
+ok   xp4-5.17 after numbering, the order is unchanged
+ok   xp4-5.18 nodes in different trees do not compare as equal
+ok   xp4-6.0 cast string -> number
+ok   xp4-6.1 xmlXPathObjectCopy of a string
+ok   xp4-6.2 Convert functions
+ok   xp4-6.3 cast number -> string
+ok   xp4-6.4 xmlXPathCastNumberToBoolean / BooleanToNumber
+ok   xp4-6.5 xmlXPathIsNaN / xmlXPathIsInf
+ok   xp4-6.6 xmlXPathWrapString
+ok   xp4-6.7 xmlXPathNewValueTree
+ok   xp4-6.8 xmlXPathCompiledEvalToBoolean
+ok   xp4-6.9 xmlXPathEvalPredicate-style: xmlXPathContextSetCache
+ok   xp4-6.10 cached evaluation still correct
+ok   xp4-6.11 invalid expressions are rejected
+ok   xp4-6.12 unknown function is an evaluation error
+ok   xp4-6.13 undefined variable is an evaluation error
+ok   xp4-6.14 wrong argument type is an evaluation error
+RESULT gen_cov4_xpath checks=91 failures=1 skipped=0
+(exit 1)
+
 ===== gen_cov_io
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_io.c -o /tmp/gen-3w-10-mjs75wmm/gen_cov_io -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_io.c -o /tmp/gen-3w-10-m2qebuc6/gen_cov_io -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 ok   uri-1 resolve 'g:h'
 ok   uri-2 resolve 'g'
 ok   uri-3 resolve './g'
@@ -56,7 +1027,7 @@ RESULT gen_cov_io checks=51 failures=0 skipped=0
 (exit 0)
 
 ===== gen_cov_reader
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_reader.c -o /tmp/gen-3w-10-mjs75wmm/gen_cov_reader -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_reader.c -o /tmp/gen-3w-10-m2qebuc6/gen_cov_reader -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 ok   cov_reader-1.1 attribute count incl. ns decls and default
 ok   cov_reader-1.2 GetAttribute
 ok   cov_reader-1.3 GetAttributeNs
@@ -97,7 +1068,7 @@ RESULT gen_cov_reader checks=35 failures=1 skipped=1
 (exit 1)
 
 ===== gen_cov_regexp
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_regexp.c -o /tmp/gen-3w-10-mjs75wmm/gen_cov_regexp -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_regexp.c -o /tmp/gen-3w-10-m2qebuc6/gen_cov_regexp -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 /work/tests/generated/gen_cov_regexp.c: In function ‘main’:
 /work/tests/generated/gen_cov_regexp.c:69:5: warning: ‘xmlNewAutomata’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
    69 |     xmlAutomataPtr am = xmlNewAutomata();
@@ -340,7 +1311,7 @@ RESULT gen_cov_regexp checks=53 failures=1 skipped=0
 (exit 1)
 
 ===== gen_cov_schematypes
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_schematypes.c -o /tmp/gen-3w-10-mjs75wmm/gen_cov_schematypes -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_schematypes.c -o /tmp/gen-3w-10-m2qebuc6/gen_cov_schematypes -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 ok   boolean 'true' is valid
 ok   boolean '0' is valid
 ok   boolean 'yes' is invalid
@@ -462,7 +1433,7 @@ RESULT gen_cov_schematypes checks=117 failures=0 skipped=0
 (exit 0)
 
 ===== gen_cov_tree
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_tree.c -o /tmp/gen-3w-10-mjs75wmm/gen_cov_tree -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_tree.c -o /tmp/gen-3w-10-m2qebuc6/gen_cov_tree -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 ok   cov_tree-1.1 xmlNewChild parses entity refs
 ok   cov_tree-1.2 xmlNewTextChild escapes
 ok   cov_tree-1.3 sibling order
@@ -521,13 +1492,13 @@ RESULT gen_cov_tree checks=54 failures=0 skipped=0
 (exit 0)
 
 ===== gen_cov_valid
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_valid.c -o /tmp/gen-3w-10-mjs75wmm/gen_cov_valid -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_valid.c -o /tmp/gen-3w-10-m2qebuc6/gen_cov_valid -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 skip cov_valid-*  (needs VALID)
 RESULT gen_cov_valid checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_cov_writer
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_writer.c -o /tmp/gen-3w-10-mjs75wmm/gen_cov_writer -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_writer.c -o /tmp/gen-3w-10-m2qebuc6/gen_cov_writer -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 ok   cov_writer-1.0 all calls succeed
 ok   cov_writer-1.1 XML declaration with standalone
 ok   cov_writer-1.2 '<' and '&' escaped in text
@@ -563,7 +1534,7 @@ RESULT gen_cov_writer checks=31 failures=0 skipped=0
 (exit 0)
 
 ===== gen_cov_xpath
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_xpath.c -o /tmp/gen-3w-10-mjs75wmm/gen_cov_xpath -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_xpath.c -o /tmp/gen-3w-10-m2qebuc6/gen_cov_xpath -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 ok   cov_xpath-0 parse
 ok   s1 concat('a', 1, true()) = 'a1true'
 ok   s2 substring('12345', 1.5, 2.6) = '234'
@@ -661,7 +1632,7 @@ RESULT gen_cov_xpath checks=92 failures=1 skipped=0
 (exit 1)
 
 ===== gen_html_schemas
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_schemas.c -o /tmp/gen-3w-10-mjs75wmm/gen_html_schemas -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_schemas.c -o /tmp/gen-3w-10-m2qebuc6/gen_html_schemas -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 ok   html_schemas-1.0 schema compiles
 ok   html_schemas-1.1 HTML document type
 ok   html_schemas-1.2 implied html/body validate
@@ -671,26 +1642,26 @@ RESULT gen_html_schemas checks=5 failures=0 skipped=0
 (exit 0)
 
 ===== gen_html_threads
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_threads.c -o /tmp/gen-3w-10-mjs75wmm/gen_html_threads -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_threads.c -o /tmp/gen-3w-10-m2qebuc6/gen_html_threads -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 ok   html_threads-1.0 reference serialization
 ok   html_threads-1.1 8 threads x 100 parses give identical output
 RESULT gen_html_threads checks=2 failures=0 skipped=0
 (exit 0)
 
 ===== gen_html_valid
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_valid.c -o /tmp/gen-3w-10-mjs75wmm/gen_html_valid -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_valid.c -o /tmp/gen-3w-10-m2qebuc6/gen_html_valid -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 skip html_valid-*  (needs HTML and VALID)
 RESULT gen_html_valid checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_html_zlib
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_zlib.c -o /tmp/gen-3w-10-mjs75wmm/gen_html_zlib -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_zlib.c -o /tmp/gen-3w-10-m2qebuc6/gen_html_zlib -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 skip html_zlib-*  (needs HTML and ZLIB)
 RESULT gen_html_zlib checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_int_html_xpath_valid
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_int_html_xpath_valid.c -o /tmp/gen-3w-10-mjs75wmm/gen_int_html_xpath_valid -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_int_html_xpath_valid.c -o /tmp/gen-3w-10-m2qebuc6/gen_int_html_xpath_valid -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 ok   hxv-1.0 HTML page parsed
 ok   hxv-1.1 HTML id attribute registered as ID
 ok   hxv-1.2 xmlIsID: id on an HTML element is an ID
@@ -706,7 +1677,7 @@ RESULT gen_int_html_xpath_valid checks=10 failures=0 skipped=1
 (exit 0)
 
 ===== gen_int_reader_valid_schemas
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_int_reader_valid_schemas.c -o /tmp/gen-3w-10-mjs75wmm/gen_int_reader_valid_schemas -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_int_reader_valid_schemas.c -o /tmp/gen-3w-10-m2qebuc6/gen_int_reader_valid_schemas -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 skip rvs-1.0  (needs VALID)
 FAIL rvs-1.1 reader without VALID: invalid doc not reported valid  (/work/tests/generated/gen_int_reader_valid_schemas.c:75: v_bad != 1)
 ok   rvs-1.2 XML_PARSER_VALIDATE property is set by XML_PARSE_DTDVALID
@@ -725,7 +1696,7 @@ RESULT gen_int_reader_valid_schemas checks=13 failures=1 skipped=1
 (exit 1)
 
 ===== gen_int_threads_off_globals
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_int_threads_off_globals.c -o /tmp/gen-3w-10-mjs75wmm/gen_int_threads_off_globals -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_int_threads_off_globals.c -o /tmp/gen-3w-10-m2qebuc6/gen_int_threads_off_globals -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 /work/tests/generated/gen_int_threads_off_globals.c: In function ‘case_tree_indent’:
 /work/tests/generated/gen_int_threads_off_globals.c:39:5: warning: ‘__xmlTreeIndentString’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
    39 |     xmlTreeIndentString = "\t";            /* deprecated global, still exported */
@@ -752,7 +1723,7 @@ RESULT gen_int_threads_off_globals checks=5 failures=0 skipped=0
 (exit 0)
 
 ===== gen_int_threads_valid_xpath
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_int_threads_valid_xpath.c -o /tmp/gen-3w-10-mjs75wmm/gen_int_threads_valid_xpath -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_int_threads_valid_xpath.c -o /tmp/gen-3w-10-m2qebuc6/gen_int_threads_valid_xpath -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 ok   tvx-0.1 error handler set before the first parse receives the errors
 ok   tvx-0.0 shared schema compiled
 info: ran 4 threads
@@ -765,7 +1736,7 @@ RESULT gen_int_threads_valid_xpath checks=6 failures=0 skipped=1
 (exit 0)
 
 ===== gen_int_valid_off
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_int_valid_off.c -o /tmp/gen-3w-10-mjs75wmm/gen_int_valid_off -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_int_valid_off.c -o /tmp/gen-3w-10-m2qebuc6/gen_int_valid_off -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 /work/tests/generated/gen_int_valid_off.c: In function ‘main’:
 /work/tests/generated/gen_int_valid_off.c:66:9: warning: ‘xmlIsRef’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
    66 |         CHECK("valid_off-2.2 IDREF attribute recognised (xmlIsRef)",
@@ -790,7 +1761,7 @@ RESULT gen_int_valid_off checks=9 failures=1 skipped=1
 (exit 1)
 
 ===== gen_int_xinclude_xpath_zlib
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_int_xinclude_xpath_zlib.c -o /tmp/gen-3w-10-mjs75wmm/gen_int_xinclude_xpath_zlib -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_int_xinclude_xpath_zlib.c -o /tmp/gen-3w-10-m2qebuc6/gen_int_xinclude_xpath_zlib -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 ok   xxz-1.0 whole-document include works
 ok   xxz-1.1 parse='text' include works
 ok   xxz-1.2 fallback used for a missing resource
@@ -803,7 +1774,7 @@ RESULT gen_int_xinclude_xpath_zlib checks=7 failures=0 skipped=1
 (exit 0)
 
 ===== gen_int_xpath_schemas_valid
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_int_xpath_schemas_valid.c -o /tmp/gen-3w-10-mjs75wmm/gen_int_xpath_schemas_valid -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_int_xpath_schemas_valid.c -o /tmp/gen-3w-10-m2qebuc6/gen_int_xpath_schemas_valid -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 ok   xsv-1.0 id() finds an ID declared in the internal DTD
 ok   xsv-1.1 id('k1 k2 k9') selects the two existing elements
 ok   xsv-1.2 id() finds nothing before any schema assigned ID types
@@ -822,7 +1793,7 @@ RESULT gen_int_xpath_schemas_valid checks=14 failures=1 skipped=0
 (exit 1)
 
 ===== gen_int_zlib_output
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_int_zlib_output.c -o /tmp/gen-3w-10-mjs75wmm/gen_int_zlib_output -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_int_zlib_output.c -o /tmp/gen-3w-10-m2qebuc6/gen_int_zlib_output -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 /work/tests/generated/gen_int_zlib_output.c: In function ‘main’:
 /work/tests/generated/gen_int_zlib_output.c:78:5: warning: ‘xmlSetCompressMode’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
    78 |     xmlSetCompressMode(5);
@@ -886,7 +1857,7 @@ RESULT gen_int_zlib_output checks=25 failures=0 skipped=0
 (exit 0)
 
 ===== gen_relaxng_valid
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_relaxng_valid.c -o /tmp/gen-3w-10-mjs75wmm/gen_relaxng_valid -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_relaxng_valid.c -o /tmp/gen-3w-10-m2qebuc6/gen_relaxng_valid -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 ok   relaxng_valid-1.0 schema compiles
 ok   relaxng_valid-1.1 matching IDREF is valid
 FAIL relaxng_valid-1.2 dangling IDREF is invalid (VALID off)  (/work/tests/generated/gen_relaxng_valid.c:40: xmlRelaxNGValidateDoc(v, d2) != 0)
@@ -894,38 +1865,38 @@ RESULT gen_relaxng_valid checks=3 failures=1 skipped=0
 (exit 1)
 
 ===== gen_schemas_threads
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_schemas_threads.c -o /tmp/gen-3w-10-mjs75wmm/gen_schemas_threads -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_schemas_threads.c -o /tmp/gen-3w-10-m2qebuc6/gen_schemas_threads -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 ok   schemas_threads-1.0 schema compiles
 ok   schemas_threads-1.1 8 threads x 100: valid stays valid, invalid stays invalid
 RESULT gen_schemas_threads checks=2 failures=0 skipped=0
 (exit 0)
 
 ===== gen_schemas_valid
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_schemas_valid.c -o /tmp/gen-3w-10-mjs75wmm/gen_schemas_valid -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_schemas_valid.c -o /tmp/gen-3w-10-m2qebuc6/gen_schemas_valid -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 skip schemas_valid-*  (needs SCHEMAS and VALID)
 RESULT gen_schemas_valid checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_schemas_zlib
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_schemas_zlib.c -o /tmp/gen-3w-10-mjs75wmm/gen_schemas_zlib -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_schemas_zlib.c -o /tmp/gen-3w-10-m2qebuc6/gen_schemas_zlib -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 skip schemas_zlib-*  (needs SCHEMAS and ZLIB)
 RESULT gen_schemas_zlib checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_valid_threads
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_valid_threads.c -o /tmp/gen-3w-10-mjs75wmm/gen_valid_threads -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_valid_threads.c -o /tmp/gen-3w-10-m2qebuc6/gen_valid_threads -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 skip valid_threads-*  (needs VALID and THREADS)
 RESULT gen_valid_threads checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_valid_zlib
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_valid_zlib.c -o /tmp/gen-3w-10-mjs75wmm/gen_valid_zlib -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_valid_zlib.c -o /tmp/gen-3w-10-m2qebuc6/gen_valid_zlib -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 skip valid_zlib-*  (needs VALID and ZLIB)
 RESULT gen_valid_zlib checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_xpath_html
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_html.c -o /tmp/gen-3w-10-mjs75wmm/gen_xpath_html -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_html.c -o /tmp/gen-3w-10-m2qebuc6/gen_xpath_html -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 ok   xpath_html-1.0 document parsed
 ok   xpath_html-1.1 tags are lower-cased, //p finds 2
 ok   xpath_html-1.2 XPath is case-sensitive, //P finds 0
@@ -938,7 +1909,7 @@ RESULT gen_xpath_html checks=8 failures=0 skipped=0
 (exit 0)
 
 ===== gen_xpath_schemas
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_schemas.c -o /tmp/gen-3w-10-mjs75wmm/gen_xpath_schemas -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_schemas.c -o /tmp/gen-3w-10-m2qebuc6/gen_xpath_schemas -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 ok   xpath_schemas-1.0 schema with xs:unique compiles
 ok   xpath_schemas-1.1 unique values valid
 ok   xpath_schemas-1.2 duplicate xs:unique value invalid
@@ -948,20 +1919,20 @@ RESULT gen_xpath_schemas checks=5 failures=0 skipped=0
 (exit 0)
 
 ===== gen_xpath_threads
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_threads.c -o /tmp/gen-3w-10-mjs75wmm/gen_xpath_threads -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_threads.c -o /tmp/gen-3w-10-m2qebuc6/gen_xpath_threads -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 ok   xpath_threads-1.0 setup
 ok   xpath_threads-1.1 8 threads x 200 evaluations all give 4950
 RESULT gen_xpath_threads checks=2 failures=0 skipped=0
 (exit 0)
 
 ===== gen_xpath_zlib
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_zlib.c -o /tmp/gen-3w-10-mjs75wmm/gen_xpath_zlib -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_zlib.c -o /tmp/gen-3w-10-m2qebuc6/gen_xpath_zlib -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 skip xpath_zlib-*  (needs XPATH and ZLIB)
 RESULT gen_xpath_zlib checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_zlib_threads
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_zlib_threads.c -o /tmp/gen-3w-10-mjs75wmm/gen_zlib_threads -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-10/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_zlib_threads.c -o /tmp/gen-3w-10-m2qebuc6/gen_zlib_threads -L /home/tester/ens491-work/builds/3w-10/.libs -lxml2 -lpthread --coverage
 skip zlib_threads-*  (needs ZLIB and THREADS)
 RESULT gen_zlib_threads checks=0 failures=0 skipped=1
 (exit 0)

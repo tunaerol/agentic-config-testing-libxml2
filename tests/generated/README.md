@@ -1,4 +1,4 @@
-# LLM-generated tests (three rounds)
+# LLM-generated tests (four rounds)
 
 Created 8 December 2026, following the first agentic iteration of the SQLite study: an LLM selects
 option pairs that libxml2's own tests do not guard on, writes tests for them, runs them on every
@@ -174,7 +174,69 @@ Kept failing on purpose (they fail exactly in the configurations with the named 
 Findings in detail: [docs/findings.md](../../docs/findings.md). Results per file and configuration:
 [results/generated/coverage_ab.md](../../results/generated/coverage_ab.md).
 
-## 7. Running
+## 7. Round 4: coverage-directed tests, second pass (target 75%)
+
+Asked for afterwards: raise line coverage of the default build to 75% with more tests. Round 3 had
+shown that option-dependent code is small (66 lines are compiled only in non-default builds), so round 4
+goes back to the method of round 2: list the largest blocks of library code still not run after rounds
+1–3 (gcovr report of the default build) and write tests that reach them through the public API.
+Target: 48,457 of 64,609 lines.
+
+| File | What it tests | Lines it adds alone ¹ |
+|---|---|--:|
+| `gen_cov4_errors.c` | 77 malformed documents, namespace errors, the structured-error API, default handler output | ~160 |
+| `gen_cov4_debug.c` | `debugXML` dumps, compiled XPath dumps, `xmlSchemaDump`, Relax NG dumps, catalog dumps | ~370 |
+| `gen_cov4_parser.c` | SAX1 vs SAX2, SAX1 callbacks, push parser in chunks and reset, balanced chunks, parse in node context, parse options, context creators | ~470 |
+| `gen_cov4_dom.c` | `xmlDOMWrap*` clone, adopt, remove and reconcile; namespace search; `xmlGetNodePath`; copying documents and DTDs | ~430 |
+| `gen_cov4_catalog.c` | XML catalogs (every entry type, `xml:base`, groups, delegates, `nextCatalog`, `urn:publicid`), SGML catalogs, global and local catalogs | ~230 |
+| `gen_cov4_schemas.c` | 45 invalid schemas rejected, identity constraints, substitution groups, `xsi:type`, `xsi:nil`, `block`, include/import/redefine, file/stream/element validation | ~580 |
+| `gen_cov4_xpath.c` | node-set comparisons, axes, the namespace axis, string and number edge cases, the node-set and object API, the cache, invalid expressions | ~290 |
+| `gen_cov4_regexp_pattern.c` | `\p{..}` categories, 58 `\p{Is..}` blocks, escapes, subtraction, determinism, `xmlPattern` matching, 11 malformed patterns | ~400 |
+| `gen_cov4_misc.c` | canonical forms of built-in schema types, date/duration and whitespace comparisons, invalid lexical forms, URI parsing and building, writer DTD output, reader attribute navigation | ~500 |
+
+¹ Measured one file at a time over rounds 1–3 on the default build; the files overlap, so the
+column adds up to more than the round's total.
+
+### Coverage of round 4
+
+| Configurations | Line coverage, rounds 1–3 → 1–4 |
+|---|---|
+| default | 69.9% → **75.1%** (+3,375 lines; 48,516 / 64,609) |
+| 2-way array (union of 6) | 69.9% → **75.2%** (+3,369) |
+| 3-way array (union of 12) | 69.9% → **75.2%** (+3,369) |
+
+The target was reached. What is left (16,093 lines on the default build) is mostly error handling: at
+least 1,100 lines only report out-of-memory errors and can be reached only by making `malloc` fail.
+Most of the rest are error messages for rare invalid inputs, deprecated API and rarely used features;
+`xmlschemas.c` alone has 3,078 such lines.
+
+### Validation of round 4
+
+Every file was compiled and run on all 19 configurations (171 runs) before the measured run. Wrong
+expectations written by the LLM, each fixed with the reason in a comment next to the check:
+
+| File | Problem | Kind |
+|---|---|---|
+| several | `xmlReadMemory` lengths that counted the terminating NUL | invalid test (LLM) |
+| `gen_cov4_schemas` | a selector with `//` in the middle of the path (not allowed by XSD) | invalid test (LLM) |
+| `gen_cov4_schemas` | some "invalid" schemas were debatable; removed. Three real rules that libxml2 does not check (`minLength` > `maxLength`, Element Declarations Consistent, `xs:NOTATION` used directly) | removed / CHARACTERIZATION |
+| `gen_cov4_regexp_pattern` | pattern counts: a namespaced `p:b` does not match `b`; a wrong sample for `\p{Cn}`; determinism results assumed too much | invalid test (LLM) / CHARACTERIZATION |
+| `gen_cov4_xpath` | wrong counts for `/r/*` and `self::v`; Leading/Trailing semantics misread | invalid test (LLM) |
+| `gen_cov4_misc` | times that wrap past midnight; `xs:string` has no stored value; writer output is indented | invalid test (LLM) |
+| `gen_cov4_catalog` | Catalogs 1.1 `systemSuffix`/`uriSuffix` are not supported by libxml2; `ENTITY %pent` is not SGML catalog syntax | invalid test (LLM) |
+| `gen_cov4_parser` | `xml:lang` pedantic checks reduced to clear-cut tags | invalid test (LLM) |
+| `gen_cov4_dom` | `xmlDOMWrapCloneNode` returns 1 for non-element start nodes (documented) | invalid test (LLM) |
+
+Kept failing on purpose:
+
+| Check | Fails in | Finding |
+|---|---|---|
+| `dom-3.3` | all 19 configurations | 9: `xmlDOMWrapRemoveNode` with a context drops the namespace |
+| `xp4-5.6` | the 10 XPATH-on configurations | 10: `xmlXPathLeading` uses item 1 instead of item 0 |
+| `typ-2.5` | the 9 SCHEMAS-on configurations | 11: `xs:time` comparison across time zones |
+| `par-1.2` | all 19 configurations | SAX1 does not normalize an `NMTOKENS` attribute (smaller observation, docs/findings.md §12) |
+
+## 8. Running
 
 ```sh
 python3 scripts/run_generated.py --all                       # after run_config.py, inside the container

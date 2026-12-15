@@ -87,7 +87,36 @@ off, 1 with THREADS on, and 1 in both when `xmlInitParser()` is called first.
 Tests: `gen_int_threads_off_globals.c` (checks 1.0–1.3, each in a fresh process) and
 `gen_int_threads_valid_xpath.c` (check 0.1) fail in all 9 THREADS-off configurations and pass in the other 10.
 
-## 9. Smaller observations
+## 9. `xmlDOMWrapRemoveNode` with a context drops the node's namespace · *found by the round-4 tests*
+
+`xmlDOMWrapRemoveNode` is documented to keep a removed subtree's namespace references valid by
+moving them to `doc->oldNs`. That works when the context argument is NULL. When a DOM-wrapper
+context is passed, the branch for it is empty (comment "User defined.") and the code then sets
+`node->ns = NULL` (`tree.c`, `xmlDOMWrapRemoveNode`). The element silently loses its namespace,
+so `s:s2` in `urn:src` becomes `s2` in no namespace. The function carries the note "This function
+was not intensively tested". Test: `gen_cov4_dom.c` check 3.3, fails in every configuration.
+
+## 10. `xmlXPathLeading` uses the second node instead of the first · *found by the round-4 tests*
+
+`xmlXPathLeading(nodes1, nodes2)` is documented to return "the nodes in nodes1 that precede the
+first node in nodes2". Both `xmlXPathLeading` and `xmlXPathLeadingSorted` pass
+`xmlXPathNodeSetItem(nodes2, 1)`, the second node, while the matching `Trailing` functions use item 0
+(`xpath.c`). Result: one node too many, and when `nodes2` has a single node, item 1 does not exist.
+These functions implement EXSLT `set:leading()`, used by libxslt. Test: `gen_cov4_xpath.c` check 5.6,
+fails in every XPATH-on configuration.
+
+## 11. `xs:time` values in different time zones do not compare correctly · *found by the round-4 tests*
+
+XML Schema orders `time` values as `dateTime` values on one reference day, so `13:00:00-02:00` and
+`15:00:00Z` are the same instant. `xmlSchemaCompareValues` returns 1 (greater) for this pair, and
+also for `10:00:00-02:00` vs `12:00:00Z`; the same comparison as `dateTime` correctly returns 0.
+The difference is in `xmlSchemaCompareDates` (`xmlschemastypes.c`), which normalizes the zoned value
+with a date addition and then compares day numbers that a time value should not have (cause not
+verified in detail). Effect: facets such as `maxInclusive` and identity constraints on `xs:time`
+values with time zones can give wrong results. Test: `gen_cov4_misc.c` check 2.5, fails in all 9
+SCHEMAS-on configurations.
+
+## 12. Smaller observations
 
 - **runsuite and runxmlconf can "pass" with 0 tests.** runsuite when XPATH or SCHEMAS is off;
   runxmlconf always here, because the W3C conformance suite is not in the libxml2 repository.
@@ -104,3 +133,19 @@ Tests: `gen_int_threads_off_globals.c` (checks 1.0–1.3, each in a fresh proces
 - **An XInclude `xpointer()` that returns a number includes nothing, with no error.** The XPointer
   Framework treats a pointer that identifies nothing as an error. Recorded as CHARACTERIZATION in
   `gen_int_xinclude_xpath_zlib.c` (3.2).
+- **SAX1 mode does not normalize attribute values by declared type.** With `XML_PARSE_SAX1`, an
+  `NMTOKENS` attribute keeps its extra spaces (SAX2 normalizes it, as XML 1.0 3.3.3 requires). SAX1 is
+  deprecated. Test: `gen_cov4_parser.c` 1.2 (kept failing).
+- **Gaps in XML Schema checks.** libxml2 compiles a restriction with `minLength` > `maxLength`, two local
+  elements with the same name and different types in one content model, and `xs:NOTATION` used directly.
+  XML Schema forbids all three. Recorded as CHARACTERIZATION in `gen_cov4_schemas.c` (0.0–0.2).
+- **Canonical form of special doubles.** `xmlSchemaGetCanonValue` gives `inf`, `-inf`, `nan`; XML Schema's
+  canonical forms are `INF`, `-INF`, `NaN`. CHARACTERIZATION in `gen_cov4_misc.c`.
+- **`xmlRegexpIsDeterminist` is approximate for character classes**, in both directions (for example
+  `\wa|\db` is reported deterministic although `\w` includes digits). Nested class subtraction
+  `[\w-[\d-[5]]]` does not match `5`. An unknown block name `\p{IsXyz}` compiles. CHARACTERIZATION in
+  `gen_cov4_regexp_pattern.c`.
+- **`xmlConvertSGMLCatalog` converts nothing** (deprecated internal function; it passes `&catal` to its
+  callback). CHARACTERIZATION in `gen_cov4_catalog.c`.
+- **`xmlSaveUri` percent-encodes `:` in a path without authority** (`urn:a:b` becomes `urn:a%3Ab`), which
+  RFC 3986 does not require. CHARACTERIZATION in `gen_cov4_misc.c`.

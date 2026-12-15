@@ -104,8 +104,8 @@ K = ("line", "branch", "function")
 o = []
 o.append("# Coverage under the four test settings\n")
 o.append("libxml2 2.15.4, library sources (`*.c` at the top level), gcovr 8.3. "
-         "\"Existing tests\" are the 14 `make check` steps; \"generated tests\" are the 23 AI-written "
-         "programs in `tests/generated/` (rounds 1 and 2). For an array, a line, branch or function is covered if "
+         "\"Existing tests\" are the 14 `make check` steps; \"generated tests\" are the AI-written "
+         "programs in `tests/generated/` (all rounds). For an array, a line, branch or function is covered if "
          "**any** of its configurations executed it, and the total is everything compiled into at least one of them. "
          "Produced by `scripts/coverage_settings.py`.\n")
 o.append("## Main table\n")
@@ -156,18 +156,25 @@ for lbl, x, y in [("Generated tests, default build (1 → 2)", "1", "2"),
                   ("Everything vs. setting 1 (1 → 4b)", "1", "4b")]:
     o.append(f"| {lbl} | " + " | ".join(f"{gain(x, y, k):+,}" for k in K) + " |")
 o.append("")
-# Effect of round 3 alone, if the reports from before round 3 were kept (<config>-r12.json)
-if os.path.exists(os.path.join(COV, "default-r12.json")):
-    o.append("## What round 3 (option-interaction tests) adds\n")
-    o.append("Same union, once with the round-1 and round-2 generated tests only (`<config>-r12.json`, kept "
-             "before round 3 was run) and once with all three rounds.\n")
-    o.append("| # | Configurations | Lines, rounds 1–2 → 1–3 | Branches, rounds 1–2 → 1–3 | Functions, rounds 1–2 → 1–3 |")
+# Effect of each later round, if the reports from before it were kept
+# (<config>-r12.json before round 3, <config>-r123.json before round 4)
+rounds = [("r12", "r123", "3 (option-interaction tests)", "1–2", "1–3"),
+          ("r123", None, "4 (coverage-directed, second pass)", "1–3", "1–4")]
+for before, after, title, lb, la in rounds:
+    if not os.path.exists(os.path.join(COV, f"default-{before}.json")):
+        continue
+    if after and not os.path.exists(os.path.join(COV, f"default-{after}.json")):
+        continue
+    o.append(f"## What round {title} adds\n")
+    o.append(f"Same union, with the generated tests of rounds {lb} and of rounds {la} "
+             f"(reports kept between the runs).\n")
+    o.append(f"| # | Configurations | Lines, {lb} → {la} | Branches, {lb} → {la} | Functions, {lb} → {la} |")
     o.append("|---|---|---|---|---|")
     for sid, configs, names in [("2", "default (1 config)", ["default"]),
                                 ("4a", "2-way array (6 configs)", rows2),
                                 ("4b", "3-way array (12 configs)", rows3)]:
-        old = stats(union([n + "-r12" for n in names]))
-        new = result_by[sid]["union"]
+        old = stats(union([n + "-" + before for n in names]))
+        new = stats(union([n + "-" + after for n in names])) if after else result_by[sid]["union"]
         o.append(f"| {sid} | {configs} | " + " | ".join(
             f"{pct(old[k]):.1f}% → **{pct(new[k]):.1f}%** ({new[k]['covered'] - old[k]['covered']:+,})" for k in K) + " |")
     o.append("")
