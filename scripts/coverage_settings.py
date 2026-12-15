@@ -156,6 +156,21 @@ for lbl, x, y in [("Generated tests, default build (1 → 2)", "1", "2"),
                   ("Everything vs. setting 1 (1 → 4b)", "1", "4b")]:
     o.append(f"| {lbl} | " + " | ".join(f"{gain(x, y, k):+,}" for k in K) + " |")
 o.append("")
+# Effect of round 3 alone, if the reports from before round 3 were kept (<config>-r12.json)
+if os.path.exists(os.path.join(COV, "default-r12.json")):
+    o.append("## What round 3 (option-interaction tests) adds\n")
+    o.append("Same union, once with the round-1 and round-2 generated tests only (`<config>-r12.json`, kept "
+             "before round 3 was run) and once with all three rounds.\n")
+    o.append("| # | Configurations | Lines, rounds 1–2 → 1–3 | Branches, rounds 1–2 → 1–3 | Functions, rounds 1–2 → 1–3 |")
+    o.append("|---|---|---|---|---|")
+    for sid, configs, names in [("2", "default (1 config)", ["default"]),
+                                ("4a", "2-way array (6 configs)", rows2),
+                                ("4b", "3-way array (12 configs)", rows3)]:
+        old = stats(union([n + "-r12" for n in names]))
+        new = result_by[sid]["union"]
+        o.append(f"| {sid} | {configs} | " + " | ".join(
+            f"{pct(old[k]):.1f}% → **{pct(new[k]):.1f}%** ({new[k]['covered'] - old[k]['covered']:+,})" for k in K) + " |")
+    o.append("")
 o.append("## Notes\n")
 o.append("- Branch keys are (file, line, branch index on that line). Function keys are (file, function name).\n"
          "- The native-suite numbers come from the second native run of each configuration (the one the "

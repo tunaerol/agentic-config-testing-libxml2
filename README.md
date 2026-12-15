@@ -43,7 +43,7 @@ Testing all combinations would take 64 configurations.
 **Test suites:**
 
 - **Existing tests:** libxml2's own test suite (`make check`).
-- **Generated tests:** 23 extra C test programs written by the AI ([tests/generated](tests/generated/)).
+- **Generated tests:** 31 extra C test programs written by the AI in three rounds ([tests/generated](tests/generated/)).
 
 For every configuration we build libxml2 with coverage instrumentation in Docker, check that each option is
 really on or off, run the tests, and measure line, branch and function coverage with gcov/gcovr.
@@ -55,22 +55,22 @@ The four settings requested:
 | # | Tests | Configurations | Line | Branch | Function |
 |---|---|---|--:|--:|--:|
 | 1 | Existing | Default | 65.7% | 54.5% | 92.0% |
-| 2 | Existing + generated | Default | **69.8%** | **57.7%** | **93.5%** |
+| 2 | Existing + generated | Default | **69.9%** | **57.7%** | **93.6%** |
 | 3 | Existing | 2-way array (6 configs) | 65.8% | 54.5% | 91.9% |
 | 3 | Existing | 3-way array (12 configs) | 65.8% | 54.5% | 91.9% |
-| 4 | Existing + generated | 2-way array (6 configs) | **69.8%** | **57.7%** | **93.5%** |
-| 4 | Existing + generated | 3-way array (12 configs) | **69.8%** | **57.7%** | **93.5%** |
+| 4 | Existing + generated | 2-way array (6 configs) | **69.9%** | **57.8%** | **93.6%** |
+| 4 | Existing + generated | 3-way array (12 configs) | **69.9%** | **57.8%** | **93.6%** |
 
 For an array, the coverage is the **total over all its configurations**: a line counts as covered if
 at least one configuration executed it.
 
 **What this shows:**
 
-1. **The generated tests raise coverage in every setting**, by about 4 points of lines (+2,600 lines)
-   and 3 points of branches (+1,800 branches).
-2. **Running the existing tests on many configurations barely adds coverage** compared with the
-   default build: only about 60 more lines, all in code that the default build leaves out (compressed
-   input from ZLIB, and the code used when THREADS is off).
+1. **The generated tests raise coverage in every setting**, by about 4 points of lines (+2,700 lines)
+   and 3 points of branches (+1,850 branches).
+2. **Running on many configurations barely adds coverage** compared with the default build: about
+   60 more lines with the existing tests and about 95 with all tests. Those lines are code that the
+   default build leaves out (compressed input and output from ZLIB, and the code used when THREADS is off).
 3. **The 3-way array covers the same code as the 2-way array.** The difference is 5 lines, which is
    within the run-to-run variation of the tests.
 
@@ -85,8 +85,8 @@ reaches less code than the default build, where almost everything is on:
 |---|---|---|
 | Existing | 2-way | 58.3% / 61.7% / 64.8% |
 | Existing | 3-way | 59.5% / 62.2% / 65.3% |
-| Existing + generated | 2-way | 65.4% / 67.5% / 69.1% |
-| Existing + generated | 3-way | 66.5% / 67.7% / 69.2% |
+| Existing + generated | 2-way | 65.7% / 67.6% / 69.2% |
+| Existing + generated | 3-way | 66.7% / 67.8% / 69.3% |
 
 That is why the table above reports the total over the array, which is the fair comparison with the
 default build. Per-configuration numbers: [results/coverage_table.md](results/coverage_table.md);
@@ -100,7 +100,7 @@ all coverage tables: [results/coverage_settings.md](results/coverage_settings.md
 | Configurations | 6 | 12 |
 | Build + test time | 161 s | 340 s |
 | Line coverage, existing tests | 65.8% | 65.8% |
-| Line coverage, existing + generated | 69.8% | 69.8% |
+| Line coverage, existing + generated | 69.9% | 69.9% |
 | Failure classes exposed by libxml2's own tests | 2 | **3** |
 
 The 3-way array costs twice as much and adds no coverage, but it **exposes one bug that the 2-way
@@ -119,20 +119,26 @@ The default build passes all its tests. **15 of the 18** covering-array configur
 | 4 | XPath `id('b3 b1')[1]` returns b3, but the XPath standard requires b1 (document order). | generated tests |
 | 5 | A regular-expression function crashes (NULL pointer) on a counted transition. | generated tests |
 | 6 | `xmlTextReaderIsDefault` always returns 0 although it is documented otherwise. | generated tests |
+| 7 | With VALID off, asking the parser to validate reports every document as valid, with no error. | generated tests, both arrays |
+| 8 | With THREADS off, an error handler or setting installed before the first parse is silently reset. | generated tests, both arrays |
 
 Details, source locations and how each was verified: [docs/findings.md](docs/findings.md).
 
 ## 5. AI-generated tests
 
-The AI wrote the tests in two rounds. Every test was run on all 19 configurations.
+The AI wrote the tests in three rounds. Every test was run on all 19 configurations.
 
 | Round | Aim | Files | Line coverage, default build |
 |---|---|--:|---|
 | 1 | Option pairs that libxml2's own tests never check together | 15 | 65.7% → 65.9% |
-| 2 | The largest uncovered parts of the code (writer, XPath, tree, reader, …) | 8 | 65.9% → **69.8%** |
+| 2 | The largest uncovered parts of the code (writer, XPath, tree, reader, …) | 8 | 65.9% → 69.8% |
+| 3 | Option triples, and what happens when an option is off | 8 | 69.8% → **69.9%** |
 
 - **Round 1** found bug 3 in configurations where libxml2's own tests stay silent.
 - **Round 2** gave most of the coverage gain and found bugs 4–6.
+- **Round 3** adds little coverage (+73 lines on the default build, +92 over the arrays), because
+  very little libxml2 code depends on the options. But it found **bugs 7 and 8**, which only show up
+  when an option is off. Each of them fails in exactly the 9 configurations with that option off.
 - The AI sometimes wrote a wrong expected result. We corrected these by hand and recorded each correction in
   [tests/generated/README.md](tests/generated/README.md).
 

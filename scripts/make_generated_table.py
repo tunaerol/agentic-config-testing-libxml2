@@ -31,8 +31,9 @@ for k in order:
           f"{', '.join(failing) or '–'} |")
 print("\n## Result of every file on every configuration\n")
 print("✅ n = passed, n checks · ➖ = skipped (an option it needs is off) · 🔴 = a check failed (finding)\n")
-for title, group in (("Option-pair tests (round 1)", [t for t in tests if not t.startswith("gen_cov_")]),
-                     ("Coverage-directed tests (round 2)", [t for t in tests if t.startswith("gen_cov_")])):
+for title, group in (("Option-pair tests (round 1)", [t for t in tests if not t.startswith(("gen_cov_", "gen_int_"))]),
+                     ("Coverage-directed tests (round 2)", [t for t in tests if t.startswith("gen_cov_")]),
+                     ("Option-interaction tests, pairs and triples (round 3)", [t for t in tests if t.startswith("gen_int_")])):
     print(f"### {title}\n")
     print("| Config | " + " | ".join(t.replace("gen_", "") for t in group) + " |")
     print("|---|" + "---|" * len(group))

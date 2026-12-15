@@ -58,6 +58,9 @@ static int gen_silence(void *ctx, const char *msg, ...) { (void) ctx; (void) msg
 static void gen_silence_s(void *ctx, const xmlError *e) { (void) ctx; (void) e; }
 /* Silence libxml2's error output in the calling thread (expected errors are part of the tests). */
 static void gen_quiet(void) {
+    /* Initialize first: without THREADS, settings made before initialization are
+     * reset by it (finding 8, gen_int_threads_off_globals.c). */
+    xmlInitParser();
     xmlSetGenericErrorFunc(NULL, (xmlGenericErrorFunc) gen_silence);
     xmlSetStructuredErrorFunc(NULL, gen_silence_s);
 }

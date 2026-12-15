@@ -91,6 +91,66 @@
    "failed_checks": [],
    "status": "skipped"
   },
+  "gen_int_html_xpath_valid": {
+   "checks": 10,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_int_reader_valid_schemas": {
+   "checks": 4,
+   "failures": 1,
+   "skipped": 2,
+   "failed_checks": [
+    "rvs-1.1"
+   ],
+   "status": "failed"
+  },
+  "gen_int_threads_off_globals": {
+   "checks": 5,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_int_threads_valid_xpath": {
+   "checks": 4,
+   "failures": 0,
+   "skipped": 2,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_int_valid_off": {
+   "checks": 9,
+   "failures": 1,
+   "skipped": 1,
+   "failed_checks": [
+    "valid_off-1.2"
+   ],
+   "status": "failed"
+  },
+  "gen_int_xinclude_xpath_zlib": {
+   "checks": 7,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_int_xpath_schemas_valid": {
+   "checks": 3,
+   "failures": 0,
+   "skipped": 2,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_int_zlib_output": {
+   "checks": 25,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
   "gen_relaxng_valid": {
    "checks": 0,
    "failures": 0,
@@ -177,10 +237,10 @@
   "branch_total": 36567
  },
  "after": {
-  "line_covered": 28896,
+  "line_covered": 28950,
   "line_total": 42733,
-  "function_covered": 1922,
-  "branch_covered": 19845,
+  "function_covered": 1926,
+  "branch_covered": 19888,
   "branch_total": 36567
  },
  "new_lines_by_file": {
@@ -214,6 +274,14 @@
    575,
    576,
    577
+  ],
+  "c14n.c": [
+   2036,
+   2037,
+   2045,
+   2047,
+   2055,
+   2056
   ],
   "debugXML.c": [
    130,
@@ -436,6 +504,22 @@
   "list.c": [
    456,
    457
+  ],
+  "parser.c": [
+   13530,
+   13534,
+   13536,
+   13537,
+   13540,
+   13542,
+   13544,
+   13545,
+   13547,
+   13548
+  ],
+  "parserInternals.c": [
+   2052,
+   2514
   ],
   "tree.c": [
    225,
@@ -755,6 +839,7 @@
    6641,
    6668,
    6674,
+   6686,
    6782,
    6786,
    6788,
@@ -976,6 +1061,9 @@
    1050,
    1051
   ],
+  "xinclude.c": [
+   2077
+  ],
   "xmlIO.c": [
    175,
    180,
@@ -1025,6 +1113,27 @@
    228,
    229,
    232,
+   895,
+   896,
+   953,
+   964,
+   984,
+   992,
+   993,
+   1040,
+   1323,
+   1324,
+   1363,
+   1364,
+   1511,
+   1513,
+   1514,
+   1515,
+   1516,
+   1518,
+   1519,
+   1520,
+   1521,
    1560,
    1599,
    1601,
@@ -1158,6 +1267,8 @@
    3716,
    3735,
    3737,
+   3746,
+   3747,
    3748,
    3749,
    4384,
@@ -1176,7 +1287,10 @@
    4437,
    4438,
    4439,
-   4442
+   4442,
+   4691,
+   4692,
+   4877
   ],
   "xmlregexp.c": [
    85,
@@ -1365,6 +1479,8 @@
    1209,
    1210,
    1252,
+   1268,
+   1876,
    2140,
    2143,
    2145,
@@ -2322,6 +2438,12 @@
    4573
   ],
   "xpath.c": [
+   1940,
+   1944,
+   1945,
+   1949,
+   1950,
+   1952,
    2108,
    2109,
    2111,
@@ -2737,6 +2859,6 @@
    11952
   ]
  },
- "new_lines": 2518,
+ "new_lines": 2572,
  "lines_lost_sanity_check": 0
 }

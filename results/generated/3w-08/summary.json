@@ -89,6 +89,66 @@
    "failed_checks": [],
    "status": "skipped"
   },
+  "gen_int_html_xpath_valid": {
+   "checks": 2,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_int_reader_valid_schemas": {
+   "checks": 3,
+   "failures": 0,
+   "skipped": 2,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_int_threads_off_globals": {
+   "checks": 5,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_int_threads_valid_xpath": {
+   "checks": 5,
+   "failures": 0,
+   "skipped": 2,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_int_valid_off": {
+   "checks": 10,
+   "failures": 0,
+   "skipped": 0,
+   "failed_checks": [],
+   "status": "passed"
+  },
+  "gen_int_xinclude_xpath_zlib": {
+   "checks": 7,
+   "failures": 3,
+   "skipped": 1,
+   "failed_checks": [
+    "xxz-2.0",
+    "xxz-2.1",
+    "xxz-2.2"
+   ],
+   "status": "failed"
+  },
+  "gen_int_xpath_schemas_valid": {
+   "checks": 0,
+   "failures": 0,
+   "skipped": 3,
+   "failed_checks": [],
+   "status": "skipped"
+  },
+  "gen_int_zlib_output": {
+   "checks": 21,
+   "failures": 0,
+   "skipped": 1,
+   "failed_checks": [],
+   "status": "passed"
+  },
   "gen_relaxng_valid": {
    "checks": 0,
    "failures": 0,
@@ -175,10 +235,10 @@
   "branch_total": 29208
  },
  "after": {
-  "line_covered": 23211,
+  "line_covered": 23232,
   "line_total": 34839,
-  "function_covered": 1580,
-  "branch_covered": 15536,
+  "function_covered": 1581,
+  "branch_covered": 15553,
   "branch_total": 29208
  },
  "new_lines_by_file": {
@@ -649,7 +709,21 @@
    5906,
    6959,
    6960,
-   6961
+   6961,
+   13530,
+   13534,
+   13536,
+   13537,
+   13540,
+   13542,
+   13544,
+   13545,
+   13547,
+   13548
+  ],
+  "parserInternals.c": [
+   2052,
+   2514
   ],
   "tree.c": [
    225,
@@ -1004,6 +1078,7 @@
    6641,
    6668,
    6674,
+   6686,
    6782,
    6786,
    6788,
@@ -1398,6 +1473,9 @@
    6571,
    6573
   ],
+  "xinclude.c": [
+   2077
+  ],
   "xmlIO.c": [
    193,
    197,
@@ -1544,6 +1622,8 @@
    3716,
    3735,
    3737,
+   3746,
+   3747,
    3748,
    3749,
    4384,
@@ -1747,6 +1827,11 @@
    1058,
    1209,
    1210,
+   1244,
+   1245,
+   1265,
+   1876,
+   1964,
    2140,
    2143,
    2145,
@@ -2684,6 +2769,6 @@
    4573
   ]
  },
- "new_lines": 2469,
+ "new_lines": 2490,
  "lines_lost_sanity_check": 0
 }

@@ -1,4 +1,4 @@
-# LLM-generated tests for untested option pairs
+# LLM-generated tests (three rounds)
 
 Created 8 December 2026, following the first agentic iteration of the SQLite study: an LLM selects
 option pairs that libxml2's own tests do not guard on, writes tests for them, runs them on every
@@ -123,7 +123,58 @@ Kept failing on purpose (findings 4–6 in [docs/findings.md](../../docs/finding
 | `gen_cov_regexp` am-8 | push-mode execution of a count transition crashes (NULL dereference, `xmlregexp.c:4048`) | every configuration (REGEXPS is always on) |
 | `gen_cov_reader` 1.9b | `xmlTextReaderIsDefault` always returns 0 (`xmlreader.c:3558`), contrary to its documentation | every configuration |
 
-## 6. Running
+## 6. Round 3: option-interaction tests (pairs and triples)
+
+Asked for afterwards: "more 2-way and 3-way tests". Round 1 had one test per option **pair**, and
+those tests mostly skipped the parts whose option was off. Round 3 targets **triples** and the
+**option-off behaviour**: every file runs in every configuration and checks what a program is told
+when an option it uses is missing (an error, a skip, or a silent wrong answer).
+
+Gap selection: (a) the lines compiled or run only in non-default configurations (gcovr reports of all
+19 builds compared with the default build: gzip output in `xmlIO.c`, `c14n.c`, HTML output in
+`xmlsave.c`, the THREADS-off `globals.c` paths), and (b) public API that exists in every build but
+whose meaning depends on an option (`XML_PARSE_DTDVALID`, `xmlSetDocCompressMode`, `XML_SAVE_AS_HTML`,
+XInclude `xpointer`, error handlers).
+
+| Options | File | What it tests |
+|---|---|---|
+| VALID (off) × parser options | `gen_int_valid_off.c` | `XML_PARSE_DTDVALID` on an invalid doc, DTD IDs/IDREFs and defaults without validation |
+| XPATH × SCHEMAS × VALID | `gen_int_xpath_schemas_valid.c` | IDs from a DTD, from XSD validation and from Relax NG; XPath `id()` over each; duplicate IDs, dangling IDREFs |
+| HTML × XPATH × VALID | `gen_int_html_xpath_valid.c` | HTML ids and `<a name>` as IDs, `id()` on HTML, DTD validation of HTML, HTML output when HTML is off |
+| ZLIB × output × XPATH (C14N) × writer | `gen_int_zlib_output.c` | compressed output through `xmlSaveFile`, output buffers, the writer and C14N; plain output without ZLIB; `xmlReadFd` with `XML_PARSE_UNZIP` |
+| VALID × SCHEMAS × XPATH (reader) | `gen_int_reader_valid_schemas.c` | DTD, XSD and Relax NG validation through the streaming reader, XPath on an expanded subtree |
+| THREADS × VALID × XPATH × SCHEMAS | `gen_int_threads_valid_xpath.c` | 4 threads: DTD validation, DTD defaults, `id()`, one shared XSD; per-thread error handlers |
+| XINCLUDE × XPATH × ZLIB | `gen_int_xinclude_xpath_zlib.c` | XPointer `xpointer()`/`element()` with and without XPATH, fallbacks, gzip resources |
+| THREADS (off) × global settings | `gen_int_threads_off_globals.c` | error handlers and output settings installed before the first parse, each in a fresh process |
+
+### Validation of round 3
+
+Every file was compiled and run on all 19 configurations (152 runs) before the measured run. Problems,
+all fixed with the reason in a comment next to the check:
+
+| File | Problem | Kind |
+|---|---|---|
+| `gen_int_xpath_schemas_valid` | variable declared inside an XPATH-only block, did not compile without XPATH | invalid test (LLM) |
+| `gen_int_xpath_schemas_valid` | expected XSD to reject a dangling `xs:IDREF`; libxml2 documents this rule as not implemented ("VAL TODO") | now CHARACTERIZATION |
+| `gen_int_html_xpath_valid` | tree walk to find `<a>` was wrong | invalid test (LLM) |
+| `gen_int_reader_valid_schemas` | one check was always true | invalid test (LLM), replaced by a skip |
+| `gen_int_xinclude_xpath_zlib` | expected an error for `xpointer(count(...))`; libxml2 includes nothing | now CHARACTERIZATION |
+| `gen_int_threads_off_globals` | the "after initialization" check ran before initialization | invalid test (LLM) |
+| `gen_common.h` | `gen_quiet()` did not silence errors in THREADS-off builds (finding 8); it now calls `xmlInitParser()` first | harness fix, affects all rounds' stderr only |
+
+Kept failing on purpose (they fail exactly in the configurations with the named option off):
+
+| Check | Fails in | Finding |
+|---|---|---|
+| `valid_off-1.2`, `rvs-1.1` | the 9 VALID-off configurations | 7: invalid documents reported valid |
+| `tvx-0.1`, `tog-1.0`–`1.3` | the 9 THREADS-off configurations | 8: settings made before the first parse are lost |
+| `xxz-2.0`–`2.2` | the 9 XPATH-off configurations | 2: `xpointer()` silently includes nothing |
+| `xsv-3.3` | the 4 configurations with SCHEMAS on and VALID off | 3: Relax NG accepts dangling IDREFs |
+
+Findings in detail: [docs/findings.md](../../docs/findings.md). Results per file and configuration:
+[results/generated/coverage_ab.md](../../results/generated/coverage_ab.md).
+
+## 7. Running
 
 ```sh
 python3 scripts/run_generated.py --all                       # after run_config.py, inside the container

@@ -1,6 +1,6 @@
 
 ===== gen_cov_io
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_io.c -o /tmp/gen-3w-03-xwe9m872/gen_cov_io -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_io.c -o /tmp/gen-3w-03-9sxlnk3l/gen_cov_io -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
 ok   uri-1 resolve 'g:h'
 ok   uri-2 resolve 'g'
 ok   uri-3 resolve './g'
@@ -53,14 +53,10 @@ ok   dbg-2 text content shown
 ok   dbg-3 consistent document checks clean
 ok   dbg-4 DTD and entity dump
 RESULT gen_cov_io checks=50 failures=0 skipped=1
-bad.xml:1: I/O error : Invalid bytes in character encoding
-Bytes: 0xE9 0x3C 0x2F 0x72
-<r>
-   ^
 (exit 0)
 
 ===== gen_cov_reader
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_reader.c -o /tmp/gen-3w-03-xwe9m872/gen_cov_reader -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_reader.c -o /tmp/gen-3w-03-9sxlnk3l/gen_cov_reader -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
 ok   cov_reader-1.1 attribute count incl. ns decls and default
 ok   cov_reader-1.2 GetAttribute
 ok   cov_reader-1.3 GetAttributeNs
@@ -96,28 +92,10 @@ skip cov_reader-5.2..5.4  (needs SCHEMAS)
 ok   cov_reader-6.1 walker sees all elements
 ok   cov_reader-7.1 malformed input reports error
 RESULT gen_cov_reader checks=33 failures=1 skipped=1
-v.xml:1: element b: validity error : No declaration for element b
-<!DOCTYPE r [<!ELEMENT r (a)><!ELEMENT a EMPTY>]><r><b/></r>
-                                                        ^
-v.xml:1: element r: validity error : Element r content does not follow the DTD, expecting (a), got (b)
-<!DOCTYPE r [<!ELEMENT r (a)><!ELEMENT a EMPTY>]><r><b/></r>
-                                                            ^
-v.xml:1: element r: validity error : Element r content does not follow the DTD, Misplaced b
-<!DOCTYPE r [<!ELEMENT r (a)><!ELEMENT a EMPTY>]><r><b/></r>
-                                                            ^
-v.xml:1: element b: validity error : No declaration for element b
-<!DOCTYPE r [<!ELEMENT r (a)><!ELEMENT a EMPTY>]><r><b/></r>
-                                                            ^
-v.xml:1: element r: validity error : Element r content does not follow the DTD, Expecting more children
-<!DOCTYPE r [<!ELEMENT r (a)><!ELEMENT a EMPTY>]><r><b/></r>
-                                                            ^
-bad.xml:1: parser error : Opening and ending tag mismatch: b line 1 and a
-<a><b></a>
-          ^
 (exit 1)
 
 ===== gen_cov_regexp
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_regexp.c -o /tmp/gen-3w-03-xwe9m872/gen_cov_regexp -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_regexp.c -o /tmp/gen-3w-03-9sxlnk3l/gen_cov_regexp -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
 /work/tests/generated/gen_cov_regexp.c: In function ‘main’:
 /work/tests/generated/gen_cov_regexp.c:69:5: warning: ‘xmlNewAutomata’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
    69 |     xmlAutomataPtr am = xmlNewAutomata();
@@ -360,13 +338,13 @@ RESULT gen_cov_regexp checks=53 failures=1 skipped=0
 (exit 1)
 
 ===== gen_cov_schematypes
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_schematypes.c -o /tmp/gen-3w-03-xwe9m872/gen_cov_schematypes -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_schematypes.c -o /tmp/gen-3w-03-9sxlnk3l/gen_cov_schematypes -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
 skip cov_schematypes-*  (needs SCHEMAS)
 RESULT gen_cov_schematypes checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_cov_tree
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_tree.c -o /tmp/gen-3w-03-xwe9m872/gen_cov_tree -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_tree.c -o /tmp/gen-3w-03-9sxlnk3l/gen_cov_tree -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
 ok   cov_tree-1.1 xmlNewChild parses entity refs
 ok   cov_tree-1.2 xmlNewTextChild escapes
 ok   cov_tree-1.3 sibling order
@@ -425,7 +403,7 @@ RESULT gen_cov_tree checks=54 failures=0 skipped=0
 (exit 0)
 
 ===== gen_cov_valid
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_valid.c -o /tmp/gen-3w-03-xwe9m872/gen_cov_valid -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_valid.c -o /tmp/gen-3w-03-9sxlnk3l/gen_cov_valid -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
 /work/tests/generated/gen_cov_valid.c: In function ‘main’:
 /work/tests/generated/gen_cov_valid.c:83:5: warning: ‘xmlSnprintfElementContent’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
    83 |     xmlSnprintfElementContent(cm, sizeof(cm), er->content, 1);
@@ -501,7 +479,7 @@ RESULT gen_cov_valid checks=37 failures=0 skipped=0
 (exit 0)
 
 ===== gen_cov_writer
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_writer.c -o /tmp/gen-3w-03-xwe9m872/gen_cov_writer -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_writer.c -o /tmp/gen-3w-03-9sxlnk3l/gen_cov_writer -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
 ok   cov_writer-1.0 all calls succeed
 ok   cov_writer-1.1 XML declaration with standalone
 ok   cov_writer-1.2 '<' and '&' escaped in text
@@ -537,109 +515,258 @@ RESULT gen_cov_writer checks=31 failures=0 skipped=0
 (exit 0)
 
 ===== gen_cov_xpath
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_xpath.c -o /tmp/gen-3w-03-xwe9m872/gen_cov_xpath -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_cov_xpath.c -o /tmp/gen-3w-03-9sxlnk3l/gen_cov_xpath -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
 skip cov_xpath-*  (needs XPATH)
 RESULT gen_cov_xpath checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_html_schemas
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_schemas.c -o /tmp/gen-3w-03-xwe9m872/gen_html_schemas -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_schemas.c -o /tmp/gen-3w-03-9sxlnk3l/gen_html_schemas -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
 skip html_schemas-*  (needs HTML and SCHEMAS)
 RESULT gen_html_schemas checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_html_threads
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_threads.c -o /tmp/gen-3w-03-xwe9m872/gen_html_threads -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_threads.c -o /tmp/gen-3w-03-9sxlnk3l/gen_html_threads -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
 skip html_threads-*  (needs HTML and THREADS)
 RESULT gen_html_threads checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_html_valid
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_valid.c -o /tmp/gen-3w-03-xwe9m872/gen_html_valid -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_valid.c -o /tmp/gen-3w-03-9sxlnk3l/gen_html_valid -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
 skip html_valid-*  (needs HTML and VALID)
 RESULT gen_html_valid checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_html_zlib
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_zlib.c -o /tmp/gen-3w-03-xwe9m872/gen_html_zlib -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_html_zlib.c -o /tmp/gen-3w-03-9sxlnk3l/gen_html_zlib -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
 skip html_zlib-*  (needs HTML and ZLIB)
 RESULT gen_html_zlib checks=0 failures=0 skipped=1
 (exit 0)
 
+===== gen_int_html_xpath_valid
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_int_html_xpath_valid.c -o /tmp/gen-3w-03-9sxlnk3l/gen_int_html_xpath_valid -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+skip hxv-1.* 2.* 3.*  (needs HTML)
+ok   hxv-4.0 HTML serialization reports an error without HTML
+ok   hxv-4.1 nothing is written without HTML
+RESULT gen_int_html_xpath_valid checks=2 failures=0 skipped=1
+(exit 0)
+
+===== gen_int_reader_valid_schemas
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_int_reader_valid_schemas.c -o /tmp/gen-3w-03-9sxlnk3l/gen_int_reader_valid_schemas -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+ok   rvs-1.0 reader DTD validation: valid doc -> 1
+ok   rvs-1.1 reader DTD validation: invalid doc -> 0
+ok   rvs-1.2 XML_PARSER_VALIDATE property is set by XML_PARSE_DTDVALID
+skip rvs-2.*  (needs SCHEMAS)
+skip rvs-3.*  (needs XPATH)
+RESULT gen_int_reader_valid_schemas checks=3 failures=0 skipped=2
+(exit 0)
+
+===== gen_int_threads_off_globals
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_int_threads_off_globals.c -o /tmp/gen-3w-03-9sxlnk3l/gen_int_threads_off_globals -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+/work/tests/generated/gen_int_threads_off_globals.c: In function ‘case_tree_indent’:
+/work/tests/generated/gen_int_threads_off_globals.c:39:5: warning: ‘__xmlTreeIndentString’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   39 |     xmlTreeIndentString = "\t";            /* deprecated global, still exported */
+      |     ^~~~~~~~~~~~~~~~~~~
+In file included from /work/tests/generated/gen_common.h:17,
+                 from /work/tests/generated/gen_int_threads_off_globals.c:16:
+/opt/libxml2-2.15.4/include/libxml/parser.h:1288:24: note: declared here
+ 1288 | XMLPUBFUN const char **__xmlTreeIndentString(void);
+      |                        ^~~~~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_int_threads_off_globals.c: In function ‘case_no_empty_tags’:
+/work/tests/generated/gen_int_threads_off_globals.c:48:5: warning: ‘__xmlSaveNoEmptyTags’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   48 |     xmlSaveNoEmptyTags = 1;                /* deprecated global, still exported */
+      |     ^~~~~~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/parser.h:1290:16: note: declared here
+ 1290 | XMLPUBFUN int *__xmlSaveNoEmptyTags(void);
+      |                ^~~~~~~~~~~~~~~~~~~~
+info: threads=0
+FAIL tog-1.0 structured error handler set before first use is kept  (/work/tests/generated/gen_int_threads_off_globals.c:75: t)
+FAIL tog-1.1 generic error handler set before first use is kept  (/work/tests/generated/gen_int_threads_off_globals.c:76: g)
+FAIL tog-1.2 xmlTreeIndentString set before first use is kept  (/work/tests/generated/gen_int_threads_off_globals.c:77: i)
+FAIL tog-1.3 xmlSaveNoEmptyTags set before first use is kept  (/work/tests/generated/gen_int_threads_off_globals.c:78: e)
+ok   tog-2.0 handler set after initialization receives errors
+RESULT gen_int_threads_off_globals checks=5 failures=4 skipped=0
+(exit 1)
+
+===== gen_int_threads_valid_xpath
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_int_threads_valid_xpath.c -o /tmp/gen-3w-03-9sxlnk3l/gen_int_threads_valid_xpath -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+FAIL tvx-0.1 error handler set before the first parse receives the errors  (/work/tests/generated/gen_int_threads_valid_xpath.c:105: early > 0)
+info: THREADS off, ran the 4 jobs sequentially
+ok   tvx-1.0 every job parsed every document
+ok   tvx-1.1 valid documents reported valid in every job
+ok   tvx-1.2 invalid documents reported invalid in every job
+ok   tvx-1.3 every job's handler saw that job's validity errors
+skip tvx-2.0  (needs XPATH)
+skip tvx-3.0  (needs SCHEMAS)
+RESULT gen_int_threads_valid_xpath checks=5 failures=1 skipped=2
+early.xml:1: parser error : Opening and ending tag mismatch: a line 1 and r
+<r><a></r>
+          ^
+(exit 1)
+
+===== gen_int_valid_off
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_int_valid_off.c -o /tmp/gen-3w-03-9sxlnk3l/gen_int_valid_off -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+/work/tests/generated/gen_int_valid_off.c: In function ‘main’:
+/work/tests/generated/gen_int_valid_off.c:66:9: warning: ‘xmlIsRef’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   66 |         CHECK("valid_off-2.2 IDREF attribute recognised (xmlIsRef)",
+      |         ^~~~~
+In file included from /opt/libxml2-2.15.4/include/libxml/parser.h:24,
+                 from /work/tests/generated/gen_common.h:17,
+                 from /work/tests/generated/gen_int_valid_off.c:11:
+/opt/libxml2-2.15.4/include/libxml/valid.h:268:17: note: declared here
+  268 |                 xmlIsRef               (xmlDoc *doc,
+      |                 ^~~~~~~~
+ok   valid_off-1.0 xmlHasFeature(VALID) matches the build
+ok   valid_off-1.1 invalid doc is still well-formed and parsed
+ok   valid_off-1.2 XML_PARSE_DTDVALID does not report an invalid doc as valid
+ok   valid_off-1.3 valid doc with DTDVALID: valid flag set
+ok   valid_off-2.0 DTD-declared ID registered (xmlGetID)
+ok   valid_off-2.1 xmlGetID returns the id attribute of the first <a>
+ok   valid_off-2.2 IDREF attribute recognised (xmlIsRef)
+ok   valid_off-3.0 DTDATTR adds the default value kind='x'
+ok   valid_off-3.1 xml:id registered as ID
+ok   valid_off-4.0 xmlValidateDocument rejects the invalid doc
+RESULT gen_int_valid_off checks=10 failures=0 skipped=0
+(exit 0)
+
+===== gen_int_xinclude_xpath_zlib
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_int_xinclude_xpath_zlib.c -o /tmp/gen-3w-03-9sxlnk3l/gen_int_xinclude_xpath_zlib -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+ok   xxz-1.0 whole-document include works
+ok   xxz-1.1 parse='text' include works
+ok   xxz-1.2 fallback used for a missing resource
+ok   xxz-1.3 missing resource without fallback is an error
+FAIL xxz-2.0 xpointer() without XPointer support is reported as an error (finding 2)  (/work/tests/generated/gen_int_xinclude_xpath_zlib.c:58: r == -1)
+FAIL xxz-2.1 element() without XPointer support is reported as an error  (/work/tests/generated/gen_int_xinclude_xpath_zlib.c:64: r == -1)
+FAIL xxz-2.2 without XPointer the fallback is used  (/work/tests/generated/gen_int_xinclude_xpath_zlib.c:71: r >= 0 && n == 3)
+ok   xxz-3.0 gzip resource included with XML_PARSE_UNZIP
+ok   xxz-3.1 gzip resource without XML_PARSE_UNZIP is an error
+skip xxz-3.2/3.3  (needs XPATH)
+RESULT gen_int_xinclude_xpath_zlib checks=9 failures=3 skipped=1
+(exit 1)
+
+===== gen_int_xpath_schemas_valid
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_int_xpath_schemas_valid.c -o /tmp/gen-3w-03-9sxlnk3l/gen_int_xpath_schemas_valid -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+skip xsv-1.*  (needs XPATH)
+skip xsv-2.*  (needs SCHEMAS)
+skip xsv-3.*  (needs RELAXNG (SCHEMAS))
+RESULT gen_int_xpath_schemas_valid checks=0 failures=0 skipped=3
+(exit 0)
+
+===== gen_int_zlib_output
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_int_zlib_output.c -o /tmp/gen-3w-03-9sxlnk3l/gen_int_zlib_output -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+/work/tests/generated/gen_int_zlib_output.c: In function ‘main’:
+/work/tests/generated/gen_int_zlib_output.c:78:5: warning: ‘xmlSetCompressMode’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   78 |     xmlSetCompressMode(5);
+      |     ^~~~~~~~~~~~~~~~~~
+In file included from /opt/libxml2-2.15.4/include/libxml/parser.h:20,
+                 from /work/tests/generated/gen_common.h:17,
+                 from /work/tests/generated/gen_int_zlib_output.c:14:
+/opt/libxml2-2.15.4/include/libxml/tree.h:1427:17: note: declared here
+ 1427 |                 xmlSetCompressMode      (int mode);
+      |                 ^~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_int_zlib_output.c:79:5: warning: ‘xmlGetCompressMode’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   79 |     CHECK("zout-2.0 xmlGetCompressMode returns the global value", xmlGetCompressMode() == 5);
+      |     ^~~~~
+/opt/libxml2-2.15.4/include/libxml/tree.h:1424:17: note: declared here
+ 1424 |                 xmlGetCompressMode      (void);
+      |                 ^~~~~~~~~~~~~~~~~~
+/work/tests/generated/gen_int_zlib_output.c:80:5: warning: ‘xmlSetCompressMode’ is deprecated: See https://gnome.pages.gitlab.gnome.org/libxml2/html/deprecated.html [-Wdeprecated-declarations]
+   80 |     xmlSetCompressMode(0);
+      |     ^~~~~~~~~~~~~~~~~~
+/opt/libxml2-2.15.4/include/libxml/tree.h:1427:17: note: declared here
+ 1427 |                 xmlSetCompressMode      (int mode);
+      |                 ^~~~~~~~~~~~~~~~~~
+ok   zout-0.0 source document parsed
+ok   zout-1.0 xmlGetDocCompressMode returns the value set
+ok   zout-1.1 xmlSaveFile with compress mode 9 writes
+ok   zout-1.2 file is gzip with ZLIB, plain XML without
+ok   zout-1.3 file reads back to the same document
+ok   zout-1.4 xmlSaveFormatFileEnc honours the compress mode too
+ok   zout-1.5 compress mode 0 writes plain XML in every build
+ok   zout-1.6 out-of-range compress mode is clamped to 9
+ok   zout-1.7 negative compress mode is clamped to 0
+ok   zout-2.0 xmlGetCompressMode returns the global value
+ok   zout-3.0 xmlOutputBufferCreateFilename(compression 6)
+ok   zout-3.1 closing the buffer reports bytes written
+ok   zout-3.2 buffer output is gzip with ZLIB, plain without
+ok   zout-3.3 buffer output reads back
+ok   zout-4.0 xmlSaveToFilename opens
+ok   zout-4.1 xmlSaveToFilename writes plain XML
+ok   zout-5.0 xmlNewTextWriterFilename(compression 1)
+ok   zout-5.1 writer output is gzip with ZLIB, plain without
+ok   zout-5.2 writer output reads back
+skip zout-6.*  (needs C14N (XPATH))
+ok   zout-7.0 xmlReadFd + XML_PARSE_UNZIP reads the saved file
+ok   zout-7.1 xmlReadFd without UNZIP: fails on gzip, works on plain
+RESULT gen_int_zlib_output checks=21 failures=0 skipped=1
+(exit 0)
+
 ===== gen_relaxng_valid
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_relaxng_valid.c -o /tmp/gen-3w-03-xwe9m872/gen_relaxng_valid -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_relaxng_valid.c -o /tmp/gen-3w-03-9sxlnk3l/gen_relaxng_valid -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
 skip relaxng_valid-*  (needs RELAXNG (built with SCHEMAS))
 RESULT gen_relaxng_valid checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_schemas_threads
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_schemas_threads.c -o /tmp/gen-3w-03-xwe9m872/gen_schemas_threads -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_schemas_threads.c -o /tmp/gen-3w-03-9sxlnk3l/gen_schemas_threads -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
 skip schemas_threads-*  (needs SCHEMAS and THREADS)
 RESULT gen_schemas_threads checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_schemas_valid
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_schemas_valid.c -o /tmp/gen-3w-03-xwe9m872/gen_schemas_valid -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_schemas_valid.c -o /tmp/gen-3w-03-9sxlnk3l/gen_schemas_valid -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
 skip schemas_valid-*  (needs SCHEMAS and VALID)
 RESULT gen_schemas_valid checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_schemas_zlib
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_schemas_zlib.c -o /tmp/gen-3w-03-xwe9m872/gen_schemas_zlib -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_schemas_zlib.c -o /tmp/gen-3w-03-9sxlnk3l/gen_schemas_zlib -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
 skip schemas_zlib-*  (needs SCHEMAS and ZLIB)
 RESULT gen_schemas_zlib checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_valid_threads
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_valid_threads.c -o /tmp/gen-3w-03-xwe9m872/gen_valid_threads -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_valid_threads.c -o /tmp/gen-3w-03-9sxlnk3l/gen_valid_threads -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
 skip valid_threads-*  (needs VALID and THREADS)
 RESULT gen_valid_threads checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_valid_zlib
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_valid_zlib.c -o /tmp/gen-3w-03-xwe9m872/gen_valid_zlib -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_valid_zlib.c -o /tmp/gen-3w-03-9sxlnk3l/gen_valid_zlib -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
 ok   valid_zlib-1.0 compressed valid document
 ok   valid_zlib-1.1 compressed invalid document
 ok   valid_zlib-1.2 gz external DTD used with UNZIP
 ok   valid_zlib-1.3 gz external DTD rejected without UNZIP
 RESULT gen_valid_zlib checks=4 failures=0 skipped=0
-bad.xml.gz:1: element b: validity error : No declaration for element b
-<!DOCTYPE r SYSTEM 'v.dtd'><r><b/></r>
-                                  ^
-bad.xml.gz:1: element r: validity error : Element r content does not follow the DTD, expecting (a)+, got (b)
-<!DOCTYPE r SYSTEM 'v.dtd'><r><b/></r>
-                                      ^
-v.dtd.gz:1: parser error : Content error in the external subset
-
-^
 (exit 0)
 
 ===== gen_xpath_html
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_html.c -o /tmp/gen-3w-03-xwe9m872/gen_xpath_html -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_html.c -o /tmp/gen-3w-03-9sxlnk3l/gen_xpath_html -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
 skip xpath_html-*  (needs XPATH and HTML)
 RESULT gen_xpath_html checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_xpath_schemas
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_schemas.c -o /tmp/gen-3w-03-xwe9m872/gen_xpath_schemas -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_schemas.c -o /tmp/gen-3w-03-9sxlnk3l/gen_xpath_schemas -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
 skip xpath_schemas-*  (needs SCHEMAS)
 RESULT gen_xpath_schemas checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_xpath_threads
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_threads.c -o /tmp/gen-3w-03-xwe9m872/gen_xpath_threads -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_threads.c -o /tmp/gen-3w-03-9sxlnk3l/gen_xpath_threads -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
 skip xpath_threads-*  (needs XPATH and THREADS)
 RESULT gen_xpath_threads checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_xpath_zlib
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_zlib.c -o /tmp/gen-3w-03-xwe9m872/gen_xpath_zlib -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_xpath_zlib.c -o /tmp/gen-3w-03-9sxlnk3l/gen_xpath_zlib -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
 skip xpath_zlib-*  (needs XPATH and ZLIB)
 RESULT gen_xpath_zlib checks=0 failures=0 skipped=1
 (exit 0)
 
 ===== gen_zlib_threads
-$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_zlib_threads.c -o /tmp/gen-3w-03-xwe9m872/gen_zlib_threads -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
+$ gcc -O0 -g -I /home/tester/ens491-work/builds/3w-03/include -I /opt/libxml2-2.15.4/include -I /work/tests/generated /work/tests/generated/gen_zlib_threads.c -o /tmp/gen-3w-03-9sxlnk3l/gen_zlib_threads -L /home/tester/ens491-work/builds/3w-03/.libs -lxml2 -lpthread --coverage -lz
 skip zlib_threads-*  (needs ZLIB and THREADS)
 RESULT gen_zlib_threads checks=0 failures=0 skipped=1
 (exit 0)

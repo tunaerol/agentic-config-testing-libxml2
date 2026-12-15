@@ -62,7 +62,32 @@ are probably not affected. Independent of the options.
 Documented as returning 1 for an attribute *"generated from the default value defined in the DTD or
 schema"*, but the implementation always returns 0 (`xmlreader.c:3558`).
 
-## 7. Smaller observations
+## 7. With VALID off, `XML_PARSE_DTDVALID` reports every document as valid · *found by the round-3 tests (both arrays)*
+
+`XML_PARSE_DTDVALID` and the reader's `XML_PARSER_VALIDATE` exist in every build. Without the VALID
+module, parsing an invalid document with this option sets `ctxt->valid = 1`, and
+`xmlTextReaderIsValid()` returns 1, with no error or warning. A program cannot tell "valid" from "never
+validated". Cause: `parser.c:13230` sets `ctxt->validate` from the option, but every validation call
+in `SAX2.c` and `xmlreader.c` is inside `#ifdef LIBXML_VALID_ENABLED`, and the `valid` flag starts at 1.
+`xmlHasFeature(XML_WITH_VALID)` does return 0, so a careful program can check first.
+Tests: `gen_int_valid_off.c` (check 1.2) and `gen_int_reader_valid_schemas.c` (check 1.1) fail in all
+9 VALID-off configurations and pass in the other 10.
+
+## 8. With THREADS off, settings made before the first parse are lost · *found by the round-3 tests (both arrays)*
+
+libxml2 initializes itself on first use, so a program may install an error handler (or set a global
+such as `xmlTreeIndentString` or `xmlSaveNoEmptyTags`) before its first parse. With THREADS on this
+works. With THREADS off, the handler and the settings are **silently reset** when the library
+initializes: errors go to stderr instead of the handler, and formatting settings are ignored.
+Cause: in the THREADS-off branch of `globals.c`, `xmlGetThreadLocalStorage()` returns the static
+`globalState` without calling `xmlInitParser()` first (the threaded branch does call it). The first
+parse then runs `xmlInitGlobalsInternal()`, which calls `xmlInitGlobalState(&globalState)` and
+overwrites what the program stored. Reproduced with a 15-line program: 0 handler calls with THREADS
+off, 1 with THREADS on, and 1 in both when `xmlInitParser()` is called first.
+Tests: `gen_int_threads_off_globals.c` (checks 1.0–1.3, each in a fresh process) and
+`gen_int_threads_valid_xpath.c` (check 0.1) fail in all 9 THREADS-off configurations and pass in the other 10.
+
+## 9. Smaller observations
 
 - **runsuite and runxmlconf can "pass" with 0 tests.** runsuite when XPATH or SCHEMAS is off;
   runxmlconf always here, because the W3C conformance suite is not in the libxml2 repository.
@@ -73,4 +98,9 @@ schema"*, but the implementation always returns 0 (`xmlreader.c:3558`).
   validate a `.gz` instance, and `xmlSchemaNewParserCtxt()` cannot read a `.gz` schema. The HTML parser has no
   `UNZIP` option at all. Recorded by `gen_schemas_zlib.c` and `gen_html_zlib.c`; whether this is intended:
   *not verified*.
-
+- **XML Schema does not check IDREF targets.** A dangling `xs:IDREF` is accepted. The rule
+  (Validation Root Valid (ID/IDREF)) is marked "VAL TODO" in `xmlschemas.c`, so it is a known gap.
+  Recorded as CHARACTERIZATION in `gen_int_xpath_schemas_valid.c` (2.6).
+- **An XInclude `xpointer()` that returns a number includes nothing, with no error.** The XPointer
+  Framework treats a pointer that identifies nothing as an error. Recorded as CHARACTERIZATION in
+  `gen_int_xinclude_xpath_zlib.c` (3.2).

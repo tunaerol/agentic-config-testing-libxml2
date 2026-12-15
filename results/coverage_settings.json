@@ -45,30 +45,30 @@
     ],
     "union": {
       "line": {
-        "covered": 45068,
+        "covered": 45141,
         "total": 64609
       },
       "branch": {
-        "covered": 32210,
+        "covered": 32255,
         "total": 55854
       },
       "function": {
-        "covered": 2571,
+        "covered": 2574,
         "total": 2751
       }
     },
     "per_config": null,
     "common": {
       "line": {
-        "covered": 45068,
+        "covered": 45141,
         "total": 64675
       },
       "branch": {
-        "covered": 32210,
+        "covered": 32255,
         "total": 55884
       },
       "function": {
-        "covered": 2571,
+        "covered": 2574,
         "total": 2755
       }
     }
@@ -209,46 +209,46 @@
     ],
     "union": {
       "line": {
-        "covered": 45144,
+        "covered": 45236,
         "total": 64675
       },
       "branch": {
-        "covered": 32244,
+        "covered": 32299,
         "total": 55884
       },
       "function": {
-        "covered": 2575,
+        "covered": 2579,
         "total": 2755
       }
     },
     "per_config": {
       "line": {
-        "min": 65.44173474656057,
-        "mean": 67.47173031430643,
-        "max": 69.07533744728659
+        "min": 65.66343730069548,
+        "mean": 67.59659387088873,
+        "max": 69.20722275591449
       },
       "branch": {
-        "min": 51.76676512416584,
-        "mean": 54.456011655790874,
-        "max": 56.86101184878691
+        "min": 51.97097327061226,
+        "mean": 54.56159165440165,
+        "max": 56.951288320481474
       },
       "function": {
-        "min": 92.5178646490122,
-        "mean": 93.31125356527227,
-        "max": 94.07058823529412
+        "min": 92.64396805380412,
+        "mean": 93.47722247726614,
+        "max": 94.16470588235295
       }
     },
     "common": {
       "line": {
-        "covered": 45144,
+        "covered": 45236,
         "total": 64675
       },
       "branch": {
-        "covered": 32244,
+        "covered": 32299,
         "total": 55884
       },
       "function": {
-        "covered": 2575,
+        "covered": 2579,
         "total": 2755
       }
     }
@@ -273,46 +273,46 @@
     ],
     "union": {
       "line": {
-        "covered": 45146,
+        "covered": 45238,
         "total": 64675
       },
       "branch": {
-        "covered": 32247,
+        "covered": 32302,
         "total": 55884
       },
       "function": {
-        "covered": 2575,
+        "covered": 2579,
         "total": 2755
       }
     },
     "per_config": {
       "line": {
-        "min": 66.4530996758509,
-        "mean": 67.69674504745288,
-        "max": 69.17464878671775
+        "min": 66.65822528363047,
+        "mean": 67.81828208649135,
+        "max": 69.29622888526998
       },
       "branch": {
-        "min": 52.76539199763768,
-        "mean": 54.88731835319528,
-        "max": 57.08681088883543
+        "min": 52.936660268714014,
+        "mean": 54.98675750288663,
+        "max": 57.16453541092215
       },
       "function": {
-        "min": 92.36573457612073,
-        "mean": 93.23316160238498,
-        "max": 94.02914903620122
+        "min": 92.58766089658234,
+        "mean": 93.39603878618406,
+        "max": 94.12317818523742
       }
     },
     "common": {
       "line": {
-        "covered": 45146,
+        "covered": 45238,
         "total": 64675
       },
       "branch": {
-        "covered": 32247,
+        "covered": 32302,
         "total": 55884
       },
       "function": {
-        "covered": 2575,
+        "covered": 2579,
         "total": 2755
       }
     }
