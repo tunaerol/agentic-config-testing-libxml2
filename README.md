@@ -22,11 +22,6 @@ ENS 491/492 Graduation Project · Sabancı University · Project #516
 
 ---
 
-This repository repeats the study of
-[mertkilic07/agentic-config-testing](https://github.com/mertkilic07/agentic-config-testing)
-(SQLite 3.46.1) on a second system, **libxml2**, and adds a second, stronger covering array.
-Same pipeline, same tools where possible (Docker, gcov/gcovr 8.3, the program's own test suite,
-LLM-written tests for untested option pairs).
 
 ## 1. What we did
 
