@@ -50,6 +50,23 @@ really on or off, run the tests, and measure line, branch and function coverage 
 
 ## 2. Coverage results
 
+### How many tests
+
+| Test suite | Programs | Test cases / checks |
+|---|--:|--:|
+| Existing libxml2 tests (`make check`) | 14 | 5,430 counted test cases ¹ |
+| Generated, round 1: option pairs | 15 | 56 checks |
+| Generated, round 2: largest uncovered code | 8 | 471 checks |
+| Generated, round 3: option triples and options turned off | 8 | 98 checks |
+| **Generated, total** | **31** | **625 checks** |
+
+¹ Counted by `runtest` (3,910), `runsuite` (1,471) and `testrecurse` (49) on the default build. The
+other programs (for example `testapi`, which calls every public function) report only pass/fail, so
+their test cases are not counted. A generated "check" is one assertion with an expected result. Some checks need an
+option, so a single configuration runs fewer of them (605 on the default build).
+
+### Coverage in the four settings
+
 The four settings requested:
 
 | # | Tests | Configurations | Line | Branch | Function |
