@@ -31,8 +31,8 @@ guarded together in any test source. One file per pair:
 | VALID × THREADS | `gen_valid_threads.c` | parallel DTD validation, per-context validity and error counts |
 | ZLIB × THREADS | `gen_zlib_threads.c` | parallel reads of gzip files |
 
-Plus `gen_relaxng_valid.c` for Relax NG (built with SCHEMAS) × VALID, the pair behind finding 5.3 of the
-[README](../../README.md#53-relax-ng-accepts-dangling-idrefs-when-valid-is-off--found-only-by-the-3-way-array).
+Plus `gen_relaxng_valid.c` for Relax NG (built with SCHEMAS) × VALID, the pair behind finding 3 in
+[docs/findings.md](../../docs/findings.md).
 
 ## 2. Test design
 
@@ -52,7 +52,7 @@ Plus `gen_relaxng_valid.c` for Relax NG (built with SCHEMAS) × VALID, the pair 
 | 1 | `schemas_valid-1.3` expected `XML_PARSE_DTDVALID` alone to add DTD default attributes | **wrong expectation** (LLM error): `SAX2.c` adds defaults only with `XML_PARSE_DTDATTR` | expectation reversed, 1.6 added for `DTDVALID \| DTDATTR` |
 | 1 | `gen_relaxng_valid`: the schema did not compile | **invalid test** (LLM error): it used the RELAX NG DTD-compatibility datatype library, which libxml2 does not implement (`relaxng.c:11`, TODO list) | switched to XML Schema datatypes, as libxml2's own testsuite.xml does |
 | 1 | `gen_schemas_threads` flooded stderr with expected validation errors | harness problem: libxml2's error handlers are per thread | `gen_quiet()` is now called in every worker thread |
-| 1 | `relaxng_valid-1.2` fails on 2w-02, 3w-01, 3w-09, 3w-10 | **finding** 5.3 | kept failing on purpose |
+| 1 | `relaxng_valid-1.2` fails on 2w-02, 3w-01, 3w-09, 3w-10 | **finding** 3 | kept failing on purpose |
 | 2 | only `relaxng_valid-1.2` fails, on exactly the 4 configurations with SCHEMAS on and VALID off | expected | – |
 
 Round-2 result per file and configuration: [results/generated/coverage_ab.md](../../results/generated/coverage_ab.md).
@@ -115,7 +115,7 @@ all fixed with the reason in a comment next to the check:
 | `gen_cov_io` | used RFC 3986 abnormal examples, but `xmlBuildURI` is documented as RFC 2396; byte length 7 for an 8-byte input; formatted output gave extra text | wrong expectation / invalid test (LLM) |
 | `gen_cov_valid` | an `ANY` element held an undeclared child | wrong expectation (LLM) |
 
-Kept failing on purpose (findings 5.5–5.7 of the [README](../../README.md)):
+Kept failing on purpose (findings 4–6 in [docs/findings.md](../../docs/findings.md)):
 
 | Check | What fails | Where |
 |---|---|---|

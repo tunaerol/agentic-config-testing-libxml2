@@ -167,6 +167,6 @@ o.append("- Branch keys are (file, line, branch index on that line). Function ke
          "input code (compressed input, ZLIB is off by default) and in `threads.c` / `globals.c` (the "
          "THREADS-off code paths). The 2-way vs. 3-way difference (+5 lines, +2 with all tests) is within the "
          "run-to-run variation, so on coverage the two arrays are equal; the 3-way array's advantage is the "
-         "extra failure it exposes (README, 5.3).\n")
+         "extra failure it exposes (README section 4, finding 3).\n")
 open(os.path.join(REPO, "results", "coverage_settings.md"), "w").write("\n".join(o))
 print("\n".join(o))
