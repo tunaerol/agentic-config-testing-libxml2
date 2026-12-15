@@ -52,18 +52,23 @@ really on or off, run the tests, and measure line, branch and function coverage 
 
 ### How many tests
 
-| Test suite | Programs | Test cases / checks |
-|---|--:|--:|
-| Existing libxml2 tests (`make check`) | 14 | 5,430 counted test cases ¹ |
-| Generated, round 1: option pairs | 15 | 56 checks |
-| Generated, round 2: largest uncovered code | 8 | 471 checks |
-| Generated, round 3: option triples and options turned off | 8 | 98 checks |
-| **Generated, total** | **31** | **625 checks** |
+| Test suite | Programs | Test cases / checks | Lines of test code | libxml2 lines covered (default build) |
+|---|--:|--:|--:|--:|
+| Existing libxml2 tests (`make check`) | 14 | 5,430 test cases ¹ | 14,230 ² | 42,480 (65.7%) |
+| Generated, round 1: option pairs | 15 | 56 checks | 692 | +92 |
+| Generated, round 2: largest uncovered code | 8 | 471 checks | 1,248 | +2,496 |
+| Generated, round 3: option triples and options turned off | 8 | 98 checks | 1,040 | +73 |
+| **Generated, total** | **31** | **625 checks** | **3,048** ³ | **+2,661 → 45,141 (69.9%)** |
 
 ¹ Counted by `runtest` (3,910), `runsuite` (1,471) and `testrecurse` (49) on the default build. The
 other programs (for example `testapi`, which calls every public function) report only pass/fail, so
-their test cases are not counted. A generated "check" is one assertion with an expected result. Some checks need an
-option, so a single configuration runs fewer of them (605 on the default build).
+their test cases are not counted. A generated "check" is one assertion with an expected result. Some
+checks need an option, so a single configuration runs fewer of them (605 on the default build).
+² C source of the 10 test programs; libxml2's test input and expected-output files are not counted.
+³ Includes the shared helper `gen_common.h` (68 lines).
+
+"Lines covered" are lines of libxml2 source code executed by the tests, so about 3,000 lines of generated
+test code made 2,661 more lines of the library run.
 
 ### Coverage in the four settings
 
