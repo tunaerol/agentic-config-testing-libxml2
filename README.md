@@ -83,6 +83,24 @@ use covering arrays.
 How the arrays were generated: [models/README.md](models/README.md).
 </details>
 
+### Constraints
+
+**Constraints** are option combinations that are not allowed. **There are none:** no two of the 6
+options exclude each other, so every row of both arrays can be built, and we confirmed every option
+after every build.
+
+**Silent constraints** are settings that `configure` changes on its own, with no error and at most a
+warning. Turning off one of our options also changes options **outside** the model:
+
+| When we set | `configure` also does | Effect in this study |
+|---|---|---|
+| `XPATH` off | turns off c14n, schematron and XPointer, with no message | XInclude `xpointer()` includes nothing (bug 2) |
+| `SCHEMAS` off | turns off Relax NG, with no message | Relax NG exists only in rows with SCHEMAS on |
+| `SCHEMAS` on | forces regexps and pattern on | none (both are on by default) |
+
+Source: `configure.ac` of libxml2 2.15.4. Each run records the full list of features that were built
+in `results/runs/<config>/features.txt`. More detail: [models/README.md](models/README.md).
+
 ### Test suites
 
 | Suite | Programs | Test cases / checks | Lines of test code |
